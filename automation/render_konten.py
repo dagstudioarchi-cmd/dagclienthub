@@ -136,7 +136,7 @@ def reel(frames, fonts, out, hold=6.0, fade=0.8):
         filt.append(f"[{prev}][v{i}]xfade=transition=fade:duration={fade}:offset={off:.2f}[x{i}]")
         prev = f'x{i}'; off += hold - fade
     cmd = ['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(filt), '-map', f'[{prev}]',
-           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
     subprocess.run(cmd, check=True)
     for p in tmp: os.remove(p)
 
@@ -150,5 +150,5 @@ if __name__ == '__main__':
             reel(item['frames'], fonts, path, item.get('hold', 6.0))
         else:
             W, H = (1080, 1350) if item['type'] == 'feed' else (1080, 1920)
-            slide(item, fonts, W, H).save(path, quality=92)
+            slide(item, fonts, W, H).save(path, quality=95, subsampling=0)
         print(path)
