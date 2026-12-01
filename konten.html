@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DAG Content Studio</title>
+<link rel="icon" href="icon-client-hub.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --bg-alt:#faf9f7; --bg-deep:#141414;
+  --ink:#161616; --ink-2:#5b5d61; --ink-3:#8a8c90;
+  --line:#e8e6e2; --line-2:#d9d6d0;
+  --accent:#FF6A00; --accent-soft:#fff1e6; --accent-dark:#d95c00;
+  --ok:#1a7f4e; --ok-soft:#e6f4ec; --warn:#b4540a; --danger:#b42318;
+  --card:#ffffff; --shadow:0 1px 2px rgba(20,20,20,.04), 0 8px 24px -12px rgba(20,20,20,.10);
+  --radius:14px; --radius-sm:8px;
+  --font-h:'Jost',sans-serif; --font-b:'Poppins',sans-serif;
+  --p-portofolio:#FF6A00; --p-proses:#2f6fb0; --p-edukasi:#1a7f4e; --p-transformasi:#7d55b8; --p-testimoni:#c2416b; --p-studio:#8a7656;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141414; --bg-alt:#1b1b1b; --ink:#f4f3f1; --ink-2:#c2c0bc; --ink-3:#8f8d8a;
+    --line:#2c2c2c; --line-2:#3a3a3a; --card:#1c1c1c; --accent-soft:#2a1c10; --ok-soft:#12261b;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    --p-proses:#5b9bdc; --p-edukasi:#3fae76; --p-transformasi:#a585d8; --p-testimoni:#e0688f; --p-studio:#b8a27c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141414; --bg-alt:#1b1b1b; --ink:#f4f3f1; --ink-2:#c2c0bc; --ink-3:#8f8d8a;
+  --line:#2c2c2c; --line-2:#3a3a3a; --card:#1c1c1c; --accent-soft:#2a1c10; --ok-soft:#12261b;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  --p-proses:#5b9bdc; --p-edukasi:#3fae76; --p-transformasi:#a585d8; --p-testimoni:#e0688f; --p-studio:#b8a27c;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg-alt);color:var(--ink);font-family:var(--font-b);font-size:14.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:var(--font-h);font-weight:700;margin:0;letter-spacing:-.01em;}
+p{margin:0;} a{color:inherit;}
+button,input,select,textarea{font-family:var(--font-b);font-size:14px;color:var(--ink);}
+button{cursor:pointer;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,28px);}
+
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,#141414 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #2a2a2a;color:#f4f3f1;}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.brand img{height:26px;width:auto;display:block;}
+.brand b{font-family:var(--font-h);font-size:17px;letter-spacing:.02em;}
+.brand span{font-size:11.5px;color:#a9a7a3;display:block;letter-spacing:.06em;text-transform:uppercase;}
+.hdr-actions{display:flex;gap:8px;align-items:center;}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;background:transparent;border:1px solid transparent;color:#c2c0bc;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500;display:flex;gap:7px;align-items:center;}
+.tab .n{font-family:var(--font-h);font-size:11.5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a3a3a;}
+.tab:hover{color:#fff;}
+.tab.on{background:#f4f3f1;color:#141414;}
+.tab.on .n{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px;}
+.flow button{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative;}
+.flow button:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:13px;z-index:1;}
+.flow b{font-family:var(--font-h);font-size:24px;line-height:1.1;}
+.flow small{font-size:12px;color:var(--ink-2);}
+@media (max-width:720px){.flow{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;} .flow button::after{display:none;}}
+
+main{padding:16px 0 80px;}
+.view{display:none;} .view.on{display:block;}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:18px 0 16px;}
+.vhead h2{font-size:clamp(22px,3vw,30px);}
+.vhead p{color:var(--ink-2);margin-top:4px;max-width:70ch;line-height:1.6;font-size:14px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+.pad{padding:18px;}
+.grid2>*,.grid2b>*{min-width:0;}
+.grid2{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start;}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+@media (max-width:920px){.grid2,.grid2b{grid-template-columns:1fr;}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.row.end{justify-content:flex-end;}
+.stack{display:flex;flex-direction:column;gap:12px;}
+.muted{color:var(--ink-2);} .small{font-size:12.5px;}
+.h3{font-size:17px;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;border:1px solid transparent;transition:transform .1s;white-space:nowrap;text-decoration:none;}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:var(--accent);color:#fff;} .btn-primary:hover{background:var(--accent-dark);}
+.btn-ghost{background:transparent;border-color:var(--line-2);} .btn-ghost:hover{border-color:var(--ink-3);}
+.btn-dark{background:var(--ink);color:var(--bg);}
+.btn-ok{background:var(--ok);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12.5px;}
+.btn-danger{background:transparent;border-color:var(--line-2);color:var(--danger);}
+header .btn-ghost{border-color:#3a3a3a;color:#f4f3f1;}
+.btn[disabled]{opacity:.4;pointer-events:none;}
+
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label,.lbl{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:10px 12px;background:var(--bg);}
+.field textarea{resize:vertical;line-height:1.55;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fgrid .full{grid-column:1/-1;}
+.hint{font-size:12px;color:var(--ink-3);line-height:1.5;}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;cursor:pointer;}
+.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto;}
+
+.drop{border:1.5px dashed var(--line-2);border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink-2);background:var(--bg-alt);cursor:pointer;transition:border-color .15s;}
+.drop.over,.drop:hover{border-color:var(--accent);}
+.drop b{color:var(--ink);}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;}
+.thumb{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--line);border:2px solid transparent;}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.thumb .vid{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;}
+.thumb.sel{border-color:var(--accent);}
+.thumb.sel::after{content:"✓";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:grid;place-items:center;}
+.thumb .x{position:absolute;top:3px;right:3px;border:0;background:rgba(0,0,0,.65);color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:1;}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--bg-alt);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+.st-draft{background:var(--bg-alt);} .st-review{background:#fff4d6;color:#7a5400;border-color:#f3dc9b;}
+.st-terjadwal{background:var(--accent-soft);color:var(--accent-dark);border-color:#ffd2b0;} .st-terposting{background:var(--ok-soft);color:var(--ok);border-color:#bfe3cf;}
+:root[data-theme="dark"] .st-review{background:#2b2410;color:#f0cf7a;border-color:#4a3d16;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st-review{background:#2b2410;color:#f0cf7a;border-color:#4a3d16;}}
+
+.pills{display:flex;gap:6px;flex-wrap:wrap;}
+.pill{border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;background:transparent;color:var(--ink-2);}
+.pill.on{background:var(--ink);border-color:var(--ink);color:var(--bg);}
+
+.bcard{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:14px;}
+.bcard .cover{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line);}
+.bcard .cover img{width:100%;height:100%;object-fit:cover;}
+.blist{display:flex;flex-direction:column;gap:12px;}
+.empty{padding:36px 20px;text-align:center;color:var(--ink-2);border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--card);}
+.empty b{display:block;color:var(--ink);font-family:var(--font-h);font-size:17px;margin-bottom:6px;}
+
+.plist{display:flex;flex-direction:column;gap:8px;max-height:72vh;overflow:auto;padding-right:2px;}
+.pitem{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;width:100%;}
+.pitem.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.pitem .im{width:48px;height:48px;border-radius:8px;overflow:hidden;background:var(--line);}
+.pitem .im img{width:100%;height:100%;object-fit:cover;}
+.pitem b{font-size:13px;display:block;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pitem .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
+
+.hooks{display:flex;flex-direction:column;gap:6px;}
+.hook{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;text-align:left;background:var(--bg);font-size:13.5px;line-height:1.45;}
+.hook.on{border-color:var(--accent);background:var(--accent-soft);}
+.counter{font-size:11.5px;color:var(--ink-3);text-align:right;}
+.counter.bad{color:var(--danger);font-weight:600;}
+
+.igmock{max-width:380px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);}
+.igmock .top{display:flex;gap:9px;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;}
+.igmock .av{width:30px;height:30px;border-radius:50%;background:#141414;display:grid;place-items:center;}
+.igmock .av img{width:20px;}
+.igmock .media{aspect-ratio:4/5;background:var(--line);}
+.igmock .media img{width:100%;height:100%;object-fit:cover;display:block;}
+.igmock .cap{padding:10px 12px 14px;font-size:13px;line-height:1.5;white-space:pre-wrap;max-height:260px;overflow:auto;}
+
+.renders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.renders figure{margin:0;}
+.renders img{width:100%;border-radius:8px;display:block;border:1px solid var(--line);}
+.renders figcaption{font-size:11.5px;color:var(--ink-3);margin-top:4px;}
+input[type=range]{accent-color:var(--accent);width:100%;}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal .dow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);text-align:center;padding:4px 0;}
+.cal .day{min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;}
+.cal .day.out{opacity:.4;}
+.cal .day.today{border-color:var(--accent);}
+.cal .day{background:var(--bg-alt);} .cal .day.slot{background:var(--card);box-shadow:inset 0 3px 0 var(--accent-soft);}
+.cal .dn{font-size:12px;font-weight:600;color:var(--ink-2);}
+.cal .ev{font-size:11px;line-height:1.3;padding:3px 6px;border-radius:5px;background:var(--bg-alt);border-left:3px solid var(--ink-3);text-align:left;border-top:0;border-right:0;border-bottom:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;}
+@media (max-width:720px){.cal .day{min-height:64px;padding:4px;} .cal .ev{font-size:0;height:8px;padding:0;}}
+
+.post{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:14px;align-items:start;}
+.post .im{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--line);}
+.post .im img{width:100%;height:100%;object-fit:cover;}
+.post .cap{font-size:12.5px;color:var(--ink-2);white-space:pre-wrap;max-height:58px;overflow:hidden;margin-top:6px;line-height:1.5;}
+.post .acts{display:flex;flex-direction:column;gap:6px;min-width:170px;}
+@media (max-width:760px){.post{grid-template-columns:84px 1fr;} .post .acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0;}}
+.grp{font-family:var(--font-h);font-size:15px;margin:22px 0 10px;display:flex;gap:8px;align-items:center;}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr;}}
+.kpi{padding:16px;}
+.kpi small{font-size:12px;color:var(--ink-2);display:block;}
+.kpi b{font-family:var(--font-h);font-size:28px;display:block;margin-top:4px;line-height:1.1;}
+.bars{display:flex;flex-direction:column;gap:10px;}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px;}
+.bar .tr{height:10px;background:var(--bg-alt);border-radius:999px;overflow:hidden;}
+.bar .fi{height:100%;border-radius:999px;}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);text-align:left;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+td input{width:76px;border:1px solid var(--line-2);border-radius:6px;padding:6px;background:var(--bg);font-variant-numeric:tabular-nums;}
+.tscroll{overflow-x:auto;}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141414;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s,bottom .2s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);}
+.toast.show{opacity:1;bottom:30px;}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;}
+.sec-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="navbar">
+      <a class="brand" href="index.html" title="Kembali ke Client Hub">
+        <img src="assets/f0354482a185a020b921a155b5ed580e.png" alt="DAG Studio">
+        <div><b>Content Studio</b><span>Bahan mentah → posting</span></div>
+      </a>
+      <div class="hdr-actions">
+        <button class="btn btn-ghost btn-sm" id="themeBtn" title="Ganti tema terang/gelap">Tema</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Tahapan">
+      <button class="tab" data-v="bahan"><span class="n">1</span>Bahan Mentah</button>
+      <button class="tab" data-v="produksi"><span class="n">2</span>Naskah & Caption</button>
+      <button class="tab" data-v="visual"><span class="n">3</span>Studio Visual</button>
+      <button class="tab" data-v="review"><span class="n">4</span>Review</button>
+      <button class="tab" data-v="jadwal"><span class="n">5</span>Jadwal</button>
+      <button class="tab" data-v="posting"><span class="n">6</span>Posting</button>
+      <button class="tab" data-v="analitik"><span class="n">7</span>Analitik</button>
+      <button class="tab" data-v="pengaturan"><span class="n">⚙</span>Pengaturan</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="flow" id="flow"></div>
+
+  <!-- 1. BAHAN -->
+  <section class="view" id="v-bahan">
+    <div class="vhead">
+      <div><h2>Bahan mentah</h2><p>Masukkan foto/video dari lapangan, render, atau hasil jadi beserta fakta proyeknya. Satu klik <b>⚡ Autopilot</b> mengubah bahan ini menjadi beberapa konten lengkap (naskah, caption, hashtag) dan langsung menaruhnya di jadwal.</p></div>
+      <button class="btn btn-ghost btn-sm" id="demoBtn">Isi contoh bahan</button>
+    </div>
+    <div class="grid2">
+      <form class="card pad stack" id="bahanForm" autocomplete="off">
+        <div class="sec-title"><h3 class="h3" id="bahanFormTitle">Bahan baru</h3><button type="button" class="btn btn-ghost btn-sm" id="bahanReset" hidden>Batal edit</button></div>
+        <div class="drop" id="drop"><b>Tarik foto & video ke sini</b><br><span class="small">atau klik untuk memilih · foto otomatis dikompres</span><input type="file" id="fileIn" accept="image/*,video/*" multiple hidden></div>
+        <div class="thumbs" id="formThumbs"></div>
+        <div class="fgrid">
+          <div class="field full"><label for="b-proyek">Nama proyek (internal)</label><input id="b-proyek" required placeholder="mis. Rumah Bpk. Andi — Cluster Asri"></div>
+          <div class="field"><label for="b-kota">Kota (boleh publik)</label><input id="b-kota" placeholder="mis. Bekasi"></div>
+          <div class="field"><label for="b-tipe">Tipe proyek</label><select id="b-tipe"></select></div>
+          <div class="field"><label for="b-gaya">Gaya desain</label><select id="b-gaya"></select></div>
+          <div class="field"><label for="b-tahap">Tahap saat ini</label><select id="b-tahap"></select></div>
+          <div class="field"><label for="b-tier">Segmen klien</label><select id="b-tier"></select></div>
+          <div class="field"><label for="b-luas">Luas (m²)</label><input id="b-luas" inputmode="decimal" placeholder="mis. 180"></div>
+          <div class="field"><label for="b-durasi">Durasi</label><input id="b-durasi" placeholder="mis. 6 bulan"></div>
+          <div class="field full"><label for="b-unggul">Keunggulan / detail unik</label><input id="b-unggul" placeholder="mis. Void 2 lantai & skylight, sirkulasi silang"></div>
+          <div class="field full"><label for="b-cerita">Cerita & tantangan</label><textarea id="b-cerita" rows="3" placeholder="Keinginan klien, masalah lahan, solusi desain…"></textarea></div>
+          <div class="field full"><label for="b-testi">Kutipan testimoni klien (opsional)</label><textarea id="b-testi" rows="2" placeholder="“Rumahnya terasa lega dan adem…”"></textarea></div>
+          <div class="field full"><label for="b-klien">Nama klien untuk testimoni</label><input id="b-klien" placeholder="mis. Bu Rina, Bekasi (kosongkan bila anonim)"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="b-before"> Ada foto <b>sebelum</b> (kondisi lama) untuk konten before–after</label>
+        <label class="check"><input type="checkbox" id="b-izin"> Klien sudah <b>mengizinkan</b> foto proyek dipublikasikan</label>
+        <div class="row end"><button class="btn btn-ghost" type="submit" data-mode="save">Simpan bahan</button><button class="btn btn-primary" type="submit" data-mode="auto">⚡ Simpan & Autopilot</button></div>
+      </form>
+      <div>
+        <div class="sec-title"><h3 class="h3">Bank bahan <span class="muted small" id="bahanCount"></span></h3></div>
+        <div class="blist" id="bahanList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRODUKSI -->
+  <section class="view" id="v-produksi">
+    <div class="vhead">
+      <div><h2>Naskah & caption</h2><p>Pilih hook, rapikan naskah video/slide, caption, dan hashtag. Semua dibuat otomatis dari bahan; tekan <b>Generate ulang</b> untuk variasi lain atau salin prompt untuk dipoles Claude.</p></div>
+      <button class="btn btn-ghost btn-sm" id="newPostBtn">+ Konten manual</button>
+    </div>
+    <div class="grid2">
+      <div class="stack">
+        <div class="pills" id="pFilter"></div>
+        <div class="plist" id="postList"></div>
+      </div>
+      <div id="editor"></div>
+    </div>
+  </section>
+
+  <!-- 3. VISUAL -->
+  <section class="view" id="v-visual">
+    <div class="vhead"><div><h2>Studio visual</h2><p>Foto otomatis dipotong ke rasio Instagram/TikTok, diberi logo DAG, judul di slide sampul, dan slide ajakan di akhir. Untuk video, edit di CapCut lalu unggah hasil akhirnya di sini.</p></div></div>
+    <div class="grid2">
+      <div class="card pad stack">
+        <div class="field"><label for="vPost">Konten</label><select id="vPost"></select></div>
+        <div><div class="lbl" style="margin-bottom:6px">Rasio</div><div class="pills" id="vRatio"></div></div>
+        <div class="field"><label for="vPos">Posisi potong vertikal <span id="vPosVal"></span></label><input type="range" id="vPos" min="0" max="100" value="50"></div>
+        <label class="check"><input type="checkbox" id="vLogo" checked> Logo DAG di pojok</label>
+        <label class="check"><input type="checkbox" id="vTitle" checked> Judul di slide pertama</label>
+        <label class="check"><input type="checkbox" id="vCta" checked> Slide ajakan (CTA) di akhir</label>
+        <div class="field"><label for="vHead">Teks judul sampul</label><textarea id="vHead" rows="2"></textarea></div>
+        <div class="row"><button class="btn btn-primary" id="vRender">Render</button><button class="btn btn-ghost" id="vSave" disabled>Simpan jadi file final</button><button class="btn btn-ghost" id="vZip" disabled>Unduh ZIP</button></div>
+        <hr class="sep">
+        <div class="field"><label for="vVideo">Unggah video final (hasil CapCut)</label><input type="file" id="vVideo" accept="video/*"></div>
+        <div class="hint" id="vVideoInfo"></div>
+      </div>
+      <div class="stack">
+        <div class="card pad"><div class="sec-title"><h3 class="h3">Foto terpilih</h3><span class="small muted">klik untuk pilih/lepas · urutan = urutan slide</span></div><div class="thumbs" id="vMedia"></div></div>
+        <div class="card pad"><div class="sec-title"><h3 class="h3">Hasil render</h3><span class="small muted" id="vInfo"></span></div><div class="renders" id="vOut"><div class="muted small">Belum ada render.</div></div></div>
+        <div class="card pad" id="capcutBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. REVIEW -->
+  <section class="view" id="v-review">
+    <div class="vhead"><div><h2>Review & persetujuan</h2><p>Gerbang kualitas sebelum tayang. Konten baru bisa disetujui bila semua poin QC dicentang, lalu otomatis masuk antrean posting sesuai jadwal.</p></div></div>
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- 5. JADWAL -->
+  <section class="view" id="v-jadwal">
+    <div class="vhead">
+      <div><h2>Kalender konten</h2><p>Slot posting mengikuti pola di Pengaturan (kotak putih = hari posting). Konten tanpa jadwal bisa ditaruh otomatis di slot kosong terdekat sambil menjaga variasi pilar.</p></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="calPrev">‹</button><b id="calTitle" style="min-width:140px;text-align:center;font-family:var(--font-h)"></b><button class="btn btn-ghost btn-sm" id="calNext">›</button></div>
+    </div>
+    <div class="card pad" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between"><div class="small muted" id="unsched"></div><div class="row"><button class="btn btn-primary btn-sm" id="autoSched">Jadwalkan otomatis</button><button class="btn btn-ghost btn-sm" id="icsBtn">Ekspor ke Google Calendar (.ics)</button></div></div>
+      <div class="row" style="margin-top:10px" id="legend"></div>
+    </div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <!-- 6. POSTING -->
+  <section class="view" id="v-posting">
+    <div class="vhead">
+      <div><h2>Antrean posting</h2><p>Paket siap unggah per konten: salin caption sesuai platform, unduh media, buka aplikasi. Bila webhook Make/Zapier diisi di Pengaturan, konten bisa dikirim ke sana untuk diposting otomatis tepat waktu.</p></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="csvBtn">Ekspor CSV (Buffer/Later)</button><button class="btn btn-primary btn-sm" id="hookAllBtn">Kirim 7 hari ke webhook</button></div>
+    </div>
+    <div id="postingList"></div>
+  </section>
+
+  <!-- 7. ANALITIK -->
+  <section class="view" id="v-analitik">
+    <div class="vhead"><div><h2>Analitik & evaluasi</h2><p>Isi angka dari Insight Instagram/TikTok 3–7 hari setelah posting. Sistem menghitung engagement rate dan pilar mana yang paling menghasilkan prospek (lead).</p></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2b" style="margin-top:16px">
+      <div class="card pad"><h3 class="h3" style="margin-bottom:14px">Engagement rate per pilar</h3><div class="bars" id="barsEr"></div></div>
+      <div class="card pad"><h3 class="h3" style="margin-bottom:14px">Lead (DM/WA) per pilar</h3><div class="bars" id="barsLead"></div></div>
+    </div>
+    <div class="card pad" style="margin-top:16px"><h3 class="h3" style="margin-bottom:6px">Rekomendasi</h3><div id="reco" class="muted" style="line-height:1.7"></div></div>
+    <div class="card pad tscroll" style="margin-top:16px"><h3 class="h3" style="margin-bottom:10px">Data per konten</h3><table id="metricTable"></table></div>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section class="view" id="v-pengaturan">
+    <div class="vhead"><div><h2>Pengaturan</h2><p>Identitas akun, pola jadwal, dan sambungan otomasi. Data tersimpan di browser perangkat ini; rutin unduh cadangan.</p></div></div>
+    <div class="grid2b">
+      <form class="card pad stack" id="setForm">
+        <h3 class="h3">Akun & ajakan</h3>
+        <div class="fgrid">
+          <div class="field"><label for="s-ig">Username Instagram</label><input id="s-ig" placeholder="tanpa @"></div>
+          <div class="field"><label for="s-wa">Nomor WhatsApp</label><input id="s-wa" placeholder="08xx / 628xx"></div>
+          <div class="field"><label for="s-cta">Kata kunci DM</label><input id="s-cta" placeholder="KONSULTASI"></div>
+          <div class="field"><label for="s-link">Link bio</label><input id="s-link" placeholder="https://…"></div>
+          <div class="field full"><label for="s-tags">Hashtag brand (selalu dipakai)</label><input id="s-tags"></div>
+        </div>
+        <h3 class="h3" style="margin-top:6px">Pola jadwal</h3>
+        <div><div class="lbl" style="margin-bottom:6px">Hari posting</div><div class="pills" id="s-days"></div></div>
+        <div class="fgrid">
+          <div class="field"><label for="s-times">Jam tayang (pisah koma)</label><input id="s-times" placeholder="11:30, 19:30"></div>
+          <div class="field"><label for="s-max">Maks. posting per hari</label><select id="s-max"><option>1</option><option>2</option><option>3</option></select></div>
+        </div>
+        <div class="hint">Saran awal: Sen/Rab/Jum/Sab, jam makan siang (11.30) atau malam (19.30) WIB. Sesuaikan setelah 1 bulan data di tab Analitik.</div>
+        <h3 class="h3" style="margin-top:6px">Otomasi posting</h3>
+        <div class="field"><label for="s-hook">URL webhook Make.com / Zapier</label><input id="s-hook" placeholder="https://hook.eu1.make.com/…"></div>
+        <label class="check"><input type="checkbox" id="s-media"> Sertakan file media (base64) di kiriman webhook</label>
+        <div class="row end"><button class="btn btn-primary" type="submit">Simpan pengaturan</button></div>
+      </form>
+      <div class="stack">
+        <div class="card pad stack">
+          <h3 class="h3">Cara menyambungkan auto-posting</h3>
+          <div class="small" style="line-height:1.7">
+            1. Buat skenario di <b>Make.com</b>: modul <i>Webhooks → Custom webhook</i>, salin URL-nya ke kolom di samping.<br>
+            2. Tambah modul <i>Tools → Sleep / Scheduler</i> atau <i>Data store</i> untuk menunggu <code>schedule</code>.<br>
+            3. Tambah modul <i>Instagram for Business → Create a Photo/Carousel/Reel Post</i> (akun IG Bisnis yang terhubung ke Halaman Facebook). Petakan <code>caption</code> dan media.<br>
+            4. Media: aktifkan opsi base64 di atas, atau unggah file final ke Google Drive lalu ambil URL publiknya.<br>
+            5. Tekan <b>Kirim ke webhook</b> pada satu konten untuk uji coba, cek di Make, lalu aktifkan skenario.
+          </div>
+          <div class="note">Tanpa webhook pun sistem tetap jalan: pakai paket posting manual, ekspor CSV untuk Buffer/Later, atau .ics agar pengingat muncul di Google Calendar.</div>
+        </div>
+        <div class="card pad stack">
+          <h3 class="h3">Cadangan data</h3>
+          <div class="row"><button class="btn btn-ghost btn-sm" id="expBtn">Unduh cadangan (.json)</button><label class="btn btn-ghost btn-sm">Pulihkan cadangan<input type="file" id="impIn" accept="application/json" hidden></label><button class="btn btn-danger btn-sm" id="resetBtn">Hapus semua</button></div>
+          <div class="hint">Cadangan berisi bahan, konten, jadwal, dan angka analitik. File foto/video tetap di perangkat ini; simpan file asli di Google Drive.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA & KONSTANTA ================= */
+const KEY='dag-konten-v1';
+const LOGO_SRC='assets/f0354482a185a020b921a155b5ed580e.png';
+const TIPE=['Rumah Tinggal','Interior Rumah','Renovasi Rumah','Villa','Kantor','Kafe & Resto','Ruko & Komersial'];
+const GAYA=['Modern Tropis','Minimalis','Japandi','Industrial','Klasik Modern','Kontemporer','Skandinavia'];
+const TAHAP=['Survey & Ukur','Konsep Desain','Render 3D','Gambar Kerja','Konstruksi','Finishing','Serah Terima'];
+const TIER=['Middle-High','Premium','Middle-Low'];
+const PILAR={
+  portofolio:{nama:'Portofolio',desc:'Hasil akhir yang memikat'},
+  proses:{nama:'Proses & BTS',desc:'Di balik layar desain & konstruksi'},
+  edukasi:{nama:'Edukasi',desc:'Tips yang disimpan & dibagikan'},
+  transformasi:{nama:'Before–After',desc:'Transformasi ruang'},
+  testimoni:{nama:'Testimoni',desc:'Cerita & kepercayaan klien'},
+  studio:{nama:'Tim & Studio',desc:'Wajah di balik DAG'}
+};
+const MIX={portofolio:30,proses:25,edukasi:20,transformasi:10,testimoni:10,studio:5};
+const FORMAT={reels:'Reels/Video',carousel:'Carousel',single:'Foto tunggal',story:'Story'};
+const PLAT={ig:'Instagram',tiktok:'TikTok',fb:'Facebook',yt:'YT Shorts'};
+const STATUS={draft:'Produksi',review:'Review',terjadwal:'Siap posting',terposting:'Terposting'};
+const DEF_SET={ig:'',wa:'',ctaWord:'KONSULTASI',link:'',brandTags:'#DAGStudioDesign #ShapingSpacesBuildingFutures',days:[1,3,5,6],times:['11:30','19:30'],maxPerDay:1,webhook:'',sendMedia:false};
+const QC=[
+  ['izin','Klien sudah mengizinkan publikasi'],
+  ['privasi','Tidak ada alamat lengkap, nomor rumah, plat, atau wajah tanpa izin'],
+  ['foto','Visual tajam, garis vertikal tegak, pencahayaan baik'],
+  ['brand','Logo, warna, dan nada bahasa sesuai brand DAG'],
+  ['fakta','Fakta (luas, durasi, lokasi, harga) sudah dicek benar'],
+  ['ejaan','Caption bebas salah ketik; hook kuat di 1 baris pertama'],
+  ['cta','Ajakan & kontak (DM/WA/link bio) benar'],
+  ['cover','Sampul/thumbnail menarik dan rapi di grid profil']
+];
+
+/* ---- template generator ---- */
+const TPL={
+  portofolio:{
+    hooks:['Rumah impian itu nyata. Ini buktinya[[ di {kota}]].','{Tipe}[[ bergaya {gaya}]] yang dirancang untuk betah, bukan sekadar cantik di foto.','Kalau pulang ke rumah seperti ini, capeknya langsung hilang nggak?','[[{luas} m² — ]]dan setiap sudutnya punya alasan.','Bukan sekadar bangunan. Ini ruang yang dirancang dengan hati.'],
+    story:['Setiap keluarga punya cara hidup yang berbeda. Karena itu kami tidak pernah memulai dari gambar, tapi dari mendengarkan: kebiasaan pagi, tempat favorit berkumpul, sampai di mana cahaya sore paling indah jatuh.','Ada rasa haru setiap kali sebuah rancangan berubah menjadi tempat pulang. Proyek ini adalah salah satunya — tenang, hangat, dan jujur pada kebutuhan pemiliknya.'],
+    ask:['Bagian mana yang paling bikin kamu jatuh cinta? Tulis di komentar 👇','Kalau ini rumahmu, ruang mana yang jadi favoritmu? 👇','Simpan untuk referensi rumah impianmu 🔖']
+  },
+  proses:{
+    hooks:['Dari {tahap} sampai jadi — begini kami bekerja di balik layar.','Yang jarang orang lihat sebelum rumah impian berdiri.','Detail kecil di tahap ini yang menentukan rumahmu awet puluhan tahun.','Update proyek[[ {kota}]]: tahap {tahap}. Ikuti prosesnya!','Kenapa kami cek ulang semuanya di tahap {tahap}? Ini alasannya.'],
+    story:['Hasil yang rapi selalu lahir dari proses yang disiplin. Di tahap {tahap}, tim kami memastikan setiap keputusan terdokumentasi dan terkontrol, supaya tidak ada kejutan mahal di belakang.','Banyak yang mengira desain selesai saat gambar jadi. Padahal justru di lapangan, ketelitian diuji. Inilah alasan kami turun langsung, mengukur ulang, dan berdiskusi sampai detail.'],
+    ask:['Mau lihat part berikutnya? Follow biar nggak ketinggalan ➡️','Ada yang pernah mengalami masalah di tahap ini? Cerita di komentar 👇','Tanya apa saja soal proses membangun, kami jawab di komentar 👇']
+  },
+  edukasi:{
+    hooks:['Sebelum bangun {tipe}, simpan dulu ini. Kamu bakal butuh.','Arsitek jujur: ini yang paling sering bikin biaya bangun membengkak.','Kesalahan mahal saat membangun {tipe} — nomor 2 paling sering terjadi.','Cara bikin rumah terasa lebih luas tanpa menambah meter persegi.','Iklim tropis itu panas & lembap. Ini trik desain biar rumah tetap sejuk.'],
+    story:['Membangun adalah keputusan besar, dan keputusan besar layak dibuat dengan informasi yang tepat. Berikut catatan dari pengalaman kami menangani berbagai proyek:','Kami sering bertemu klien yang baru datang setelah masalah terjadi. Supaya kamu tidak mengalaminya, ini hal-hal yang sebaiknya dipahami sejak awal:'],
+    ask:['Simpan 🔖 & kirim ke pasangan/keluarga yang lagi rencana bangun rumah.','Poin mana yang paling relevan buat kamu? Tulis nomornya 👇','Punya pertanyaan lain? Tulis di komentar, kami jawab satu per satu 👇']
+  },
+  transformasi:{
+    hooks:['Before vs after. Geser sampai akhir 👉','Dari ruang yang terlupakan jadi favorit keluarga.','Percaya nggak ini tempat yang sama?','[[{durasi} — ]]transformasi yang mengubah cara keluarga ini menikmati rumah.'],
+    story:['Ruang lama tidak selalu harus dibongkar total. Dengan membaca ulang potensi yang ada, kami menata ulang sirkulasi, cahaya, dan material sampai ruang ini terasa benar-benar baru.','Kondisi awalnya gelap, sempit, dan kurang berfungsi. Pemiliknya ingin ruang yang lebih lega dan hangat — dan inilah hasilnya.'],
+    ask:['Skala 1–10, seberapa besar perubahannya? 👇','Ada ruang di rumahmu yang ingin di-makeover juga? Cerita di komentar 👇','Simpan untuk inspirasi renovasi 🔖']
+  },
+  testimoni:{
+    hooks:['Kepercayaan klien adalah karya terbesar kami.','Apa kata mereka setelah tinggal di rumah rancangan DAG?','Rumah ini bukan milik kami. Tapi kami ikut bangga setiap melihatnya.','Satu kalimat dari klien yang bikin tim kami tersenyum seharian.'],
+    story:['Di akhir setiap proyek, kami selalu bertanya: apakah ruang ini sudah menjawab mimpi pemiliknya? Jawaban mereka adalah ukuran keberhasilan kami yang sebenarnya.','Terima kasih untuk kepercayaan dari awal konsep sampai serah terima kunci. Cerita seperti ini yang membuat kami terus menjaga kualitas di setiap detail.'],
+    ask:['Terima kasih atas kepercayaannya 🙏 Kamu ingin cerita yang sama? DM kami.','Ada yang mau ditanyakan ke pemilik rumah ini? Tulis di komentar 👇']
+  },
+  studio:{
+    hooks:['Di balik setiap gambar, ada tim yang berdebat demi detail terbaik.','Kenalan sama orang-orang di balik DAG Studio Design.','Sehari di studio: dari sketsa pagi sampai cek lapangan sore.'],
+    story:['Arsitektur adalah kerja tim. Arsitek, desainer interior, drafter, estimator, dan tim lapangan duduk di meja yang sama sejak awal, supaya desain yang indah juga bisa dibangun dengan tepat anggaran.','Kami percaya kualitas lahir dari kebiasaan kecil yang dijaga setiap hari: cek ulang gambar, diskusi terbuka, dan selalu turun ke lapangan.'],
+    ask:['Mau lihat konten tim lainnya? Komen "MAU" 👇','Pertanyaan apa yang ingin kamu tanyakan ke arsitek kami? 👇']
+  }
+};
+const TIPS=['Desain dulu, baru bangun. Gambar kerja lengkap mencegah bongkar-pasang yang boros.','Hitung RAB sejak tahap konsep. Anggaran realistis membuat keputusan desain lebih tepat.','Buat bukaan silang (cross ventilation) agar rumah sejuk alami tanpa AC sepanjang hari.','Teritisan/overstek lebar melindungi dinding dari hujan dan panas — wajib di iklim tropis.','Waterproofing dak & area basah jangan dihemat. Memperbaiki bocor jauh lebih mahal.','Plafon tinggi + skylight membuat ruang terasa lega dan hemat listrik di siang hari.','Urus PBG sejak awal agar pembangunan aman dan nilai properti terjaga.','Pilih material lokal berkualitas: tahan iklim, mudah dirawat, hemat ongkos kirim.','Rencanakan titik listrik sesuai layout furnitur, bukan setelah dinding jadi.','Pisahkan zona publik & privat supaya tamu tidak “tembus” ke area keluarga.','Satu palet material yang konsisten membuat rumah terlihat mahal tanpa harus mahal.','Siapkan dana cadangan 10–15% untuk hal tak terduga di lapangan.'];
+const TIER_LINE={
+  'Premium':['Dirancang eksklusif, detail dijaga sampai milimeter — karena rumah adalah warisan.','Kualitas yang tidak berteriak, tapi terasa di setiap sentuhan.'],
+  'Middle-High':['Estetika dan fungsi berjalan beriringan — indah dilihat, nyaman ditinggali, terukur anggarannya.','Desain berkarakter dengan perhitungan biaya yang transparan sejak awal.'],
+  'Middle-Low':['Bukti bahwa rumah yang berkelas tidak harus mahal: efisien, tepat anggaran, tetap memikat.','Setiap rupiah dipikirkan, setiap ruang dimaksimalkan.']
+};
+const PILAR_TAGS={portofolio:['#desainrumah','#rumahimpian','#homedesign'],proses:['#prosesbangun','#behindthescenes','#konstruksirumah'],edukasi:['#tipsrumah','#tipsbangunrumah','#edukasiarsitektur'],transformasi:['#beforeafter','#renovasirumah','#makeoverrumah'],testimoni:['#testimoniklien','#rumahimpian','#kliendag'],studio:['#arsitek','#studioarsitek','#timdesain']};
+const TIPE_TAGS={'Rumah Tinggal':['#rumahmodern','#desainrumahmodern'],'Interior Rumah':['#interiordesign','#desaininterior'],'Renovasi Rumah':['#renovasirumah','#desainrumah'],'Villa':['#villadesign','#tropicalarchitecture'],'Kantor':['#officedesign','#desainkantor'],'Kafe & Resto':['#cafedesign','#desaincafe'],'Ruko & Komersial':['#desainruko','#commercialdesign']};
+
+/* ================= UTIL ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function rng(seed){let s=7;for(const ch of String(seed))s=(s*31+ch.charCodeAt(0))|0;return()=>{s=(Math.imul(s,1664525)+1013904223)|0;return (s>>>0)/4294967296;};}
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+function shuffle(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const pad2=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function fmtWhen(s){if(!s)return 'Belum dijadwalkan';const d=new Date(s);return `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()].slice(0,3)} · ${pad2(d.getHours())}.${pad2(d.getMinutes())}`;}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Disalin ke clipboard');}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Disalin');}}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const tagify=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+
+/* ================= STATE ================= */
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.posts))return{bahan:d.bahan||[],posts:d.posts,settings:{...DEF_SET,...(d.settings||{})}};}catch(e){}return{bahan:[],posts:[],settings:{...DEF_SET}};}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Penyimpanan browser penuh — unduh cadangan.');}}
+const bahanOf=p=>S.bahan.find(b=>b.id===p.bahanId);
+const postById=id=>S.posts.find(p=>p.id===id);
+
+/* ---- media (IndexedDB) ---- */
+const MEM=new Map();
+const IDB={db:null,
+  async open(){try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('dag-konten-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('media',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}catch(e){this.db=null;}},
+  store(m){return this.db.transaction('media',m).objectStore('media');},
+  req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});},
+  async put(o){MEM.set(o.id,o);if(this.db)try{await this.req(this.store('readwrite').put(o));}catch(e){toast('Gagal menyimpan media: '+e.message);}},
+  async all(){if(!this.db)return[];try{return await this.req(this.store('readonly').getAll());}catch(e){return[];}},
+  async del(id){MEM.delete(id);if(this.db)try{await this.req(this.store('readwrite').delete(id));}catch(e){}}
+};
+const thumbOf=id=>MEM.get(id)?.thumb||'';
+function fitCanvas(src,max){const w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;const r=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c;}
+const toBlob=(c,q=.9,t='image/jpeg')=>new Promise(r=>c.toBlob(r,t,q));
+function videoThumb(file){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const url=URL.createObjectURL(file);let done=false;const fin=t=>{if(done)return;done=true;URL.revokeObjectURL(url);res(t);};v.onloadeddata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/3);}catch(e){fin('');}};v.onseeked=()=>{try{fin(fitCanvas(v,360).toDataURL('image/jpeg',.72));}catch(e){fin('');}};v.onerror=()=>fin('');setTimeout(()=>fin(''),5000);v.src=url;});}
+async function ingest(file){
+  const id=uid();
+  if(file.type.startsWith('image/')){
+    const bmp=await createImageBitmap(file);
+    const blob=await toBlob(fitCanvas(bmp,2048),.88);
+    const thumb=fitCanvas(bmp,360).toDataURL('image/jpeg',.72);
+    await IDB.put({id,name:file.name.replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',kind:'image',blob,thumb});
+    return id;
+  }
+  if(file.type.startsWith('video/')){
+    const thumb=await videoThumb(file);
+    const keep=file.size<300*1024*1024;
+    await IDB.put({id,name:file.name,type:file.type,kind:'video',blob:keep?file:null,thumb,size:file.size});
+    return id;
+  }
+  return null;
+}
+
+/* ================= GENERATOR ================= */
+function vars(b){return{tipe:(b.tipe||'rumah').toLowerCase(),Tipe:b.tipe||'Rumah',kota:b.kota,luas:b.luas,durasi:b.durasi,gaya:b.gaya,tahap:(b.tahap||'desain').toLowerCase(),unggul:b.keunggulan};}
+function fill(t,b){const v=vars(b||{});t=t.replace(/\[\[(.*?)\]\]/g,(m,inner)=>[...inner.matchAll(/\{(\w+)\}/g)].every(x=>v[x[1]])?inner:'');return t.replace(/\{(\w+)\}/g,(m,k)=>v[k]||'').replace(/ {2,}/g,' ').replace(/ +([,.!?])/g,'$1').trim();}
+function ctaLine(r){const s=S.settings,w=s.ctaWord||'KONSULTASI';const wa=s.wa?` atau WhatsApp ${s.wa}`:'';return pick([`💬 Ketik "${w}" di DM — tim kami dampingi dari konsep sampai serah terima.`,`📩 Ingin ruang seperti ini? DM "${w}"${wa}.`,`📐 Konsultasi awal bersama arsitek kami: DM "${w}"${s.link?' atau klik link di bio':''}.`],r);}
+function buildTags(p,b){const set=(S.settings.brandTags||'').split(/\s+/).filter(Boolean);set.push(...(PILAR_TAGS[p.pilar]||[]),...(TIPE_TAGS[b.tipe]||['#desainrumah']));if(b.gaya)set.push('#'+tagify(b.gaya));if(b.kota){set.push('#arsitek'+tagify(b.kota),'#desainrumah'+tagify(b.kota));}set.push('#arsitekturindonesia','#jasaarsitek','#desaininterior');return[...new Set(set.map(t=>t.startsWith('#')?t:'#'+t))].slice(0,15).join(' ');}
+function buildScript(p,b,r){
+  const h=p.hook, loc=[b.kota,b.luas&&b.luas+' m²'].filter(Boolean).join(' · ')||'info singkat proyek';
+  const w=S.settings.ctaWord||'KONSULTASI';
+  if(p.format==='story') return [`FRAME 1 — Foto/video terbaik + teks: "${h}" + stiker POLLING ("Suka konsep ini?" Ya / Banget)`,`FRAME 2 — Detail material/ruang + stiker PERTANYAAN ("Tanya arsitek apa saja")`,`FRAME 3 — Logo DAG + teks "Konsultasi gratis" + stiker LINK ke WhatsApp/link bio`,`Tips: pakai musik instrumental, durasi 5–7 detik per frame.`].join('\n');
+  if(p.format==='carousel'||p.format==='single'){
+    let s=[];
+    if(p.pilar==='edukasi'){s=[`Slide 1 (sampul) — ${h}`,...p.tips.map((t,i)=>`Slide ${i+2} — ${t}`),`Slide ${p.tips.length+2} — Contoh penerapan di proyek kami (foto)`,`Slide ${p.tips.length+3} — CTA: Simpan & DM "${w}"`];}
+    else if(p.pilar==='transformasi'){s=[`Slide 1 (sampul) — ${h} (foto AFTER terbaik)`,`Slide 2 — BEFORE: kondisi awal`,`Slide 3 — AFTER: sudut yang sama`,`Slide 4 — Detail perubahan: ${b.keunggulan||'material, cahaya, sirkulasi'}`,`Slide 5 — Fakta: ${loc}${b.durasi?' · '+b.durasi:''}`,`Slide 6 — CTA: DM "${w}"`];}
+    else if(p.pilar==='testimoni'){s=[`Slide 1 (sampul) — ${b.testimoni?'“'+b.testimoni+'”':h}`,`Slide 2 — Foto hasil akhir`,`Slide 3 — Kebutuhan awal klien: ${b.cerita?b.cerita.slice(0,90)+'…':'(isi cerita)'}`,`Slide 4 — Solusi kami: ${b.keunggulan||'(isi)'}`,`Slide 5 — CTA: DM "${w}"`];}
+    else {s=[`Slide 1 (sampul) — ${h}`,`Slide 2 — Foto ruang utama: konsep ${b.gaya||'desain'}`,`Slide 3 — Detail: ${b.keunggulan||'material & pencahayaan'}`,`Slide 4 — Sudut favorit pemilik`,`Slide 5 — Fakta: ${loc}`,`Slide 6 — CTA: DM "${w}"`];}
+    if(p.format==='single') return `Foto tunggal terbaik, rasio 4:5.\nTeks di foto (opsional): ${h}`;
+    return s.join('\n');
+  }
+  const L={
+    portofolio:[`0–2 dtk — Shot paling memukau (fasad/ruang utama), slow push-in. TEKS: "${h}"`,`2–5 dtk — Transisi berjalan masuk (gimbal), ikuti alur pintu → ruang tamu`,`5–10 dtk — 4 shot detail @1 dtk mengikuti beat: material, lampu, furnitur, tanaman`,`10–13 dtk — Wide shot ruang favorit. TEKS: "${loc}"`,`13–15 dtk — Fasad sore/malam + logo DAG. TEKS: "DM ${w}"`],
+    proses:[`0–2 dtk — Kondisi/aktivitas paling menarik di tahap ${b.tahap||'ini'}. TEKS: "${h}"`,`2–6 dtk — Tim bekerja: ukur, cek gambar, diskusi (3 shot)`,`6–10 dtk — Detail teknis close-up + TEKS penjelas 1 kalimat`,`10–13 dtk — Perbandingan gambar/render vs kondisi lapangan`,`13–15 dtk — TEKS: "Part berikutnya: …" + logo DAG`],
+    edukasi:[`0–3 dtk — Arsitek bicara ke kamera / teks besar: "${h}"`,...p.tips.map((t,i)=>`${3+i*4}–${7+i*4} dtk — Poin ${i+1}: ${t} (B-roll proyek)`),`Akhir — "Simpan video ini & DM ${w} untuk konsultasi" + logo`],
+    transformasi:[`0–2 dtk — BEFORE (goyang sedikit, warna pudar). TEKS: "${h}"`,`2–3 dtk — Transisi jentik jari/whip pan tepat di beat drop`,`3–10 dtk — AFTER dari sudut yang sama, lalu 3 detail`,`10–13 dtk — Split screen before | after`,`13–15 dtk — Logo DAG + "DM ${w}"`],
+    testimoni:[`0–3 dtk — Klien di ruang favoritnya. TEKS: "${h}"`,`3–10 dtk — Klien menjawab: "Apa yang paling berubah sejak tinggal di sini?"`,`10–15 dtk — B-roll ruang + kutipan terkuat sebagai teks`,`Akhir — "Terima kasih atas kepercayaannya" + logo DAG`],
+    studio:[`0–2 dtk — Suasana studio pagi. TEKS: "${h}"`,`2–8 dtk — Montase: sketsa, layar Revit, diskusi meja, cek lapangan`,`8–12 dtk — Perkenalan singkat 1–2 anggota tim`,`12–15 dtk — Logo DAG + "Shaping Spaces, Building Futures"`]
+  }[p.pilar];
+  return L.join('\n')+'\n\nAudio: jazz/lo-fi instrumental bebas royalti · Rasio 9:16 · Teks di area aman tengah · Durasi 12–20 dtk';
+}
+function buildCaption(p,b,r){
+  const T=TPL[p.pilar];
+  if(p.format==='story') return `${p.hook}\n\n${ctaLine(r)}`;
+  const parts=[p.hook, fill(pick(T.story,r),b)];
+  if(p.pilar==='edukasi') parts.push(p.tips.map((t,i)=>`${i+1}. ${t}`).join('\n'));
+  else if(b.cerita&&p.pilar!=='studio') parts.push(b.cerita.trim());
+  if(p.pilar==='testimoni'&&b.testimoni) parts.push(`“${b.testimoni.replace(/^[“"]|[”"]$/g,'')}”\n— ${b.klien||'Klien DAG Studio Design'}`);
+  if(p.pilar!=='edukasi'&&p.pilar!=='studio'){const f=[b.kota&&`📍 ${b.kota}`,b.tipe&&`🏠 ${b.tipe}${b.gaya?' · '+b.gaya:''}`,b.luas&&`📐 ${b.luas} m²`,b.durasi&&`⏱ ${b.durasi}`,b.keunggulan&&`✨ ${b.keunggulan}`].filter(Boolean);if(f.length)parts.push(f.join('\n'));}
+  parts.push(pick(TIER_LINE[b.tier]||TIER_LINE['Middle-High'],r));
+  parts.push(pick(T.ask,r)+'\n'+ctaLine(r));
+  return parts.join('\n\n');
+}
+function generate(p,keepHook){
+  const b=bahanOf(p)||{};const r=rng(p.id+':'+(p.seed||0));
+  if(p.pilar==='edukasi') p.tips=shuffle(TIPS,r).slice(0,p.format==='reels'?3:4); else p.tips=[];
+  let hooks=shuffle(TPL[p.pilar].hooks,r).slice(0,3).map(h=>fill(h,b));
+  if(p.pilar==='testimoni'&&b.testimoni) hooks=[`“${b.testimoni.replace(/^[“"]|[”"]$/g,'').slice(0,110)}”`,...hooks.slice(0,2)];
+  p.hooks=hooks; if(!keepHook||!p.hook) p.hook=hooks[0];
+  p.script=buildScript(p,b,r); p.caption=buildCaption(p,b,r); p.hashtags=buildTags(p,b);
+  p.alt=`${b.tipe||'Proyek'}${b.gaya?' bergaya '+b.gaya.toLowerCase():''} karya DAG Studio Design${b.kota?' di '+b.kota:''}. ${b.keunggulan||''}`.trim();
+  if(!p.title) p.title=`${PILAR[p.pilar].nama} · ${FORMAT[p.format]} — ${b.proyek||'Konten'}`;
+}
+function newPost(b,pilar,format,extra={}){
+  const imgs=(b?.mediaIds||[]).filter(id=>MEM.get(id)?.kind==='image');
+  const vids=(b?.mediaIds||[]).filter(id=>MEM.get(id)?.kind==='video');
+  const p={id:uid(),bahanId:b?.id||null,pilar,format,platforms:format==='reels'?['ig','tiktok','yt']:format==='story'?['ig']:['ig','fb'],status:'draft',seed:0,title:'',mediaIds:format==='reels'?[...vids,...imgs].slice(0,8):imgs.slice(0,format==='single'?1:format==='story'?3:8),finalIds:[],qc:{},schedule:'',metrics:{},createdAt:Date.now(),...extra};
+  generate(p);S.posts.push(p);return p;
+}
+function autopilot(b){
+  const t=TAHAP.indexOf(b.tahap); const plan=[];
+  if(t>=5){plan.push(['portofolio','carousel'],['portofolio','reels'],['edukasi','carousel']);if(b.testimoni)plan.push(['testimoni','single']);plan.push(['portofolio','story']);}
+  else if(t>=4){plan.push(['proses','reels'],['edukasi','carousel'],['proses','story']);}
+  else {plan.push(['proses','reels'],['edukasi','carousel'],['proses','story']);}
+  if(b.before) plan.splice(1,0,['transformasi','carousel']);
+  const made=plan.map(([pl,f])=>newPost(b,pl,f));
+  scheduleAuto(made);
+  save();
+  return made;
+}
+
+/* ================= JADWAL ================= */
+function validTimes(){const t=(S.settings.times||[]).filter(x=>/^\d{1,2}[:.]\d{2}$/.test(x)).map(x=>x.replace('.',':')).sort((a,b)=>a.padStart(5,'0')>b.padStart(5,'0')?1:-1);return t.length?t:['19:30'];}
+function localISO(d){return `${dkey(d)}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;}
+function scheduleAuto(list){
+  const st=S.settings,taken={},perDay={};
+  S.posts.forEach(p=>{if(p.schedule&&p.status!=='terposting'&&!list.includes(p)){taken[p.schedule]=1;const k=p.schedule.slice(0,10);perDay[k]=(perDay[k]||0)+1;}});
+  // urutkan: pilar bergantian, porsi besar didahulukan
+  const queue=[...list].sort((a,b)=>MIX[b.pilar]-MIX[a.pilar]);const ordered=[];let last='';
+  while(queue.length){let i=queue.findIndex(p=>p.pilar!==last);if(i<0)i=0;const p=queue.splice(i,1)[0];ordered.push(p);last=p.pilar;}
+  const times=validTimes(),now=new Date(),day0=new Date();day0.setHours(0,0,0,0);day0.setDate(day0.getDate()+1);
+  for(const p of ordered){
+    // video & story tayang malam (jam terakhir), foto siang (jam pertama)
+    const pref=(p.format==='reels'||p.format==='story')?[...times].reverse():times;
+    p.schedule='';
+    for(let i=0;i<180&&!p.schedule;i++){
+      const d=new Date(day0);d.setDate(day0.getDate()+i);if(!st.days.includes(d.getDay()))continue;
+      const k=dkey(d);if((perDay[k]||0)>=st.maxPerDay)continue;
+      for(const t of pref){const[h,m]=t.split(':').map(Number);const y=new Date(d);y.setHours(h,m,0,0);const iso=localISO(y);if(y>now&&!taken[iso]){p.schedule=iso;taken[iso]=1;perDay[k]=(perDay[k]||0)+1;break;}}
+    }
+  }
+}
+
+/* ================= RENDER: ROUTER & FLOW ================= */
+let VIEW='bahan';
+function go(v){VIEW=v;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo({top:0});}
+function render(){renderFlow();({bahan:renderBahan,produksi:renderProduksi,visual:renderVisual,review:renderReview,jadwal:renderCal,posting:renderPosting,analitik:renderAnalitik,pengaturan:renderSettings})[VIEW]?.();}
+function renderFlow(){
+  const c=s=>S.posts.filter(p=>p.status===s).length;
+  const items=[['bahan',S.bahan.length,'Bahan mentah'],['produksi',c('draft'),'Dalam produksi'],['review',c('review'),'Menunggu review'],['posting',c('terjadwal'),'Siap posting'],['analitik',c('terposting'),'Terposting']];
+  $('#flow').innerHTML=items.map(([v,n,l])=>`<button data-go="${v}"><b>${n}</b><small>${l}</small></button>`).join('');
+}
+function pchip(p){return `<span class="chip"><span class="dot" style="background:var(--p-${p.pilar})"></span>${PILAR[p.pilar].nama}</span>`;}
+function schip(p){return `<span class="chip st-${p.status}">${STATUS[p.status]}</span>`;}
+function cover(p){const id=(p.finalIds||[]).find(i=>MEM.get(i)?.thumb)||(p.mediaIds||[]).find(i=>MEM.get(i)?.thumb);return id?`<img src="${thumbOf(id)}" alt="">`:'';}
+
+/* ================= 1. BAHAN ================= */
+let formMedia=[],editBahan=null;
+function fillSelect(sel,arr,v){sel.innerHTML=arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');}
+function initBahanForm(){fillSelect($('#b-tipe'),TIPE);fillSelect($('#b-gaya'),GAYA);fillSelect($('#b-tahap'),TAHAP,'Finishing');fillSelect($('#b-tier'),TIER);}
+function renderFormThumbs(){$('#formThumbs').innerHTML=formMedia.map(id=>{const m=MEM.get(id);return `<div class="thumb">${m?.thumb?`<img src="${m.thumb}" alt="">`:''}${m?.kind==='video'?'<span class="vid">▶ video</span>':''}<button type="button" class="x" data-rm="${id}" aria-label="Hapus">×</button></div>`;}).join('');}
+async function addFiles(files){
+  const list=[...files];if(!list.length)return;toast(`Memproses ${list.length} file…`);
+  for(const f of list){try{const id=await ingest(f);if(id)formMedia.push(id);}catch(e){console.error(e);toast('Gagal membaca '+f.name);}}
+  renderFormThumbs();toast(`${list.length} file siap`);
+}
+function readForm(){const g=id=>$('#'+id).value.trim();return{proyek:g('b-proyek'),kota:g('b-kota'),tipe:g('b-tipe'),gaya:g('b-gaya'),tahap:g('b-tahap'),tier:g('b-tier'),luas:g('b-luas'),durasi:g('b-durasi'),keunggulan:g('b-unggul'),cerita:g('b-cerita'),testimoni:g('b-testi'),klien:g('b-klien'),before:$('#b-before').checked,izin:$('#b-izin').checked};}
+function resetForm(){$('#bahanForm').reset();initBahanForm();formMedia=[];editBahan=null;renderFormThumbs();$('#bahanFormTitle').textContent='Bahan baru';$('#bahanReset').hidden=true;}
+function loadForm(b){editBahan=b.id;const s=(id,v)=>$('#'+id).value=v||'';s('b-proyek',b.proyek);s('b-kota',b.kota);s('b-tipe',b.tipe);s('b-gaya',b.gaya);s('b-tahap',b.tahap);s('b-tier',b.tier);s('b-luas',b.luas);s('b-durasi',b.durasi);s('b-unggul',b.keunggulan);s('b-cerita',b.cerita);s('b-testi',b.testimoni);s('b-klien',b.klien);$('#b-before').checked=!!b.before;$('#b-izin').checked=!!b.izin;formMedia=[...(b.mediaIds||[])];renderFormThumbs();$('#bahanFormTitle').textContent='Edit bahan';$('#bahanReset').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+function renderBahan(){
+  $('#bahanCount').textContent=S.bahan.length?`(${S.bahan.length})`:'';
+  if(!S.bahan.length){$('#bahanList').innerHTML=`<div class="empty"><b>Belum ada bahan</b>Unggah foto/video proyek di form, atau tekan “Isi contoh bahan” untuk mencoba alurnya.</div>`;return;}
+  $('#bahanList').innerHTML=[...S.bahan].reverse().map(b=>{
+    const n=S.posts.filter(p=>p.bahanId===b.id).length;const first=(b.mediaIds||[]).find(id=>thumbOf(id));
+    const imgs=(b.mediaIds||[]).filter(id=>MEM.get(id)?.kind==='image').length, vids=(b.mediaIds||[]).filter(id=>MEM.get(id)?.kind==='video').length;
+    return `<div class="card bcard"><div class="cover">${first?`<img src="${thumbOf(first)}" alt="">`:''}</div><div class="stack" style="gap:8px">
+      <div><b style="font-family:var(--font-h);font-size:16px">${esc(b.proyek)}</b><div class="small muted">${esc([b.tipe,b.gaya,b.kota].filter(Boolean).join(' · '))}</div></div>
+      <div class="row" style="gap:6px"><span class="chip">${esc(b.tahap)}</span><span class="chip">${esc(b.tier)}</span><span class="chip">${imgs} foto · ${vids} video</span>${b.izin?'<span class="chip st-terposting">Izin publikasi ✓</span>':'<span class="chip" style="color:var(--danger)">Izin belum ada</span>'}${n?`<span class="chip">${n} konten</span>`:''}</div>
+      <div class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-auto="${b.id}">⚡ Autopilot</button><button class="btn btn-ghost btn-sm" data-man="${b.id}">+ Konten</button><button class="btn btn-ghost btn-sm" data-edit="${b.id}">Edit</button><button class="btn btn-danger btn-sm" data-delb="${b.id}">Hapus</button></div>
+    </div></div>`;}).join('');
+}
+async function demo(){
+  const files=['assets/00962ae6d81cbad0cbb490d1023fd0ab.jpg','assets/0121ecc33c9bd8ead6a13c62c78103ab.jpg','assets/01b44793470bfc1ebfda2f976ca1c491.jpg','assets/060983cfa9a0dd8437307e13858d2d9e.jpg','assets/0627e7b92fc204fface9e20065ccac9e.jpg','assets/0d603aff43f0e77dbbe0d557e961f12d.jpg'];
+  toast('Memuat foto contoh…');const ids=[];
+  for(const f of files){try{const bl=await (await fetch(f)).blob();const id=await ingest(new File([bl],f.split('/').pop(),{type:'image/jpeg'}));if(id)ids.push(id);}catch(e){}}
+  const b={id:uid(),proyek:'Contoh — Rumah Keluarga Hartono',kota:'Bekasi',tipe:'Rumah Tinggal',gaya:'Modern Tropis',tahap:'Serah Terima',tier:'Middle-High',luas:'180',durasi:'7 bulan',keunggulan:'Void 2 lantai dengan skylight & ventilasi silang',cerita:'Lahan memanjang 8×22 m membuat bagian tengah rumah gelap. Kami buka void dan skylight di tengah, sehingga cahaya dan angin mengalir ke seluruh ruang.',testimoni:'Rumahnya terasa lega dan adem, anak-anak betah di ruang keluarga.',klien:'Ibu Hartono, Bekasi',before:false,izin:true,mediaIds:ids,createdAt:Date.now()};
+  S.bahan.push(b);save();renderBahan();renderFlow();toast('Bahan contoh ditambahkan — coba ⚡ Autopilot');
+}
+
+/* ================= 2. PRODUKSI ================= */
+let CUR=null,pFilter='aktif';
+function renderProduksi(){
+  const f={aktif:p=>p.status==='draft'||p.status==='review',draft:p=>p.status==='draft',semua:()=>true};
+  $('#pFilter').innerHTML=[['aktif','Aktif'],['draft','Produksi'],['semua','Semua']].map(([k,l])=>`<button class="pill ${pFilter===k?'on':''}" data-pf="${k}">${l}</button>`).join('');
+  const list=S.posts.filter(f[pFilter]).sort((a,b)=>(a.schedule||'9')>(b.schedule||'9')?1:-1);
+  if(CUR&&!postById(CUR))CUR=null; if(!CUR&&list[0])CUR=list[0].id;
+  $('#postList').innerHTML=list.length?list.map(p=>`<button class="pitem ${p.id===CUR?'on':''}" data-open="${p.id}"><div class="im">${cover(p)}</div><div style="min-width:0"><b>${esc(p.hook)}</b><div class="meta">${pchip(p)}<span class="chip">${FORMAT[p.format]}</span>${schip(p)}</div><div class="small muted" style="margin-top:3px">${fmtWhen(p.schedule)}</div></div></button>`).join(''):`<div class="empty"><b>Belum ada konten</b>Jalankan ⚡ Autopilot dari tab Bahan Mentah.</div>`;
+  renderEditor();
+}
+function opt(obj,v){return Object.entries(obj).map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${esc(x.nama||x)}</option>`).join('');}
+function renderEditor(){
+  const p=postById(CUR);const el=$('#editor');
+  if(!p){el.innerHTML='';return;}
+  const b=bahanOf(p);const media=(b?.mediaIds||[]);
+  const tagN=(p.hashtags.match(/#/g)||[]).length, capN=(p.caption+'\n\n'+p.hashtags).length;
+  el.innerHTML=`<div class="card pad stack">
+    <div class="row" style="justify-content:space-between"><div class="row" style="gap:6px">${pchip(p)}${schip(p)}<span class="small muted">${esc(b?.proyek||'Tanpa bahan')}</span></div>
+    <div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" data-act="regen">↻ Generate ulang</button><button class="btn btn-ghost btn-sm" data-act="prompt">Salin prompt Claude</button><button class="btn btn-danger btn-sm" data-act="del">Hapus</button></div></div>
+    <div class="fgrid">
+      <div class="field"><label>Pilar</label><select data-f="pilar">${opt(PILAR,p.pilar)}</select></div>
+      <div class="field"><label>Format</label><select data-f="format">${opt(FORMAT,p.format)}</select></div>
+      <div class="field"><label>Jadwal tayang</label><input type="datetime-local" data-f="schedule" value="${p.schedule||''}"></div>
+      <div class="field"><label>Platform</label><div class="pills">${Object.entries(PLAT).map(([k,l])=>`<button class="pill ${p.platforms.includes(k)?'on':''}" data-plat="${k}">${l}</button>`).join('')}</div></div>
+    </div>
+    <div class="field"><label>Pilih hook (kalimat pembuka 1–2 detik pertama)</label><div class="hooks">${p.hooks.map((h,i)=>`<button class="hook ${h===p.hook?'on':''}" data-hook="${i}">${esc(h)}</button>`).join('')}</div><div class="hint" style="margin-top:4px">Atau tulis hook sendiri:</div><input data-f="hook" value="${esc(p.hook)}"></div>
+    <div class="field"><label>${p.format==='reels'?'Naskah & shot list video':p.format==='story'?'Susunan frame story':'Susunan slide'}</label><textarea data-f="script" rows="${p.format==='single'?3:7}">${esc(p.script)}</textarea></div>
+    <div class="field"><label>Caption</label><textarea data-f="caption" rows="12">${esc(p.caption)}</textarea><div class="counter ${capN>2200?'bad':''}" id="capN">${capN} / 2.200 karakter (IG)</div></div>
+    <div class="field"><label>Hashtag</label><textarea data-f="hashtags" rows="2">${esc(p.hashtags)}</textarea><div class="counter ${tagN>30?'bad':''}" id="tagN">${tagN} hashtag · ideal 8–15</div></div>
+    <div class="field"><label>Alt text (aksesibilitas & SEO)</label><input data-f="alt" value="${esc(p.alt)}"></div>
+    ${media.length?`<div class="field"><label>Media dari bahan (klik untuk pilih)</label><div class="thumbs">${media.map(id=>{const m=MEM.get(id);return `<div class="thumb ${p.mediaIds.includes(id)?'sel':''}" data-pick="${id}" role="button" tabindex="0">${m?.thumb?`<img src="${m.thumb}" alt="">`:''}${m?.kind==='video'?'<span class="vid">▶</span>':''}</div>`;}).join('')}</div></div>`:''}
+    <div class="row end">${p.status==='draft'?`<button class="btn btn-ghost" data-go="visual">Lanjut ke Studio Visual</button><button class="btn btn-primary" data-act="toReview">Kirim ke Review →</button>`:p.status==='review'?`<button class="btn btn-ghost" data-act="toDraft">Tarik ke produksi</button><button class="btn btn-primary" data-go="review">Buka Review →</button>`:`<span class="small muted">Status: ${STATUS[p.status]}</span>`}</div>
+  </div>`;
+}
+function claudePrompt(p){const b=bahanOf(p)||{};return `Gunakan skill dag-content-creator.\nBuatkan konten ${FORMAT[p.format]} untuk ${p.platforms.map(k=>PLAT[k]).join(', ')} — pilar "${PILAR[p.pilar].nama}" (${PILAR[p.pilar].desc}).\n\nBrand: DAG Studio Design — studio arsitektur, interior & konstruksi. Tagline: Shaping Spaces, Building Futures. Target: klien middle–high (juga middle–low). Nada: hangat, emosional, berkelas, lugas, tidak lebay.\n\nFakta proyek:\n- Tipe: ${b.tipe||'-'} · Gaya: ${b.gaya||'-'} · Kota: ${b.kota||'-'}\n- Tahap: ${b.tahap||'-'} · Luas: ${b.luas?b.luas+' m²':'-'} · Durasi: ${b.durasi||'-'} · Segmen: ${b.tier||'-'}\n- Keunggulan: ${b.keunggulan||'-'}\n- Cerita: ${b.cerita||'-'}\n- Testimoni: ${b.testimoni||'-'}\n\nDraf saat ini:\nHOOK: ${p.hook}\n\nNASKAH:\n${p.script}\n\nCAPTION:\n${p.caption}\n\nMinta: 5 hook alternatif (≤12 kata), naskah/slide yang lebih tajam, caption final (≤1.500 karakter, emosional + info + CTA DM "${S.settings.ctaWord||'KONSULTASI'}"), 12 hashtag relevan Indonesia, dan versi caption pendek untuk TikTok. Jangan mengarang angka atau fakta di luar data di atas.`;}
+
+/* ================= 3. VISUAL ================= */
+const RATIO={'4:5':[1080,1350,'Feed 4:5'],'1:1':[1080,1080,'Persegi 1:1'],'9:16':[1080,1920,'Story/Reels 9:16']};
+let V={post:null,ratio:'4:5',pos:50,renders:[]};let LOGO=null;
+function loadLogo(){return new Promise(r=>{if(LOGO)return r(LOGO);const i=new Image();i.onload=()=>{LOGO=i;r(i);};i.onerror=()=>r(null);i.src=LOGO_SRC;});}
+function renderVisual(){
+  const posts=S.posts.filter(p=>p.status!=='terposting');
+  if(!V.post||!postById(V.post))V.post=(postById(CUR)&&postById(CUR).status!=='terposting'?CUR:posts[0]?.id)||null;
+  $('#vPost').innerHTML=posts.length?posts.map(p=>`<option value="${p.id}" ${p.id===V.post?'selected':''}>${esc(FORMAT[p.format]+' · '+p.hook.slice(0,60))}</option>`).join(''):'<option>Belum ada konten</option>';
+  const p=postById(V.post);
+  if(p&&!V.ratioSet)V.ratio=p.format==='story'||p.format==='reels'?'9:16':'4:5';
+  $('#vRatio').innerHTML=Object.entries(RATIO).map(([k,v])=>`<button class="pill ${V.ratio===k?'on':''}" data-ratio="${k}">${v[2]}</button>`).join('');
+  $('#vPosVal').textContent=V.pos+'%';
+  $('#vHead').value=p?.coverText??(p?.hook||'');
+  const b=p&&bahanOf(p);const media=(b?.mediaIds||[]).filter(id=>MEM.get(id)?.kind==='image');
+  $('#vMedia').innerHTML=media.length?media.map(id=>`<div class="thumb ${p.mediaIds.includes(id)?'sel':''}" data-vpick="${id}" role="button" tabindex="0"><img src="${thumbOf(id)}" alt="">${p.mediaIds.includes(id)?`<span class="vid">#${p.mediaIds.filter(x=>MEM.get(x)?.kind==='image').indexOf(id)+1}</span>`:''}</div>`).join(''):'<div class="muted small">Konten ini belum punya foto. Tambahkan di Bahan Mentah.</div>';
+  const fin=(p?.finalIds||[]).filter(id=>MEM.get(id));
+  if(!V.renders.length){$('#vOut').innerHTML=fin.length?fin.map((id,i)=>`<figure><img src="${thumbOf(id)}" alt=""><figcaption>${esc(MEM.get(id).name)}</figcaption></figure>`).join(''):'<div class="muted small">Belum ada render.</div>';$('#vInfo').textContent=fin.length?`${fin.length} file final tersimpan`:'';}
+  $('#vSave').disabled=$('#vZip').disabled=!V.renders.length;
+  const vid=fin.find(id=>MEM.get(id)?.kind==='video');$('#vVideoInfo').textContent=vid?`Video final: ${MEM.get(vid).name}`:'Untuk Reels/TikTok: ekspor 1080×1920, 30 fps, ≤ 90 detik.';
+  $('#capcutBox').innerHTML=p&&(p.format==='reels'||p.format==='story')?`<h3 class="h3" style="margin-bottom:8px">Checklist edit CapCut</h3><div class="small" style="line-height:1.8">☐ Rasio 9:16, resolusi 1080p, 30 fps<br>☐ Hook teks besar di 2 detik pertama: “${esc(p.hook)}”<br>☐ Potong mengikuti beat; tiap shot 0,8–1,5 detik<br>☐ Teks di area aman (tidak tertutup tombol IG/TikTok)<br>☐ Musik instrumental bebas royalti, volume suara asli dicek<br>☐ Logo DAG di akhir + CTA “DM ${esc(S.settings.ctaWord||'KONSULTASI')}”<br>☐ Sampul (cover) dibuat dari Studio Visual rasio 9:16</div><div class="hint" style="margin-top:8px">Bisa juga minta Claude mengerjakan edit di PC studio dengan skill <b>dag-capcut-editor</b> memakai naskah dari tab 2.</div>`:'<div class="small muted">Konten foto: render di atas sudah menjadi file final siap unggah.</div>';
+}
+function wrapText(ctx,text,maxW){const words=text.split(/\s+/),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=w;}else l=t;}if(l)lines.push(l);return lines;}
+async function drawSlide(kind,img,o){
+  const[W,H]=RATIO[o.ratio];const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  if(kind==='cta'){
+    x.fillStyle='#141414';x.fillRect(0,0,W,H);
+    const g=x.createRadialGradient(W/2,H*.35,10,W/2,H*.35,W*.8);g.addColorStop(0,'rgba(255,106,0,.18)');g.addColorStop(1,'rgba(255,106,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    if(LOGO){const lw=W*.34,lh=lw*LOGO.height/LOGO.width;x.drawImage(LOGO,(W-lw)/2,H*.26-lh/2,lw,lh);}
+    x.fillStyle='#f4f3f1';x.textAlign='center';x.font=`700 ${W*.062}px Jost`;
+    const ls=wrapText(x,'Wujudkan ruang impianmu bersama DAG Studio Design',W*.8);let y=H*.44;ls.forEach(l=>{x.fillText(l,W/2,y);y+=W*.075;});
+    x.font=`400 ${W*.03}px Poppins`;x.fillStyle='#c2c0bc';y+=W*.02;
+    ['Arsitektur · Interior · Konstruksi',S.settings.ig?'@'+S.settings.ig:'',S.settings.wa?'WA '+S.settings.wa:''].filter(Boolean).forEach(l=>{x.fillText(l,W/2,y);y+=W*.048;});
+    const bw=W*.56,bh=W*.1,bx=(W-bw)/2,by=y+W*.04;x.fillStyle='#FF6A00';x.beginPath();x.roundRect(bx,by,bw,bh,bh/2);x.fill();
+    x.fillStyle='#fff';x.font=`600 ${W*.034}px Poppins`;x.textBaseline='middle';x.fillText(`DM "${S.settings.ctaWord||'KONSULTASI'}"`,W/2,by+bh/2);x.textBaseline='alphabetic';
+    x.font=`500 ${W*.024}px Poppins`;x.fillStyle='#8f8d8a';x.fillText('Shaping Spaces, Building Futures',W/2,H-W*.07);
+    return c;
+  }
+  const iw=img.width,ih=img.height,s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s;
+  x.drawImage(img,(W-dw)/2,(H-dh)*(o.pos/100),dw,dh);
+  if(kind==='cover'&&o.title){
+    const g=x.createLinearGradient(0,H*.4,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,H*.4,W,H*.6);
+    x.font=`700 ${W*.068}px Jost`;const ls=wrapText(x,o.title,W*.84).slice(0,4);const lh=W*.078;let y=H-W*.17-(ls.length-1)*lh;
+    x.fillStyle='#FF6A00';x.fillRect(W*.08,y-lh-W*.012,W*.09,W*.012);
+    x.fillStyle='#fff';x.textAlign='left';ls.forEach(l=>{x.fillText(l,W*.08,y);y+=lh;});
+    if(o.sub){x.font=`500 ${W*.03}px Poppins`;x.fillStyle='rgba(255,255,255,.85)';x.fillText(o.sub,W*.08,y+W*.01);}
+  }
+  if(o.logo&&LOGO){const lw=W*.11,lh=lw*LOGO.height/LOGO.width;x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=W*.015;x.globalAlpha=.92;x.drawImage(LOGO,W-lw-W*.05,kind==='cover'?W*.05:H-lh-W*.05,lw,lh);x.restore();}
+  return c;
+}
+async function doRender(){
+  const p=postById(V.post);if(!p)return;const imgs=p.mediaIds.filter(id=>MEM.get(id)?.kind==='image'&&MEM.get(id).blob);
+  if(!imgs.length){toast('Pilih minimal satu foto');return;}
+  await loadLogo();try{await Promise.all([document.fonts.load(`700 60px Jost`),document.fonts.load(`500 30px Poppins`),document.fonts.load(`600 30px Poppins`)]);}catch(e){}
+  const b=bahanOf(p)||{};p.coverText=$('#vHead').value.trim();
+  const o={ratio:V.ratio,pos:V.pos,logo:$('#vLogo').checked,title:$('#vTitle').checked?p.coverText:'',sub:[b.tipe,b.kota].filter(Boolean).join(' · ')};
+  const list=p.format==='single'?imgs.slice(0,1):imgs; V.renders=[];
+  $('#vInfo').textContent='Merender…';
+  for(let i=0;i<list.length;i++){const bmp=await createImageBitmap(MEM.get(list[i]).blob);const c=await drawSlide(i===0?'cover':'photo',bmp,o);V.renders.push({canvas:c,name:`${slug(p.pilar)}-${pad2(i+1)}.jpg`});}
+  if($('#vCta').checked&&p.format!=='single'){V.renders.push({canvas:await drawSlide('cta',null,o),name:`${slug(p.pilar)}-${pad2(V.renders.length+1)}-cta.jpg`});}
+  $('#vOut').innerHTML=V.renders.map(r=>`<figure><img src="${r.canvas.toDataURL('image/jpeg',.7)}" alt=""><figcaption>${r.name}</figcaption></figure>`).join('');
+  $('#vInfo').textContent=`${V.renders.length} slide · ${RATIO[V.ratio].slice(0,2).join('×')} px`;
+  $('#vSave').disabled=$('#vZip').disabled=false;save();
+}
+async function saveRenders(){
+  const p=postById(V.post);if(!p||!V.renders.length)return;
+  for(const id of (p.finalIds||[]))if(MEM.get(id)?.kind==='image')await IDB.del(id);
+  p.finalIds=(p.finalIds||[]).filter(id=>MEM.get(id));
+  for(const r of V.renders){const id=uid();const blob=await toBlob(r.canvas,.92);await IDB.put({id,name:r.name,type:'image/jpeg',kind:'image',blob,thumb:fitCanvas(r.canvas,360).toDataURL('image/jpeg',.72),final:true});p.finalIds.push(id);}
+  V.renders=[];save();renderVisual();toast('File final tersimpan di konten');
+}
+async function zipBlobs(items,name){
+  if(items.length===1){download(items[0].blob,items[0].name);return;}
+  if(!window.JSZip){items.forEach((it,i)=>setTimeout(()=>download(it.blob,it.name),i*400));return;}
+  const z=new JSZip();items.forEach(it=>z.file(it.name,it.blob));download(await z.generateAsync({type:'blob'}),name+'.zip');
+}
+
+/* ================= 4. REVIEW ================= */
+function renderReview(){
+  const list=S.posts.filter(p=>p.status==='review');
+  if(!list.length){$('#reviewList').innerHTML=`<div class="empty"><b>Tidak ada antrean review</b>Konten yang dikirim dari tab Naskah & Caption akan muncul di sini.</div>`;return;}
+  $('#reviewList').innerHTML=list.map(p=>{const b=bahanOf(p)||{};const ok=QC.every(([k])=>p.qc?.[k]);const fin=(p.finalIds||[]).length;
+    return `<div class="card pad" style="margin-bottom:14px"><div class="grid2b">
+      <div class="igmock"><div class="top"><div class="av"><img src="${LOGO_SRC}" alt=""></div>${esc(S.settings.ig||'dagstudio')}<span class="small muted" style="margin-left:auto;font-weight:400">${FORMAT[p.format]}</span></div><div class="media">${cover(p)}</div><div class="cap"><b>${esc(S.settings.ig||'dagstudio')}</b> ${esc(p.caption)}\n\n<span style="color:#2f6fb0">${esc(p.hashtags)}</span></div></div>
+      <div class="stack">
+        <div class="row" style="gap:6px">${pchip(p)}<span class="chip">${esc(b.proyek||'')}</span><span class="chip">${fmtWhen(p.schedule)}</span><span class="chip ${fin?'st-terposting':''}">${fin?fin+' file final':'Belum ada file final'}</span></div>
+        <div class="lbl">Checklist QC</div>
+        ${QC.map(([k,l])=>`<label class="check"><input type="checkbox" data-qc="${p.id}:${k}" ${p.qc?.[k]?'checked':''}> ${l}${k==='izin'&&!b.izin?' <span class="small" style="color:var(--danger)">(bahan belum ditandai berizin)</span>':''}</label>`).join('')}
+        <div class="field"><label>Catatan revisi</label><textarea rows="2" data-note="${p.id}" placeholder="mis. ganti foto sampul, hook kurang kuat…">${esc(p.note||'')}</textarea></div>
+        <div class="row end"><button class="btn btn-ghost" data-revisi="${p.id}">Minta revisi</button><button class="btn btn-ghost" data-open2="${p.id}">Edit</button><button class="btn btn-ok" data-approve="${p.id}" ${ok?'':'disabled'}>Setujui & antrekan</button></div>
+      </div></div></div>`;}).join('');
+}
+
+/* ================= 5. JADWAL ================= */
+let calMonth=new Date();calMonth.setDate(1);
+function renderCal(){
+  $('#calTitle').textContent=`${BULAN[calMonth.getMonth()]} ${calMonth.getFullYear()}`;
+  const un=S.posts.filter(p=>!p.schedule&&p.status!=='terposting');
+  $('#unsched').textContent=un.length?`${un.length} konten belum dijadwalkan.`:'Semua konten aktif sudah terjadwal.';
+  $('#legend').innerHTML=Object.entries(PILAR).map(([k,v])=>`<span class="chip"><span class="dot" style="background:var(--p-${k})"></span>${v.nama} · ideal ${MIX[k]}%</span>`).join('');
+  const start=new Date(calMonth);start.setDate(1-((start.getDay()+6)%7));const today=dkey(new Date());
+  const by={};S.posts.forEach(p=>{if(p.schedule)(by[p.schedule.slice(0,10)]=by[p.schedule.slice(0,10)]||[]).push(p);});
+  let h=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dkey(d);const ev=(by[k]||[]).sort((a,b)=>a.schedule>b.schedule?1:-1);
+    h+=`<div class="day ${d.getMonth()!==calMonth.getMonth()?'out':''} ${k===today?'today':''} ${S.settings.days.includes(d.getDay())?'slot':''}"><span class="dn">${d.getDate()}</span>${ev.map(p=>`<button class="ev" data-open2="${p.id}" style="border-left-color:var(--p-${p.pilar});${p.status==='terposting'?'opacity:.55':''}" title="${esc(p.hook)}">${p.schedule.slice(11)} ${esc(FORMAT[p.format].split('/')[0])}${p.status==='terposting'?' ✓':''}</button>`).join('')}</div>`;}
+  $('#cal').innerHTML=h;
+}
+function icsDate(s){return new Date(s).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+function exportICS(){
+  const ev=S.posts.filter(p=>p.schedule&&p.status!=='terposting');if(!ev.length){toast('Belum ada jadwal');return;}
+  const e=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DAG Studio//Content Studio//ID','CALSCALE:GREGORIAN'];
+  ev.forEach(p=>{const end=new Date(new Date(p.schedule).getTime()+15*60000);L.push('BEGIN:VEVENT',`UID:${p.id}@dag-konten`,`DTSTAMP:${icsDate(new Date())}`,`DTSTART:${icsDate(p.schedule)}`,`DTEND:${icsDate(end)}`,`SUMMARY:${e('Posting '+FORMAT[p.format]+' — '+PILAR[p.pilar].nama)}`,`DESCRIPTION:${e(p.hook+'\n\nPlatform: '+p.platforms.map(k=>PLAT[k]).join(', ')+'\nStatus: '+STATUS[p.status])}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Waktunya posting konten DAG','TRIGGER:-PT30M','END:VALARM','END:VEVENT');});
+  L.push('END:VCALENDAR');download(new Blob([L.join('\r\n')],{type:'text/calendar'}),'jadwal-konten-dag.ics');
+}
+
+/* ================= 6. POSTING ================= */
+function captionFor(p,plat){
+  if(plat==='tiktok'||plat==='yt'){const paras=p.caption.split('\n\n');return `${paras[0]}\n\n${paras[paras.length-1]}\n\n${p.hashtags.split(' ').slice(0,5).join(' ')}`;}
+  return `${p.caption}\n.\n.\n${p.hashtags}`;
+}
+const OPEN={ig:'https://www.instagram.com/',tiktok:'https://www.tiktok.com/upload',fb:'https://business.facebook.com/latest/composer',yt:'https://studio.youtube.com/'};
+function renderPosting(){
+  const list=S.posts.filter(p=>p.status==='terjadwal').sort((a,b)=>(a.schedule||'9')>(b.schedule||'9')?1:-1);
+  if(!list.length){$('#postingList').innerHTML=`<div class="empty"><b>Antrean kosong</b>Konten yang disetujui di tab Review muncul di sini sesuai jadwal.</div>`;return;}
+  const now=new Date(),tk=dkey(now);const g={'Terlewat':[],'Hari ini':[],'Mendatang':[],'Tanpa jadwal':[]};
+  list.forEach(p=>{if(!p.schedule)g['Tanpa jadwal'].push(p);else if(p.schedule.slice(0,10)===tk)g['Hari ini'].push(p);else if(new Date(p.schedule)<now)g['Terlewat'].push(p);else g['Mendatang'].push(p);});
+  $('#postingList').innerHTML=Object.entries(g).filter(([,v])=>v.length).map(([k,v])=>`<div class="grp">${k}<span class="chip">${v.length}</span></div>`+v.map(p=>{const fin=(p.finalIds||[]).length;return `<div class="card post">
+    <div class="im">${cover(p)}</div>
+    <div style="min-width:0"><div class="row" style="gap:6px">${pchip(p)}<span class="chip">${FORMAT[p.format]}</span><span class="chip">${fmtWhen(p.schedule)}</span>${p.sentAt?'<span class="chip st-terposting">Terkirim ke webhook</span>':''}</div>
+      <b style="display:block;margin-top:8px;font-size:14px">${esc(p.hook)}</b><div class="cap">${esc(p.caption)}</div>
+      <div class="row" style="gap:6px;margin-top:8px">${p.platforms.map(k=>`<button class="btn btn-ghost btn-sm" data-cap="${p.id}:${k}">Salin caption ${PLAT[k]}</button>`).join('')}</div></div>
+    <div class="acts"><button class="btn btn-dark btn-sm" data-dl="${p.id}">Unduh media (${fin||p.mediaIds.length})</button>${p.platforms.map(k=>`<a class="btn btn-ghost btn-sm" href="${OPEN[k]}" target="_blank" rel="noopener">Buka ${PLAT[k]} ↗</a>`).join('')}<button class="btn btn-ghost btn-sm" data-hook1="${p.id}" ${S.settings.webhook?'':'disabled title="Isi URL webhook di Pengaturan"'}>Kirim ke webhook</button><button class="btn btn-ok btn-sm" data-posted="${p.id}">✓ Tandai terposting</button></div>
+  </div>`;}).join('')).join('');
+}
+async function mediaItems(p){const ids=(p.finalIds||[]).length?p.finalIds:p.mediaIds;return ids.map(id=>MEM.get(id)).filter(m=>m&&m.blob).map((m,i)=>({blob:m.blob,name:`${pad2(i+1)}-${m.name}`}));}
+const blobToDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});
+async function sendWebhook(p){
+  const url=S.settings.webhook;if(!url){toast('Isi URL webhook di Pengaturan');return false;}
+  const payload={source:'DAG Content Studio',id:p.id,title:p.title,format:p.format,pillar:p.pilar,platforms:p.platforms,schedule:p.schedule,schedule_iso:p.schedule?new Date(p.schedule).toISOString():null,hook:p.hook,caption_instagram:captionFor(p,'ig'),caption_tiktok:captionFor(p,'tiktok'),hashtags:p.hashtags,alt_text:p.alt,media:[]};
+  const items=await mediaItems(p);
+  payload.media=S.settings.sendMedia?await Promise.all(items.map(async it=>({name:it.name,type:it.blob.type,data_url:await blobToDataURL(it.blob)}))):items.map(it=>({name:it.name,type:it.blob.type}));
+  const body=JSON.stringify(payload);
+  try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw new Error('HTTP '+r.status);}
+  catch(e){try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body});}catch(e2){toast('Gagal kirim: '+e2.message);return false;}}
+  p.sentAt=Date.now();save();return true;
+}
+function exportCSV(){
+  const list=S.posts.filter(p=>p.status==='terjadwal'&&p.schedule);if(!list.length){toast('Tidak ada konten terjadwal');return;}
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const rows=[['Text','Posting Time','Platforms','Format','Pillar','Media Files','Alt Text'].join(',')];
+  list.forEach(p=>rows.push([captionFor(p,'ig'),p.schedule.replace('T',' '),p.platforms.map(k=>PLAT[k]).join('|'),FORMAT[p.format],PILAR[p.pilar].nama,'',p.alt].map(q).join(',')));
+  download(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv'}),'antrean-posting-dag.csv');
+}
+
+/* ================= 7. ANALITIK ================= */
+const MET=[['reach','Jangkauan'],['likes','Suka'],['comments','Komentar'],['saves','Simpan'],['shares','Bagikan'],['leads','Lead DM/WA']];
+const er=p=>{const m=p.metrics||{};const r=+m.reach||0;return r?((+m.likes||0)+(+m.comments||0)+(+m.saves||0)+(+m.shares||0))/r*100:null;};
+function renderAnalitik(){
+  const posted=S.posts.filter(p=>p.status==='terposting').sort((a,b)=>(b.postedAt||0)-(a.postedAt||0));
+  const now=new Date(),mk=`${now.getFullYear()}-${pad2(now.getMonth()+1)}`;
+  const month=posted.filter(p=>(p.schedule||dkey(new Date(p.postedAt||0))).startsWith(mk));
+  const ers=posted.map(er).filter(x=>x!=null);const leads=posted.reduce((s,p)=>s+(+p.metrics?.leads||0),0);const reach=posted.reduce((s,p)=>s+(+p.metrics?.reach||0),0);
+  $('#kpis').innerHTML=[['Terposting bulan ini',month.length],['Total jangkauan',reach.toLocaleString('id-ID')],['Rata-rata engagement',ers.length?(ers.reduce((a,b)=>a+b,0)/ers.length).toFixed(1)+'%':'—'],['Total lead',leads]].map(([l,v])=>`<div class="card kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+  const per={};Object.keys(PILAR).forEach(k=>per[k]={er:[],leads:0,n:0});
+  posted.forEach(p=>{const e=er(p);per[p.pilar].n++;if(e!=null)per[p.pilar].er.push(e);per[p.pilar].leads+=(+p.metrics?.leads||0);});
+  const avg=k=>per[k].er.length?per[k].er.reduce((a,b)=>a+b,0)/per[k].er.length:0;
+  const maxE=Math.max(1,...Object.keys(PILAR).map(avg)),maxL=Math.max(1,...Object.keys(PILAR).map(k=>per[k].leads));
+  $('#barsEr').innerHTML=Object.keys(PILAR).map(k=>`<div class="bar"><span>${PILAR[k].nama}</span><div class="tr"><div class="fi" style="width:${avg(k)/maxE*100}%;background:var(--p-${k})"></div></div><span>${per[k].er.length?avg(k).toFixed(1)+'%':'—'}</span></div>`).join('');
+  $('#barsLead').innerHTML=Object.keys(PILAR).map(k=>`<div class="bar"><span>${PILAR[k].nama}</span><div class="tr"><div class="fi" style="width:${per[k].leads/maxL*100}%;background:var(--p-${k})"></div></div><span>${per[k].leads}</span></div>`).join('');
+  const rec=[];const total=posted.length;
+  if(total<6)rec.push(`Kumpulkan minimal 6–8 posting dengan angka lengkap agar rekomendasi akurat (saat ini ${total}).`);
+  else{const best=Object.keys(PILAR).filter(k=>per[k].er.length).sort((a,b)=>avg(b)-avg(a))[0];const bestL=Object.keys(PILAR).sort((a,b)=>per[b].leads-per[a].leads)[0];
+    if(best)rec.push(`Engagement tertinggi: <b>${PILAR[best].nama}</b> (${avg(best).toFixed(1)}%). Naikkan porsinya 5–10% bulan depan.`);
+    if(per[bestL].leads)rec.push(`Lead terbanyak datang dari <b>${PILAR[bestL].nama}</b> — pilar ini paling dekat ke penjualan; pastikan CTA-nya selalu jelas.`);
+    Object.keys(PILAR).forEach(k=>{const share=per[k].n/total*100;if(share<MIX[k]-8)rec.push(`Porsi <b>${PILAR[k].nama}</b> baru ${share.toFixed(0)}% (ideal ${MIX[k]}%).`);});
+    const hours={};posted.forEach(p=>{const e=er(p);if(e!=null&&p.schedule){const h=p.schedule.slice(11,13);(hours[h]=hours[h]||[]).push(e);}});const hb=Object.entries(hours).filter(([,v])=>v.length>=2).sort((a,b)=>b[1].reduce((x,y)=>x+y,0)/b[1].length-a[1].reduce((x,y)=>x+y,0)/a[1].length)[0];if(hb)rec.push(`Jam dengan engagement terbaik: sekitar <b>${hb[0]}.00</b>.`);}
+  rec.push('Patokan sehat untuk akun arsitektur: engagement 3–6%, simpan (save) tinggi pada konten edukasi, dan setiap lead dicatat di Client Hub.');
+  $('#reco').innerHTML=rec.map(r=>'• '+r).join('<br>');
+  $('#metricTable').innerHTML=posted.length?`<tr><th>Konten</th><th>Tayang</th>${MET.map(([,l])=>`<th>${l}</th>`).join('')}<th>ER</th><th>Link</th></tr>`+posted.map(p=>`<tr><td style="min-width:200px"><div class="row" style="gap:6px">${pchip(p)}<span class="small">${esc(p.hook.slice(0,48))}</span></div></td><td class="small" style="white-space:nowrap">${p.schedule?p.schedule.slice(0,10):'—'}</td>${MET.map(([k])=>`<td><input type="number" min="0" data-m="${p.id}:${k}" value="${p.metrics?.[k]??''}"></td>`).join('')}<td><b>${er(p)!=null?er(p).toFixed(1)+'%':'—'}</b></td><td>${p.postedUrl?`<a href="${esc(p.postedUrl)}" target="_blank" rel="noopener">buka ↗</a>`:''}</td></tr>`).join(''):`<tr><td class="muted">Belum ada konten terposting.</td></tr>`;
+}
+
+/* ================= PENGATURAN ================= */
+function renderSettings(){const s=S.settings;$('#s-ig').value=s.ig;$('#s-wa').value=s.wa;$('#s-cta').value=s.ctaWord;$('#s-link').value=s.link;$('#s-tags').value=s.brandTags;$('#s-times').value=s.times.join(', ');$('#s-max').value=s.maxPerDay;$('#s-hook').value=s.webhook;$('#s-media').checked=s.sendMedia;
+  $('#s-days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" class="pill ${s.days.includes(d)?'on':''}" data-day="${d}">${HARI[d]}</button>`).join('');}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,[data-pick],[data-vpick],a');if(!t)return;const d=t.dataset;
+  if(t.classList.contains('tab'))return go(d.v);
+  if(d.go)return go(d.go);
+  if(d.rm){formMedia=formMedia.filter(x=>x!==d.rm);return renderFormThumbs();}
+  if(d.auto){const b=S.bahan.find(x=>x.id===d.auto);const m=autopilot(b);CUR=m[0]?.id;toast(`⚡ ${m.length} konten dibuat & dijadwalkan`);return go('produksi');}
+  if(d.man){const b=S.bahan.find(x=>x.id===d.man);const p=newPost(b,'portofolio','carousel');save();CUR=p.id;return go('produksi');}
+  if(d.edit)return loadForm(S.bahan.find(x=>x.id===d.edit));
+  if(d.delb){const b=S.bahan.find(x=>x.id===d.delb);const n=S.posts.filter(p=>p.bahanId===b.id).length;if(!confirm(`Hapus bahan "${b.proyek}"?${n?` ${n} konten terkait tetap disimpan tanpa foto bahan.`:''}`))return;
+    const used=new Set(S.posts.filter(p=>p.bahanId===b.id).flatMap(p=>p.mediaIds));for(const id of b.mediaIds||[])if(!used.has(id))await IDB.del(id);S.bahan=S.bahan.filter(x=>x!==b);save();return render();}
+  if(d.pf){pFilter=d.pf;return renderProduksi();}
+  if(d.open){CUR=d.open;return renderProduksi();}
+  if(d.open2){CUR=d.open2;pFilter='semua';return go('produksi');}
+  const p=postById(CUR);
+  if(d.hook&&p){p.hook=p.hooks[+d.hook];p.caption=p.caption.replace(/^.*?(\n|$)/,p.hook+'$1');p.script=buildScript(p,bahanOf(p)||{},rng(p.id));save();return renderEditor();}
+  if(d.plat&&p){p.platforms=p.platforms.includes(d.plat)?p.platforms.filter(x=>x!==d.plat):[...p.platforms,d.plat];save();return renderEditor();}
+  if(d.pick&&p){p.mediaIds=p.mediaIds.includes(d.pick)?p.mediaIds.filter(x=>x!==d.pick):[...p.mediaIds,d.pick];save();return renderEditor();}
+  if(d.act&&p){
+    if(d.act==='regen'){p.seed=(p.seed||0)+1;p.hook='';generate(p);save();toast('Variasi baru dibuat');return renderProduksi();}
+    if(d.act==='prompt')return copy(claudePrompt(p));
+    if(d.act==='del'){if(!confirm('Hapus konten ini?'))return;for(const id of p.finalIds||[])await IDB.del(id);S.posts=S.posts.filter(x=>x!==p);CUR=null;save();return renderProduksi();}
+    if(d.act==='toReview'){p.status='review';save();toast('Masuk antrean review');return renderProduksi();}
+    if(d.act==='toDraft'){p.status='draft';save();return renderProduksi();}
+  }
+  if(d.ratio){V.ratio=d.ratio;V.ratioSet=true;V.renders=[];return renderVisual();}
+  if(d.vpick){const vp=postById(V.post);vp.mediaIds=vp.mediaIds.includes(d.vpick)?vp.mediaIds.filter(x=>x!==d.vpick):[...vp.mediaIds,d.vpick];V.renders=[];save();return renderVisual();}
+  if(d.approve){const q=postById(d.approve);q.status='terjadwal';q.approvedAt=Date.now();if(!q.schedule)scheduleAuto([q]);save();toast('Disetujui — masuk antrean posting');return render();}
+  if(d.revisi){const q=postById(d.revisi);q.status='draft';save();toast('Dikembalikan ke produksi');return render();}
+  if(d.cap){const[id,k]=d.cap.split(':');return copy(captionFor(postById(id),k));}
+  if(d.dl){const q=postById(d.dl);const it=await mediaItems(q);if(!it.length)return toast('Tidak ada file media tersimpan');return zipBlobs(it,'dag-'+slug(q.pilar)+'-'+(q.schedule||'').slice(0,10));}
+  if(d.hook1){const q=postById(d.hook1);if(await sendWebhook(q)){toast('Terkirim ke webhook');renderPosting();}return;}
+  if(d.posted){const q=postById(d.posted);const url=prompt('Tempel link posting (opsional, untuk analitik):','');if(url===null)return;q.status='terposting';q.postedAt=Date.now();q.postedUrl=url.trim();if(!q.schedule)q.schedule=localISO(new Date());save();toast('Tercatat terposting — isi angka di Analitik nanti');return render();}
+  if(d.day!=null&&t.closest('#s-days')){t.classList.toggle('on');return;}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.f){const p=postById(CUR);if(!p)return;if(d.f==='hook'){const old=p.hook;if(old&&p.caption.startsWith(old)){p.caption=t.value+p.caption.slice(old.length);const ca=$('[data-f=caption]');if(ca)ca.value=p.caption;}}p[d.f]=t.value;
+    if(d.f==='caption'||d.f==='hashtags'){const n=(p.caption+'\n\n'+p.hashtags).length,tn=(p.hashtags.match(/#/g)||[]).length;const c=$('#capN'),g=$('#tagN');c.textContent=`${n} / 2.200 karakter (IG)`;c.classList.toggle('bad',n>2200);g.textContent=`${tn} hashtag · ideal 8–15`;g.classList.toggle('bad',tn>30);}
+    clearTimeout(t._s);t._s=setTimeout(save,300);return;}
+  if(d.note){postById(d.note).note=t.value;clearTimeout(t._s);t._s=setTimeout(save,300);return;}
+  if(d.m){const[id,k]=d.m.split(':');const p=postById(id);p.metrics=p.metrics||{};p.metrics[k]=t.value;clearTimeout(window._ms);window._ms=setTimeout(()=>{save();const y=window.scrollY;renderAnalitik();window.scrollTo({top:y});},900);return;}
+  if(t.id==='vPos'){V.pos=+t.value;$('#vPosVal').textContent=V.pos+'%';}
+  if(t.id==='vHead'){const p=postById(V.post);if(p){p.coverText=t.value;save();}}
+});
+document.addEventListener('change',async e=>{
+  const t=e.target,d=t.dataset;
+  if(d.f==='pilar'||d.f==='format'){const p=postById(CUR);p[d.f]=t.value;p.title='';p.hook='';generate(p);save();return renderProduksi();}
+  if(d.f==='schedule'){save();return;}
+  if(d.qc){const[id,k]=d.qc.split(':');const p=postById(id);p.qc=p.qc||{};p.qc[k]=t.checked;save();const btn=$(`[data-approve="${id}"]`);if(btn)btn.disabled=!QC.every(([q])=>p.qc[q]);return;}
+  if(t.id==='vPost'){V.post=t.value;V.renders=[];V.ratioSet=false;return renderVisual();}
+  if(t.id==='vVideo'&&t.files[0]){const p=postById(V.post);if(!p)return;const f=t.files[0];toast('Menyimpan video…');const id=await ingest(f);if(id){for(const x of p.finalIds||[])if(MEM.get(x)?.kind==='video')await IDB.del(x);p.finalIds=[...(p.finalIds||[]).filter(x=>MEM.get(x)),id];if(!MEM.get(id).blob)toast('Video >300 MB tidak disimpan di browser — unggah langsung dari folder.');else toast('Video final tersimpan');save();renderVisual();}t.value='';return;}
+  if(t.id==='fileIn'){await addFiles(t.files);t.value='';}
+  if(t.id==='impIn'&&t.files[0]){try{const d2=JSON.parse(await t.files[0].text());if(!Array.isArray(d2.posts))throw 0;if(!confirm('Ganti data saat ini dengan cadangan?'))return;S={bahan:d2.bahan||[],posts:d2.posts,settings:{...DEF_SET,...(d2.settings||{})}};save();toast('Cadangan dipulihkan');render();}catch(x){toast('File cadangan tidak valid');}t.value='';}
+});
+$('#vPos').addEventListener('change',()=>{if(V.renders.length)doRender();});
+$('#bahanForm').addEventListener('submit',e=>{
+  e.preventDefault();const mode=e.submitter?.dataset.mode||'save';const v=readForm();
+  if(!v.proyek)return toast('Isi nama proyek');
+  let b;if(editBahan){b=S.bahan.find(x=>x.id===editBahan);Object.assign(b,v,{mediaIds:[...formMedia]});}else{b={id:uid(),...v,mediaIds:[...formMedia],createdAt:Date.now()};S.bahan.push(b);}
+  save();resetForm();
+  if(mode==='auto'){const m=autopilot(b);CUR=m[0]?.id;toast(`⚡ ${m.length} konten dibuat & dijadwalkan`);go('produksi');}else{toast('Bahan tersimpan');render();}
+});
+$('#bahanReset').onclick=resetForm;
+const drop=$('#drop');drop.onclick=()=>$('#fileIn').click();
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('#demoBtn').onclick=demo;
+$('#newPostBtn').onclick=()=>{const p=newPost(S.bahan[S.bahan.length-1]||null,'edukasi','carousel');save();CUR=p.id;pFilter='semua';renderProduksi();};
+$('#vRender').onclick=doRender;$('#vSave').onclick=saveRenders;
+$('#vZip').onclick=async()=>{const items=await Promise.all(V.renders.map(async r=>({name:r.name,blob:await toBlob(r.canvas,.92)})));zipBlobs(items,'dag-visual');};
+$('#calPrev').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCal();};
+$('#calNext').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCal();};
+$('#autoSched').onclick=()=>{const un=S.posts.filter(p=>!p.schedule&&p.status!=='terposting');if(!un.length)return toast('Tidak ada yang perlu dijadwalkan');scheduleAuto(un);save();renderCal();toast(`${un.filter(p=>p.schedule).length} konten dijadwalkan`);};
+$('#icsBtn').onclick=exportICS;$('#csvBtn').onclick=exportCSV;
+$('#hookAllBtn').onclick=async()=>{if(!S.settings.webhook)return toast('Isi URL webhook di Pengaturan dulu');const lim=Date.now()+7*864e5;const list=S.posts.filter(p=>p.status==='terjadwal'&&p.schedule&&new Date(p.schedule).getTime()<lim&&!p.sentAt);if(!list.length)return toast('Tidak ada konten baru dalam 7 hari');let n=0;for(const p of list)if(await sendWebhook(p))n++;toast(`${n} konten terkirim ke webhook`);renderPosting();};
+$('#setForm').addEventListener('submit',e=>{e.preventDefault();const s=S.settings;s.ig=$('#s-ig').value.trim().replace(/^@/,'');s.wa=$('#s-wa').value.trim();s.ctaWord=$('#s-cta').value.trim()||'KONSULTASI';s.link=$('#s-link').value.trim();s.brandTags=$('#s-tags').value.trim();s.times=$('#s-times').value.split(',').map(x=>x.trim()).filter(x=>/^\d{1,2}[:.]\d{2}$/.test(x)).map(x=>x.replace('.',':'));if(!s.times.length)s.times=['19:30'];s.maxPerDay=+$('#s-max').value;s.webhook=$('#s-hook').value.trim();s.sendMedia=$('#s-media').checked;s.days=$$('#s-days .pill.on').map(b=>+b.dataset.day);if(!s.days.length)s.days=[1,3,5];save();toast('Pengaturan disimpan');renderSettings();});
+$('#expBtn').onclick=()=>download(new Blob([JSON.stringify({...S,exportedAt:new Date().toISOString()},null,1)],{type:'application/json'}),`cadangan-konten-dag-${dkey(new Date())}.json`);
+$('#resetBtn').onclick=async()=>{if(!confirm('Hapus SEMUA bahan, konten, dan media di perangkat ini?'))return;for(const id of [...MEM.keys()])await IDB.del(id);S={bahan:[],posts:[],settings:S.settings};save();render();toast('Data dihapus');};
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('dag-theme',r.dataset.theme);}catch(e){}};
+try{const th=localStorage.getItem('dag-theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
+
+/* ================= START ================= */
+(async()=>{
+  initBahanForm();
+  await IDB.open();(await IDB.all()).forEach(m=>MEM.set(m.id,m));
+  const h=location.hash.slice(1);go($('#v-'+h)?h:'bahan');
+})();
+</script>
+</body>
+</html>
