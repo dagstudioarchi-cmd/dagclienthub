@@ -127,7 +127,7 @@ function registerInbox() {
   const t = table_('Inbox');
   const known = {}; t.v.slice(1).forEach(r => known[r[0]] = 1);
   const start = parseWib_((st.inbox_start_date || '2000-01-01') + ' 00:00');
-  const skip = st.otomasi_folder_id;
+  const skip = [st.otomasi_folder_id].concat(String(st.exclude_folder_ids || '').split(/[,\s]+/)).filter(String);
   const thumbs = st.thumbs_folder_id ? DriveApp.getFolderById(st.thumbs_folder_id) : null;
   const rows = [];
   (function walk(folder, path) {
@@ -143,7 +143,7 @@ function registerInbox() {
         f.getDateCreated() < start ? 'backlog' : 'new', '', '']);
     }
     const subs = folder.getFolders();
-    while (subs.hasNext()) { const s = subs.next(); if (s.getId() !== skip) walk(s, path + '/' + s.getName()); }
+    while (subs.hasNext()) { const s = subs.next(); if (skip.indexOf(s.getId()) < 0) walk(s, path + '/' + s.getName()); }
   })(DriveApp.getFolderById(st.inbox_folder_id), 'BAHAN KONTEN');
   if (rows.length) {
     t.s.getRange(t.s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
@@ -171,7 +171,8 @@ function promoteApproved() {
     if (appr === 'approved' && (pub === 'draft' || pub === '')) {
       if (!when) { t.set(i, 'notes', 'Isi scheduled_at sebelum dijadwalkan'); continue; }
       if (when < now) { t.set(i, 'notes', 'Jadwal sudah lewat — ubah scheduled_at ke slot berikutnya'); continue; }
-      t.set(i, 'publish_status', t.get(i, 'platform') === 'tiktok' && st.tiktok_mode !== 'api' ? 'manual_queue' : 'scheduled');
+      const manual = (t.get(i, 'platform') === 'tiktok' && st.tiktok_mode !== 'api') || /\bMANUAL\b/.test(String(t.get(i, 'notes')));
+      t.set(i, 'publish_status', manual ? 'manual_queue' : 'scheduled');
       log_(t.get(i, 'content_id'), t.get(i, 'platform'), 'approve', 'ok', 'Dijadwalkan ' + fmt_(when));
     } else if (appr !== 'approved' && (pub === 'scheduled' || pub === 'manual_queue')) {
       t.set(i, 'publish_status', 'draft');
