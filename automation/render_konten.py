@@ -116,7 +116,7 @@ def slide(spec, fonts, W, H):
         # area kosong untuk stiker polling IG (ditempel manual)
         top = int(H * 0.40); d.rounded_rectangle((m, top, W - m, top + int(H * 0.16)), radius=28,
                                                   outline=(255, 255, 255, 200), width=4)
-        d.text((m + 30, top + 30), 'tempel stiker polling di sini', font=fk, fill=(255, 255, 255, 200))
+        d.text((m + 30, top + 30), 'tempel stiker ' + spec.get('sticker', 'polling') + ' di sini', font=fk, fill=(255, 255, 255, 200))
     return c.convert('RGB')
 
 
