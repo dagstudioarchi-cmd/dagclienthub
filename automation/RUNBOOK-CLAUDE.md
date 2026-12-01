@@ -15,6 +15,8 @@ Dasar: **DAG Studio — Social Media Publishing & Optimization SOP v1.0**. Bila 
 - **Jangan memakai konten jadi buatan Jimmy** (folder `SIAP DITINJAU`, ID `1gAyAAVqUPHl3lNtLsuLieh3k49DchgPw`; tercatat di Config `exclude_folder_ids`). Bila topiknya bagus, buat **versi Claude sendiri**: naskah, caption, dan visual baru.
 - Visual versi Claude dirender dengan `automation/render_konten.py` (4:5 / 9:16, Jost, putih/hitam/oranye, logo DAG, label jenis visual). Latar memakai bahan mentah DAG atau foto portofolio di `assets/`. Hasil diunggah ke `_DAG_OTOMASI/Konten Claude/<tanggal topik>`. Batas unggah dari sesi Claude 3,1 MB per file; video lebih besar harus dikompres atau diunggah manual.
 
+- **Musik: selalu jazz** (instrumental, lisensi aman untuk akun bisnis; Config `musik_default`). Di setiap baris video/story, tulis di `notes` jenis musiknya. Unggah manual: pilih jazz dari library platform. Ditanam di file: hanya track jazz berlisensi komersial yang disediakan DAG. Jangan pakai lagu berhak cipta tanpa lisensi.
+
 ## Langkah harian
 0. **Riset tren (Trend Radar)**: Senin & Kamis, atau bila tab `Trends` belum diisi 4 hari. Gunakan WebSearch untuk tren desain rumah/interior/konstruksi Indonesia, fitur dan sinyal resmi Instagram/TikTok/Facebook (utamakan sumber resmi: Instagram @creators/Mosseri, TikTok Creative Center/Newsroom, Meta), hashtag dan format yang sedang naik. Catat di tab `Trends` (tanggal, kategori, tren, relevansi pilar, ide konten, tingkat bukti, URL, status `ide`). **Jangan** menyatakan bobot algoritma sebagai fakta (SOP §2). Saat menulis konten, pilih ide `Trends` yang relevan, lalu tandai `dipakai` + content_id.
 1. **Baca** `Config`, `Inbox` (status `new`), `Queue`, `Analytics`, `Log`.
