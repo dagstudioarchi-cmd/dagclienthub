@@ -55,16 +55,19 @@ def logo(canvas, width, xy):
     return lg.size
 
 
-def slide(spec, fonts, W, H):
-    """spec: bg, pos, kicker, title, body, step, tag, kind(photo|cta|question)"""
+def slide(spec, fonts, W, H, overlay_only=False):
+    """spec: bg, pos, kicker, title, body, step, tag, kind(photo|cta|question).
+    overlay_only=True: latar transparan (untuk video: foto digerakkan terpisah, teks tetap diam)."""
     kind = spec.get('kind', 'photo')
     if kind == 'cta':
         c = Image.new('RGBA', (W, H), INK + (255,))
+    elif overlay_only:
+        c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     else:
         c = cover_crop(Image.open(spec['bg']).convert('RGB'), W, H, spec.get('pos', 0.5)).convert('RGBA')
         shade = Image.new('RGBA', (W, H), (0, 0, 0, 255))
         shade.putalpha(gradient(W, H, 40, 225, int(H * spec.get('fade', 0.38))))
-        c.alpha_composite(shade)
+        c = Image.alpha_composite(c, shade) if overlay_only else (c.alpha_composite(shade) or c)
     d = ImageDraw.Draw(c)
     m = int(W * 0.075)
     fk = font(fonts, 'Poppins-SemiBold.ttf', int(W * 0.026))
@@ -117,28 +120,59 @@ def slide(spec, fonts, W, H):
         top = int(H * 0.40); d.rounded_rectangle((m, top, W - m, top + int(H * 0.16)), radius=28,
                                                   outline=(255, 255, 255, 200), width=4)
         d.text((m + 30, top + 30), 'tempel stiker ' + spec.get('sticker', 'polling') + ' di sini', font=fk, fill=(255, 255, 255, 200))
-    return c.convert('RGB')
+    return c if overlay_only else c.convert('RGB')
 
 
-def reel(frames, fonts, out, hold=6.0, fade=0.8):
-    """frames: list spec slide 9:16 → video H.264 1080x1920 30fps dengan zoom halus + crossfade."""
-    tmp = []
+def _ease(t):
+    return t * t * (3 - 2 * t)  # smoothstep: mulai & berhenti halus
+
+
+def reel(frames, fonts, out, hold=5.0, fade=0.8, fps=30, zoom=0.06, crf=16):
+    """Video 9:16 1080x1920: foto latar di-zoom halus sub-piksel (tanpa getar),
+    teks & logo statis tajam di atasnya, crossfade antar adegan, bitrate tinggi (HD)."""
     W, H = 1080, 1920
-    for i, sp in enumerate(frames):
-        p = out + f'.f{i}.png'; slide(sp, fonts, W, H).save(p); tmp.append(p)
-    inputs, filt = [], []
-    n = int(hold * 30)
-    for i, p in enumerate(tmp):
-        inputs += ['-i', p]  # satu frame; zoompan menghasilkan n frame
-        filt.append(f"[{i}:v]scale=1188:2112,zoompan=z='min(1+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps=30,setsar=1,format=yuv420p[v{i}]")
-    prev = 'v0'; off = hold - fade
-    for i in range(1, len(tmp)):
-        filt.append(f"[{prev}][v{i}]xfade=transition=fade:duration={fade}:offset={off:.2f}[x{i}]")
-        prev = f'x{i}'; off += hold - fade
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error'] + inputs + ['-filter_complex', ';'.join(filt), '-map', f'[{prev}]',
-           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
-    subprocess.run(cmd, check=True)
-    for p in tmp: os.remove(p)
+    n, nf = int(round(hold * fps)), int(round(fade * fps))
+    scenes = []
+    for sp in frames:
+        if sp.get('kind') == 'cta':
+            scenes.append(('static', slide(sp, fonts, W, H).convert('RGB')))
+            continue
+        img = Image.open(sp['bg']).convert('RGB')
+        s = max(W / img.width, H / img.height)
+        cw, ch = W / s, H / s
+        cx = img.width / 2
+        cy = ch / 2 + (img.height - ch) * sp.get('pos', 0.5)
+        scenes.append(('zoom', (img, cx, cy, cw, ch, slide(sp, fonts, W, H, overlay_only=True))))
+
+    def frame(scene, k):
+        kind, d = scene
+        if kind == 'static':
+            return d
+        img, cx, cy, cw, ch, ov = d
+        z = 1 + zoom * _ease(min(1.0, k / max(1, n - 1)))
+        w, h = cw / z, ch / z
+        x0 = min(max(0.0, cx - w / 2), img.width - w)
+        y0 = min(max(0.0, cy - h / 2), img.height - h)
+        bg = img.resize((W, H), Image.BICUBIC, box=(max(0.0, x0), max(0.0, y0), min(img.width, x0 + w), min(img.height, y0 + h))).convert('RGBA')
+        return Image.alpha_composite(bg, ov).convert('RGB')
+
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
+           '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-profile:v', 'high', '-level', '4.2',
+           '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i, sc in enumerate(scenes):
+        start = nf if i else 0          # frame awal adegan ini sudah dipakai di crossfade sebelumnya
+        end = n - nf if i < len(scenes) - 1 else n
+        for k in range(start, end):
+            p.stdin.write(frame(sc, k).tobytes())
+        if i < len(scenes) - 1:
+            for m in range(nf):
+                a = frame(sc, n - nf + m)
+                b = frame(scenes[i + 1], m)
+                p.stdin.write(Image.blend(a, b, (m + 1) / (nf + 1)).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit('ffmpeg gagal')
 
 
 if __name__ == '__main__':
