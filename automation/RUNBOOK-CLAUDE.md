@@ -10,6 +10,7 @@ Dasar: **DAG Studio — Social Media Publishing & Optimization SOP v1.0**. Bila 
   - `Queue`: satu baris per publikasi (data contract SOP §6).
   - `Analytics`, `Leads`, `Log`.
 - Folder kotak masuk: `BAHAN KONTEN` (`1P4oAUqI6lowP0N8dMaU-3WdGp30K3Q4K`). Thumbnail: `_DAG_OTOMASI/Thumbnails`. Laporan: `_DAG_OTOMASI/Laporan` (`1x1NjVoPyW964AKyx5cBxkIAADd4JUsF0`).
+- Cek bahan baru: indeks Drive `ancestors` bisa terlambat. Selalu cari juga per folder dengan `parentId` (BAHAN KONTEN, BAHAN KONTEN JIMMY SEIRA `1eKRfNCfFU6zvbANI-5PsSPS5UazuWmk6`, ZM House `1USXstPOSPMhILsTZdVO_lCI0T0-iInTb`, RAP PARHON `1FIVhhqwbTTgXp9iqqDGBKe1t4s-rG5mU`). Unduhan konektor maks 10 MB per file; file lebih besar minta versi 720p.
 
 ## Aturan sumber
 - **Jangan memakai konten jadi buatan Jimmy** (folder `SIAP DITINJAU`, ID `1gAyAAVqUPHl3lNtLsuLieh3k49DchgPw`; tercatat di Config `exclude_folder_ids`). Bila topiknya bagus, buat **versi Claude sendiri**: naskah, caption, dan visual baru.
