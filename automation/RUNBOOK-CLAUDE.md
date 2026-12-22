@@ -42,3 +42,18 @@ Dasar: **DAG Studio — Social Media Publishing & Optimization SOP v1.0**. Bila 
    - Senin: *Laporan Mingguan* — performa per platform/format, slot unggulan & lemah (dengan n), qualified leads (tab `Leads`, deduplikasi), 3 konten terbaik, ukuran sampel, 3 tindakan berikutnya.
    - Tanggal 1: *Review Bulanan* — usulan jadwal versi berikutnya (80% slot terbukti / 20% eksplorasi, min. 5 posting sebanding per slot), alasan berbasis data, dampak bisnis, keterbatasan atribusi.
 10. **Jangan** mengubah frekuensi, master schedule, atau anggaran iklan; ajukan sebagai usulan di laporan. Jangan mengklaim posting berhasil tanpa `platform_post_id` dari platform.
+
+## Aturan konten pola baru (evaluasi Pak Geni, 22 Des 2026)
+- **Tidak ada materi yang dobel.** IG, TikTok, dan FB mendapat versi berbeda dari satu bahan, dan tidak boleh tayang di hari yang sama.
+  - IG: carousel infografis/portofolio yang layak disimpan.
+  - TikTok: gaya chat WA, POV, atau humor, dengan hook konflik.
+  - FB: cerita panjang yang diarahkan ke WA dan kalkulator Client Hub.
+  - Story bukan teaser feed.
+- **Topik diambil dari pertanyaan nyata calon klien** (seri Tanya Arsitek). Identitas klien (nama, foto, lokasi) tidak pernah dipakai.
+- **Variasikan seri:** Tanya Arsitek, Render vs Realita, Budget Segini Dapat Apa, Red/Green Flag, POV Klien, Di Balik Layar, Cerita Klien, Detail. Hindari format "5 hal…" berturut-turut.
+- **Materi harus lengkap dan mudah dicerna:**
+  - Jelaskan istilah, beri contoh hitungan, dan sertakan daftar termasuk/belum termasuk.
+  - Angka hanya dari data DAG yang dikonfirmasi Pak Geni, dengan catatan "estimasi, tidak mengikat".
+  - Angka yang sudah dikonfirmasi: minimum Rp3,85 jt/m²; contoh rumah 1 lantai 176 m² spek standar Rp762,5 jt (±Rp4,33 jt/m²); contoh 2 lantai dengan kantilever ±Rp5,4 jt/m²; diskon desain 50% bila dibangun bersama DAG.
+- **Setiap konten wajib punya pemicu engagement:** komen kata kunci, ajakan simpan/kirim, atau pertanyaan.
+- **Template infografis:** scratchpad `ta1/info.py`. Pindahkan ke `automation/` setelah Pak Geni menyetujui gayanya.
