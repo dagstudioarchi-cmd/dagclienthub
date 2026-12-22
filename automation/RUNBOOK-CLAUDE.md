@@ -58,3 +58,8 @@ Dasar: **DAG Studio — Social Media Publishing & Optimization SOP v1.0**. Bila 
 - **Setiap konten wajib punya pemicu engagement:** komen kata kunci, ajakan simpan/kirim, atau pertanyaan.
 - **Template infografis:** scratchpad `ta1/info.py`. Pindahkan ke `automation/` setelah Pak Geni menyetujui gayanya.
 - **Format utama untuk materi edukasi adalah video animasi** (permintaan Pak Geni: calon klien lebih mudah paham). Template: `automation/animasi_tanya_arsitek.py`. Jalankan dengan `DAG_FONTS=<dir> python3 animasi_tanya_arsitek.py out.mp4 [dir_frame_akhir]`. Isinya: angka yang menghitung naik, grafik batang yang tumbuh, checklist yang muncul satu per satu, kartu yang bergeser, dan setiap adegan ditahan ±25% agar sempat dibaca. Video tanpa audio; musik jazz ditambahkan di app saat upload.
+- **Visual Library (tab Sheet).** Ini inventaris folder `03 Visualisations` dari 79 proyek. Isinya `01 Raw Render` (mentah) dan `02 Editted` (hasil AI Gemini/ChatGPT, siap tayang).
+  - Konten hanya memakai render dari `02 Editted`.
+  - Setiap render yang dipakai dicatat di kolom `terakhir_dipakai_konten`. Render yang sama tidak boleh dipakai lagi dalam 30 hari; pilih bergiliran antar proyek.
+  - Di siklus harian, cari file baru di `02 Editted` (createdTime > siklus lalu, `title contains 'AI_'` atau ancestors folder edited). File baru diolah menjadi konten draf berlabel visualisasi AI.
+  - Render mentah diolah oleh sesi Claude Desktop di PC lewat Google Flow (lihat `FLOW-DESKTOP.md`). Prioritasnya ditandai `PRIORITAS n` di kolom catatan.
