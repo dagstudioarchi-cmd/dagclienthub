@@ -763,22 +763,22 @@ document.getElementById('yearNow').textContent = new Date().getFullYear();
 const PATHS = [
   { key:'interior', label:'Interior saja', short:'Bangunan sudah ada, isinya yang ingin ditata ulang',
     cocok:'Rumah/ruko/kantor yang bangunannya sudah berdiri dan Anda ingin memperbaiki tampilan serta fungsi ruang dalam — tanpa mengubah struktur.',
-    dapat:['Mood board & konsep tema per ruang','Denah layout furnitur','Render 3D interior','Gambar kerja & shop drawing interior','Daftar material, finishing & BOQ'],
+    dapat:['Konsultasi kebutuhan & tema tiap ruang','Render 3D per ruangan','Gambar kerja interior (mulai paket Standard)','Panorama 360° (paket Premium)'],
     paket:'Paket Interior Design — dihitung per ruangan (Rp 500.000 – Rp 1.250.000/ruangan)',
     waktu:'2–4 minggu, tergantung jumlah ruangan' },
   { key:'nol', label:'Bangun dari nol', short:'Punya lahan kosong, belum ada gambar apa pun',
     cocok:'Anda memiliki tanah dan ingin membangun baru — butuh desain lengkap sampai dokumen izin dan gambar kerja untuk kontraktor.',
-    dapat:['Survei tapak & cek regulasi (KDB/KLB/GSB)','Konsep, denah, tampak & potongan','Render 3D eksterior','Gambar kerja arsitektur, struktur & MEP','RAB, RKS & asistensi PBG/IMB'],
+    dapat:['Survei tapak & cek regulasi (KDB/KLB/GSB)','Konsep, denah, tampak & potongan','Render 3D eksterior','Gambar kerja arsitektur, struktur & MEP','RAB, BQ & Kurva S','RKS & asistensi PBG (paket Premium)'],
     paket:'Paket Architecture Standard atau Premium — dihitung per m² luas bangunan',
     waktu:'6–12 minggu untuk paket lengkap' },
   { key:'renovasi', label:'Renovasi / perluasan', short:'Bangunan lama ingin diubah atau ditambah',
     cocok:'Bangunan existing yang ingin diperbarui tampilannya, ditambah lantai/ruang, atau diubah fungsinya.',
-    dapat:['Pengukuran & gambar kondisi existing','Desain perubahan/penambahan','Render 3D bagian yang diubah','Gambar kerja renovasi','Estimasi biaya & asistensi izin bila perlu'],
+    dapat:['Pengukuran & gambar kondisi existing','Desain perubahan/penambahan','Render 3D bagian yang diubah','Gambar kerja renovasi','RAB (paket Standard) & asistensi PBG (paket Premium)'],
     paket:'Paket Architecture Lite/Basic untuk perubahan ringan, Standard bila menyentuh struktur',
     waktu:'1–3 minggu, tergantung cakupan perubahan' },
   { key:'allin', label:'All-in sampai konstruksi', short:'Ingin desain dan pembangunan satu pintu',
     cocok:'Anda tidak ingin mengurus banyak pihak: desain, pemilihan material, RAB, sampai pelaksanaan pembangunan ditangani satu tim.',
-    dapat:['Seluruh lingkup paket Premium (arsitektur + struktur + MEP + interior)','RAB, RKS & draft kontrak kontraktor','Pemilihan material & spesifikasi finishing','Pengawasan berkala di lapangan','As-built drawing setelah pembangunan'],
+    dapat:['Seluruh isi Architecture Premium: arsitektur, struktur, MEP, RAB & RKS','Asistensi PBG','Interior Premium per ruangan','Pemilihan material lewat panorama 360°','Animasi jadwal kerja','Pelaksanaan konstruksi oleh DAG Build'],
     paket:'Paket Architecture Premium + Interior Premium; biaya konstruksi dihitung terpisah lewat RAB',
     waktu:'Desain 8–12 minggu, konstruksi mengikuti hasil RAB' },
 ];
@@ -786,7 +786,7 @@ const PATHS = [
 const TABS = [
   { key:'residensial', label:'Residensial', scopeTitle:'Lingkup Proyek Residensial',
     scope:['Rumah tinggal 1–3 lantai','Villa & guest house','Townhouse & cluster perumahan','Renovasi & facelift','Apartemen & kondominium'],
-    deliver:['Gambar denah, tampak & potongan','Gambar kerja detail (DED)','Render eksterior & interior 3D','RAB & BOQ estimasi','Asistensi perizinan PBG/IMB','Pengawasan berkala'],
+    deliver:['Gambar denah, tampak & potongan','Gambar kerja detail (DED)','Render eksterior & interior 3D','RAB & BOQ estimasi','Asistensi PBG (paket Premium)'],
     note:'Proyek residensial meliputi koordinasi dengan tim MEP apabila diperlukan. Desain mempertimbangkan orientasi matahari, sirkulasi udara alami, dan kebutuhan ruang keluarga.' },
   { key:'komersial', label:'Komersial', scopeTitle:'Lingkup Proyek Komersial',
     scope:['Kafe, restoran & food court','Kantor & coworking space','Hotel, motel & homestay','Ruko, toko & showroom','Mall, plaza & pusat perbelanjaan','Pergudangan & industri ringan'],
@@ -854,15 +854,15 @@ const ROOM_DATA = {
 };
 
 const ARCH_DELIV = {
-  35000:  { name:'Architecture Lite', mayor:1, minor:1, items:['Konsultasi awal & brief','Denah skematik berdimensi','Tampak depan & samping (2 sisi)','Site plan sederhana','Render eksterior 3D (1 view)','1× revisi mayor + 1× revisi minor · 3–5 hari kerja'] },
-  80000:  { name:'Architecture Basic', mayor:2, minor:2, items:['Konsultasi awal','Gambar denah konsep','Desain tampak depan','Render eksterior 3D (2 view)','2× revisi mayor + 2× revisi minor · 10–14 hari kerja'] },
-  125000: { name:'Architecture Standard', mayor:3, minor:3, items:['DED arsitektur lengkap (26 item)','Tampak 4 sisi + detail konstruksi','DED struktur (15 item)','MEP plumbing & elektrikal dasar','RAB + BQ + Kurva S','Asistensi IMB / PBG','Render eksterior 3D (4 view)','3× revisi mayor + 3× revisi minor · 21–28 hari kerja'] },
-  200000: { name:'Architecture Premium', mayor:4, minor:7, items:['AR + STR + MEP lengkap','Desain interior inklusif (22 item)','RKS Ar/Str/MEP','RAB + BQ + draft kontrak','Asistensi IMB/PBG lengkap','Pengawasan berkala (9 item)','As-built drawing (9 item)','Render 3D unlimited','4× revisi mayor + 7× revisi minor · 35–60 hari kerja'] },
+  35000: { name:'Architecture Lite', mayor:1, minor:1, items:['Konsultasi awal','Denah arsitektur lantai 1','Tampak 4 sisi','2 gambar potongan','ISO view potongan','Render eksterior 2 view','1× revisi mayor + 1× revisi minor · 3–5 hari kerja'] },
+  80000: { name:'Architecture Basic', mayor:2, minor:2, items:['Konsultasi awal','Gambar kerja khusus rumah sederhana: denah, tampak, potongan, detail kusen, denah MEP','Render eksterior','Render interior ruang utama','Belum termasuk gambar struktur dan PBG','2× revisi mayor + 2× revisi minor · 10–14 hari kerja'] },
+  125000: { name:'Architecture Standard', mayor:3, minor:3, items:['Gambar kerja arsitektur (26 item)','Gambar struktur (15 item)','MEP dasar','RAB + BQ + Kurva S','Render eksterior 4 view','Interior 3D panorama 360°','Belum termasuk PBG','3× revisi mayor + 3× revisi minor · 21–28 hari kerja'] },
+  200000: { name:'Architecture Premium', mayor:4, minor:7, items:['Semua isi paket Standard','Perhitungan struktur lengkap','RKS','Asistensi PBG','Render realistis','Panorama 360° dengan pemilihan material','Animasi jadwal kerja','Disarankan untuk bangunan 800 m² ke atas','4× revisi mayor + 7× revisi minor · 35–60 hari kerja'] },
 };
 const INT_DELIV = {
-  500000:  { name:'Interior Basic', mayor:1, minor:1, items:['Konsultasi & mood board','Denah layout 2D','Render 3D (1 view) per ruangan','1× revisi mayor + 1× revisi minor'] },
-  750000:  { name:'Interior Standard', mayor:1, minor:2, items:['Konsultasi & mood board','Denah layout 2D','Render 3D (2 view) per ruangan','Gambar kerja interior lengkap','Shop drawing standar','Bill of Quantity (BOQ)','1× revisi mayor + 2× revisi minor'] },
-  1250000: { name:'Interior Premium', mayor:3, minor:4, items:['Konsultasi & mood board','Denah layout 2D','Render 3D unlimited view','Gambar kerja interior lengkap','Shop drawing full detail','Bill of Quantity (BOQ)','Daftar material & merk lengkap','Spesifikasi finishing detail','3× revisi mayor + 4× revisi minor'] },
+  500000: { name:'Interior Basic', mayor:1, minor:1, items:['Konsultasi','Render 2 view per ruangan','1× revisi mayor + 1× revisi minor'] },
+  750000: { name:'Interior Standard', mayor:1, minor:2, items:['Konsultasi','Render 4 view per ruangan','Gambar kerja interior','1× revisi mayor + 2× revisi minor'] },
+  1250000: { name:'Interior Premium', mayor:3, minor:4, items:['Konsultasi','Render 7 view per ruangan','Panorama 360°','Gambar kerja interior','3× revisi mayor + 4× revisi minor'] },
 };
 const REVISI_DEF = {
   mayor: 'Perubahan besar yang mengubah konsep atau layout utama — mis. ubah posisi/jumlah ruang, ubah zonasi denah, ubah konsep fasad, ubah jumlah lantai.',
@@ -891,8 +891,8 @@ const ALUR_STEPS = [
   { title:'Konsep Desain', desc:'Ide pertama dituangkan — denah skematik, tampak konsep, dan perspektif 3D awal. Anda beri masukan & setujui sebelum lanjut.', est:'3–10 hari' },
   { title:'Pengembangan Desain', desc:'Konsep diperkuat — denah detail semua lantai, tampak 4 sisi, material eksterior, dan estimasi biaya awal.', est:'7–12 hari' },
   { title:'Gambar Kerja Lengkap', desc:'Dokumen teknis detail untuk kontraktor — arsitektur, struktur, dan mekanikal-elektrikal.', est:'21–35 hari' },
-  { title:'Desain Interior', desc:'Layout furnitur, render 3D interior, dan shop drawing per ruangan (bila mengambil paket interior).', est:'menyesuaikan paket' },
-  { title:'Dokumen RAB & Perizinan', desc:'RAB, RKS, serta asistensi proses PBG/IMB ke instansi terkait.', est:'menyesuaikan proyek' },
+  { title:'Desain Interior', desc:'Layout furnitur, render 3D interior, dan gambar kerja per ruangan (bila mengambil paket interior).', est:'menyesuaikan paket' },
+  { title:'Dokumen RAB & Perizinan', desc:'RAB mulai paket Standard. RKS dan asistensi PBG ada di paket Premium.', est:'menyesuaikan proyek' },
   { title:'Serah Terima Dokumen', desc:'File final diserahkan setelah pelunasan — siap digunakan untuk proses pembangunan.', est:'—' },
 ];
 
@@ -953,10 +953,10 @@ function renderLayanan(){
 function renderPaket(){
   document.getElementById('archPkgGrid').innerHTML = Object.entries(ARCH_DELIV).map(([price,d])=>`
     <div class="card pkg-card"><b>${d.name}</b><div class="price">${fmt(price)}<span style="font-size:12px;color:var(--ink-3);"> /m²</span></div>
-    <ul>${d.items.slice(0,4).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+    <ul>${d.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
   document.getElementById('intPkgGrid').innerHTML = Object.entries(INT_DELIV).map(([price,d])=>`
     <div class="card pkg-card"><b>${d.name}</b><div class="price">${fmt(price)}<span style="font-size:12px;color:var(--ink-3);"> /ruangan</span></div>
-    <ul>${d.items.slice(0,4).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+    <ul>${d.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 }
 
 /* ============ 4. KALKULATOR ============ */
