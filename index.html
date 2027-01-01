@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAG Studio — Client Hub</title>
+<title>Hitung Biaya Desain & Bangun Rumah — DAG Studio Tasikmalaya</title>
+<meta name="description" content="Lihat karya DAG Studio, hitung perkiraan biaya desain dan pembangunan, lalu unduh penawaran PDF. Arsitektur, interior, dan konstruksi di Tasikmalaya.">
+<link rel="canonical" href="https://hub.dagstudio.id/">
+<link rel="icon" href="icon-client-hub.png">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hub.dagstudio.id/">
+<meta property="og:title" content="Hitung biaya desain & bangun — DAG Studio">
+<meta property="og:description" content="Lihat karya kami, hitung perkiraan biayanya, lalu unduh penawaran PDF.">
+<meta property="og:image" content="https://hub.dagstudio.id/assets/og-dag-studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,18 +29,6 @@
   --ok:#1a7f4e; --card:#ffffff; --shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px -12px rgba(20,20,20,.10);
   --radius:14px; --radius-sm:8px;
   --font-h:'Jost', sans-serif; --font-b:'Poppins', sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#141414; --bg-alt:#1b1b1b; --ink:#f4f3f1; --ink-2:#c2c0bc; --ink-3:#8f8d8a;
-    --line:#2c2c2c; --line-2:#3a3a3a; --card:#1c1c1c; --accent-soft:#2a1c10;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#141414; --bg-alt:#1b1b1b; --ink:#f4f3f1; --ink-2:#c2c0bc; --ink-3:#8f8d8a;
-  --line:#2c2c2c; --line-2:#3a3a3a; --card:#1c1c1c; --accent-soft:#2a1c10;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;scroll-padding-top:84px;}
@@ -72,7 +70,7 @@ nav.links a:hover{background:rgba(255,255,255,.08);color:#fff;}
 .navcta{display:flex;align-items:center;gap:10px;}
 nav.links a.on{background:rgba(255,255,255,.1);color:#fff;}
 .mnav{display:none;}
-@media (max-width:920px){
+@media (max-width:1160px){
   nav.links{display:none;}
   html{scroll-padding-top:122px;}
   .navbar{padding-top:10px;padding-bottom:10px;}
@@ -205,6 +203,102 @@ footer a:hover{opacity:1;}
 .toast.show{opacity:1;bottom:32px;}
 .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;}
 @media (max-width:860px){ .two-col{grid-template-columns:1fr;} }
+
+/* ===== versi 2027 ===== */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.hero{padding-top:0;}
+.hero-photo{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;background:#1b1f1a;color:#fff;overflow:hidden;}
+.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,12,.86) 0%,rgba(12,12,12,.55) 38%,rgba(12,12,12,0) 75%);}
+.hero-copy{position:relative;z-index:1;width:100%;padding-bottom:clamp(44px,7vw,72px);padding-top:220px;}
+.hero-copy h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;max-width:15ch;text-wrap:balance;}
+.hero-copy p{font-size:clamp(15px,1.5vw,18px);line-height:1.65;max-width:50ch;margin-top:16px;color:#f1eee9;}
+.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.hero-cap{position:absolute;z-index:1;right:clamp(16px,4vw,28px);bottom:16px;font-size:12px;color:#e9e6e1;}
+.btn-onphoto{background:rgba(20,20,20,.35);border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-onphoto:hover{background:rgba(255,255,255,.16);}
+.h2{text-wrap:balance;margin-top:0;}
+.path-card:hover,.tier-card:hover{border-color:var(--ink-3);}
+.path-card.on:hover,.tier-card.on:hover{border-color:var(--accent);}
+.porto-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 16px;}
+.pj{grid-column:span 2;border:0;background:none;padding:0;text-align:left;color:inherit;}
+.pj.big{grid-column:span 3;}
+.pj .ph{display:block;overflow:hidden;border-radius:var(--radius);background:#ece9e4;aspect-ratio:3/2;}
+.pj.big .ph{aspect-ratio:16/10;}
+.pj img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+.pj:hover img{transform:scale(1.035);}
+.pj b{display:block;font-family:var(--font-h);font-size:18px;margin-top:12px;}
+.pj small{display:block;font-size:13px;color:var(--ink-2);line-height:1.55;margin-top:2px;}
+@media (max-width:760px){.porto-grid{grid-template-columns:1fr 1fr;gap:20px 12px;}.pj{grid-column:span 1;}.pj.big{grid-column:1/-1;}.pj b{font-size:15.5px;}.pj small{font-size:12px;}}
+.section-dark{background:#161616;color:#fff;}
+.section-dark .kicker{color:#cfcbc4;}
+.section-dark .tabbtn{color:#dedad4;border-color:#4a4a4a;}
+.section-dark .tabbtn.on{background:#fff;color:#161616;border-color:#fff;}
+.section-dark .pano-wrap{height:clamp(340px,62vh,600px);touch-action:pan-y;}
+.quote-wrap{max-width:900px;}
+.quote-wrap blockquote{margin:0;font-family:var(--font-h);font-weight:600;font-size:clamp(28px,4.6vw,52px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance;}
+.quote-by{margin-top:20px;font-size:15px;color:var(--ink-2);}
+.quote-by b{color:var(--ink);margin-right:8px;}
+.rec{display:inline-block;font-style:normal;font-size:11px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-left:6px;font-family:var(--font-b);}
+.tier-card .rec{background:#fff;}
+#bldPkgGrid,#archPkgGrid{grid-template-columns:repeat(4,1fr);}
+@media (max-width:1020px){#bldPkgGrid,#archPkgGrid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){#bldPkgGrid,#archPkgGrid{grid-template-columns:1fr;}}
+.pkg-card .price{font-size:22px;white-space:nowrap;}
+.disc-row select,.disc-row input{width:100%;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:12px 14px;font-size:16px;font-family:var(--font-b);background:var(--bg);color:var(--ink);}
+.field input,.field select,.field textarea{font-size:16px;}
+#ringkasan .btn[disabled]{opacity:.4;}
+.summary-line span:last-child{white-space:nowrap;}
+.totalbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#161616;color:#fff;border-top:1px solid #333;padding:11px 0 calc(11px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s;}
+.totalbar.show{transform:none;visibility:visible;}
+.totalbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.tb-nums{display:flex;gap:8px 34px;flex-wrap:wrap;}
+.tb-nums div{font-size:12px;color:#c9c5be;line-height:1.35;}
+.tb-nums b{display:block;font-family:var(--font-h);font-size:19px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.totalbar .btn{flex:none;padding:11px 18px;font-size:13.5px;}
+@media (max-width:600px){.tb-nums{gap:3px 18px;}.tb-nums b{font-size:15.5px;}.tb-nums div{font-size:11px;}.totalbar .btn{padding:10px 14px;font-size:12.5px;}}
+.toast{max-width:calc(100vw - 32px);text-align:center;}
+.toast.show{bottom:96px;}
+.lb{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#111;color:#fff;}
+.lb[open]{display:flex;flex-direction:column;}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:12px;}
+.lb-top b{font-family:var(--font-h);font-size:18px;margin-right:12px;}
+.lb-top span{font-size:13px;color:#bdb9b2;}
+.lb button{background:rgba(255,255,255,.12);border:0;color:#fff;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;flex:none;}
+.lb button:hover{background:rgba(255,255,255,.24);}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;position:relative;}
+.lb-stage img{max-width:100%;max-height:100%;min-width:0;object-fit:contain;flex:0 1 auto;}
+@media (max-width:760px){.lb-stage{padding:0;}.lb-stage button{position:absolute;bottom:14px;background:rgba(0,0,0,.55);}#lbPrev{left:16px;}#lbNext{right:16px;}}
+.lb-cap{padding:14px 18px 20px;font-size:13px;color:#cfcbc4;text-align:center;line-height:1.6;}
+@media (max-width:420px){.navcta .btn{padding:10px 15px;font-size:13px;}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+.summary-line.total span:last-child,.pkg-card .price{font-weight:600;}
+.pkg-card .price span{font-weight:400;}
+.disc-row{grid-template-columns:170px 1fr;}
+@media (max-width:420px){.disc-row{grid-template-columns:150px 1fr;}}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;}
+.hero-photo{min-height:min(86vh,780px);}
+.hero-photo::after{background:linear-gradient(0deg,rgba(10,11,14,.9) 0%,rgba(10,11,14,.6) 36%,rgba(10,11,14,.05) 78%);}
+a.hero-cap{text-align:right;line-height:1.5;padding:6px 0;}
+a.hero-cap b{display:block;font-size:15px;font-family:var(--font-h);color:#fff;}
+a.hero-cap:hover b{text-decoration:underline;}
+@media (max-width:760px){.hero-photo{min-height:640px;}.hero-photo img{object-position:center 30%;}a.hero-cap{position:relative;right:auto;bottom:auto;text-align:left;}
+  .hero-photo{flex-direction:column;align-items:stretch;justify-content:flex-end;}.hero-copy{padding-bottom:18px;}a.hero-cap{padding:0 clamp(16px,4vw,28px) 24px;}}
+.award{background:#161616;color:#fff;padding:clamp(56px,8vw,96px) 0;}
+.award-top{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,5vw,72px);align-items:start;}
+.award-top p{font-size:16px;line-height:1.75;color:#d8d4cd;margin-bottom:22px;}
+.award-pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;}
+.award-pics img{width:100%;height:auto;display:block;border-radius:10px;grid-column:span 2;}
+.award-pics img:first-child{grid-column:1/-1;}
+@media (min-width:861px){.award-pics{grid-template-columns:2.06fr 1fr;}.award-pics img{grid-column:2;}.award-pics img:first-child{grid-column:1;grid-row:1/3;}}
+@media (max-width:860px){.award-top{grid-template-columns:1fr;}.award-pics{gap:10px;}.award-pics img{grid-column:1/-1;}}
+.testi{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);margin-top:30px;align-items:start;}
+.testi figure{margin:0;}.testi blockquote{margin:0;font-family:var(--font-h);font-weight:500;font-size:21px;line-height:1.4;}
+.testi .main blockquote{font-size:clamp(24px,2.9vw,37px);line-height:1.25;font-weight:600;letter-spacing:-.01em;}
+.testi figcaption{margin-top:16px;font-size:14px;color:var(--ink-2);line-height:1.6;}.testi figcaption b{display:block;color:var(--ink);font-size:15.5px;}
+.testi>div figure+figure{margin-top:28px;padding-top:28px;border-top:1px solid var(--line-2);}
+@media (max-width:860px){.testi{grid-template-columns:1fr;}.testi>div{border-top:1px solid var(--line-2);padding-top:28px;}}
+.award-src{font-size:12.5px;color:#a9a59e;margin-top:16px;}
 </style>
 </head>
 <body>
@@ -215,21 +309,25 @@ footer a:hover{opacity:1;}
     <nav class="links">
       <a href="#mulai">Mulai</a>
       <a href="#portofolio">Portofolio</a>
+      <a href="#tur360">360°</a>
+      <a href="#testimoni">Testimoni</a>
       <a href="#layanan">Layanan</a>
-      <a href="#paket">Paket</a>
+      <a href="#paket">Paket &amp; Harga</a>
       <a href="#kalkulator">Kalkulator</a>
       <a href="#alur">Alur</a>
       <a href="#syarat">Syarat</a>
     </nav>
     <div class="navcta">
-      <a class="btn btn-primary" id="navWaBtn" href="#" rel="noopener">WhatsApp</a>
+      <a class="btn btn-primary" id="navWaBtn" href="#" rel="noopener">Konsultasi gratis</a>
     </div>
   </div>
   <nav class="mnav" aria-label="Pintasan halaman">
     <a href="#mulai">Mulai</a>
     <a href="#portofolio">Portofolio</a>
+    <a href="#tur360">360°</a>
+    <a href="#testimoni">Testimoni</a>
     <a href="#layanan">Layanan</a>
-    <a href="#paket">Paket</a>
+    <a href="#paket">Paket &amp; Harga</a>
     <a href="#kalkulator">Kalkulator</a>
     <a href="#persetujuan">Persetujuan</a>
     <a href="#alur">Alur</a>
@@ -238,242 +336,79 @@ footer a:hover{opacity:1;}
 </header>
 
 <section class="hero" id="mulai">
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <span class="tag">DAG Studio · Arsitektur, Interior &amp; Konstruksi</span>
-        <h1 class="h2" style="max-width:16ch;">Mulai di sini — pilih situasi Anda</h1>
-        <p class="kicker">Shaping Spaces, Building Futures. Pilih kondisi yang paling mendekati kebutuhan Anda, lihat apa yang Anda dapat, lalu hitung estimasi biayanya langsung di bawah.</p>
-      </div>
+  <div class="hero-photo">
+    <picture><source media="(max-width:760px)" srcset="assets/dj-house-senja-hp.jpg"><img src="assets/dj-house-senja.jpg" alt="DJ House Tasikmalaya saat senja, nominasi Building of the Year 2023" fetchpriority="high"></picture>
+    <div class="wrap hero-copy">
+      <h1>Tahu biayanya sebelum mulai membangun</h1>
+      <p>Pilih kebutuhan Anda, lihat perkiraan biaya desain sampai bangun, lalu unduh penawarannya. Selesai dalam satu halaman.</p>
+      <div class="hero-act"><a class="btn btn-primary" href="#kalkulator">Hitung biaya</a><a class="btn btn-onphoto" href="#portofolio">Lihat karya</a></div>
     </div>
+    <a class="hero-cap" href="#dj-house"><b>DJ House, Tasikmalaya</b>Nominee Building of the Year 2023, ArchDaily</a>
+  </div>
+  <div class="wrap">
+    <h2 class="h2" style="margin-top:clamp(40px,6vw,64px);">Apa yang ingin Anda kerjakan?</h2>
     <div class="path-grid" id="pathGrid"></div>
     <div class="card path-detail" id="pathDetail"></div>
   </div>
 </section>
 
+<section class="award" id="dj-house">
+  <div class="wrap">
+    <div class="award-top">
+      <h2 class="h2">Pencapaian kami bersama DJ House</h2>
+      <div>
+        <p>Rumah di Tasikmalaya ini dirancang Rakta Studio. Kami menangani engineering dan pembangunannya. Pada 2023, ArchDaily memasukkannya ke daftar nominasi Building of the Year.</p>
+        <a class="btn btn-onphoto" href="https://www.archdaily.com/982815/dj-house-rakta-studio" target="_blank" rel="noopener">Lihat di ArchDaily</a>
+      </div>
+    </div>
+    <div class="award-pics">
+      <img src="assets/dj-house-nominee-sudut.jpg" width="1080" height="771" loading="lazy" alt="DJ House dari sudut jalan, berlabel Building of the Year Nominee 2023">
+      <img src="assets/dj-house-nominee-kolam.jpg" width="1080" height="771" loading="lazy" alt="Kolam dan courtyard DJ House, berlabel Building of the Year Nominee 2023">
+      <img src="assets/dj-house-nominee-depan.jpg" width="1080" height="771" loading="lazy" alt="Tampak depan DJ House, berlabel Building of the Year Nominee 2023">
+    </div>
+    <p class="award-src">Luas bangunan 560 m². Foto: KIE, via ArchDaily.</p>
+  </div>
+</section>
+
 <section class="section" id="portofolio">
   <div class="wrap">
-    <span class="tag">Portofolio Proyek</span>
-    <h2 class="h2">Karya yang sudah kami rancang</h2>
-    <p class="kicker">Sebagian proyek residensial, komersial &amp; publik yang telah dikerjakan DAG Studio.</p>
+    <h2 class="h2">Karya yang kami rancang dan bangun</h2>
+    <p class="kicker">Ketuk proyek untuk melihat semua fotonya.</p>
+    <div class="tabbar" id="portoTabs"></div>
+    <div class="porto-grid" id="portoGrid"></div>
+    <div style="text-align:center;margin-top:26px;"><button class="btn btn-ghost" id="portoMore" type="button"></button></div>
+  </div>
+</section>
 
-    <div style="margin-top:30px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">JD House</h3>
-        <span class="pill" style="border-color:var(--accent);color:var(--accent-dark);background:var(--accent-soft);">Building of the Year Nominee 2023 — ArchDaily</span>
+<section class="section section-dark" id="tur360">
+  <div class="wrap">
+    <h2 class="h2">Masuk ke ruangnya sebelum dibangun</h2>
+    <p class="kicker">Ini ZM House dan RD House dalam 360°. Pilih ruangannya, lalu geser gambarnya. Panorama interior tersedia di paket Interior Premium, panorama eksterior mulai paket Architecture Standard.</p>
+    <div class="tabbar" id="panoTabs"></div>
+    <div id="pano360" class="pano-wrap">
+        <div class="pano-hint" id="panoHint">Geser untuk melihat sekeliling</div>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/7510de082389929a02e658e26affc443.jpg" alt="JD House — kolam & fasad malam" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/32f0cf0de86e7fb70fff0cb26b225f34.jpg" alt="JD House — tampak senja" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b139d41048d9b93f3b5c48ee81dc3a3b.jpg" alt="JD House — tampak depan siang" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
+  </div>
+</section>
+
+<section class="section" id="testimoni">
+  <div class="wrap">
+    <h2 class="h2">Kata klien kami</h2>
+    <div class="testi">
+      <figure class="main"><blockquote>“Pokoknya puas dengan layanan dari DAG. Cepat, dan yang penting DAG bisa memvisualisasikan gambar rumah yang aku bayangkan dan juga sisi mood saya. Harganya juga bersahabat.”</blockquote>
+        <figcaption><b>Ibu Ratna</b>Desain arsitektur, Ciamis. Memberi nilai 5 dari 5.</figcaption></figure>
+      <div>
+        <figure><blockquote>“Enak diajak diskusi, bisa request, affordable juga.”</blockquote>
+          <figcaption><b>Ibu Alin</b>Desain arsitektur, Indihiang, Tasikmalaya. Memberi nilai 5 dari 5.</figcaption></figure>
+        <figure><blockquote>“Pakai DAG itu seperti slogan Pegadaian: menyelesaikan masalah tanpa masalah.”</blockquote>
+          <figcaption><b>Ibu Ruri</b>Klien DAG Studio.</figcaption></figure>
       </div>
     </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">RD House</h3><span class="pill">Interior — Virtual Tour 360°</span>
-      </div>
-      <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px;">Seret / geser gambar untuk melihat ruangan secara penuh 360°.</p>
-      <div id="pano360" class="pano-wrap">
-        <div class="pano-hint" id="panoHint">🖱️ Seret untuk melihat sekeliling — scroll untuk zoom</div>
-      </div>
-      <div class="tabbar" id="panoTabs" style="margin-top:14px;"></div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h3 style="font-size:19px;margin-bottom:14px;">DT House</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/9cc8a8859a92fd02766b7eb4f3969381.jpg" alt="DT House — ruang keluarga" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/7e20e4c8df645b451f8fddef10c766ab.jpg" alt="DT House — dapur" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b337b27adeb3c9e0a1acee5c8d127d9c.jpg" alt="DT House — kamar utama" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/786ab06e40c9443e579dc61cebebd7f2.jpg" alt="DT House — area rias kamar utama" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h3 style="font-size:19px;margin-bottom:14px;">AF House</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/2670cb15ed80b7060fc20396c6a3dfb6.jpg" alt="AF House — fasad batu bata berlubang" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h3 style="font-size:19px;margin-bottom:14px;">IN House</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/324a93a545b075dd440dfb89f4f5a5da.jpg" alt="IN House — tampak malam" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h3 style="font-size:19px;margin-bottom:14px;">Villa JDP</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/00962ae6d81cbad0cbb490d1023fd0ab.jpg" alt="Villa JDP — detail balkon" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/d7a47504a4d73611de129f015d907909.jpg" alt="Villa JDP — tampak sudut" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Kopi Langkah</h3><span class="pill">Komersial — Kafe</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/a731d51f6f36951e9d53f00d590078b9.jpg" alt="Kopi Langkah — fasad" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/f6156cf65dc369fe5fe31a2ea4962480.jpg" alt="Kopi Langkah — area duduk" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b59963a18961cbbad67ebb81950fdf3c.jpg" alt="Kopi Langkah — bar kopi" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Mal Pelayanan Publik Kota Tasikmalaya</h3><span class="pill">Publik — Interior Fasilitas Pemerintah</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/fc8471ca498e8ed597fe84effb693610.jpg" alt="MPP Kota Tasikmalaya — area loket" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/37a92a90f2f07cc851d940cefa7212c0.jpg" alt="MPP Kota Tasikmalaya — lobi tunggu" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Gedung Mandala</h3><span class="pill">Akademik — Universitas Siliwangi Tasikmalaya</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/a79bedb1f6ab285d3b4bf9402445118d.jpg" alt="Gedung Mandala UNSIL — tampak sudut" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/f3877e8dfdd209ad0a791c8936f5b60a.jpg" alt="Gedung Mandala UNSIL — tampak depan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Kolam Renang Je De Pe</h3><span class="pill">Komersial — Fasilitas Rekreasi</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/4f334dbbbffdcf0e4b6df8fb2e304ed3.jpg" alt="Kolam Renang Je De Pe — area kolam & perosotan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b803036a60de6a95057da952df0844d8.jpg" alt="Kolam Renang Je De Pe — deck & mural" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Villa Canggu, Bali</h3><span class="pill">Residensial — Villa</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/d23be0dac99ed454e9f46ce35a077b62.jpg" alt="Villa Canggu — tampak jalan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/6d71e2c49836d344ceb158456a8766ed.jpg" alt="Villa Canggu — foto udara" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/bbc08b5294ffcd9a81d8d24019594ac3.jpg" alt="Villa Canggu — kolam renang" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/01b44793470bfc1ebfda2f976ca1c491.jpg" alt="Villa Canggu — taman & dinding bata" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/ef35153f07468f433310cae3a69e5970.jpg" alt="Villa Canggu — deck & taman belakang" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Kopi Roemah Eyang Djogjakarta</h3><span class="pill">Komersial — Kafe</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/877d9e5f089c189c7045b593d215cc16.jpg" alt="Kopi Roemah Eyang Djogjakarta — tampak sudut halaman" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/30a141e7da947d8de65801afa88af69e.jpg" alt="Kopi Roemah Eyang Djogjakarta — tampak depan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/466df31e90447a25ab68e3b78ec5de1f.jpg" alt="Kopi Roemah Eyang Djogjakarta — interior ruang makan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/6393e7f7238933066b48f8cc6dd028da.jpg" alt="Kopi Roemah Eyang Djogjakarta — area duduk outdoor" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">KH&amp;ID Cipasung</h3><span class="pill">Residensial + Food Court</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/2abc79dd50187737458e339b33b398d7.jpg" alt="KH&ID Cipasung — Food Court, tampak jalan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/7fe8b158e8a2ec120bdaf4890e2500d9.jpg" alt="KH&ID Cipasung — foto udara rumah & food court" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/46079c64385aaf8b49800d91bef23e65.jpg" alt="KH&ID Cipasung — entrance & dinding bata" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b87be95ee3326813dcd5623d5612042a.jpg" alt="KH&ID Cipasung — taman belakang" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/7e958be5463ac2da238deb1ec899fd06.jpg" alt="KH&ID Cipasung — koridor & kolam refleksi" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/62794695f42d8575d0e1c491b5d0a42d.jpg" alt="KH&ID Cipasung — pergola & jalan kayu" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/96cd56e15b65d977f65a077bdba32653.jpg" alt="KH&ID Cipasung — dapur island hijau" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/28d7769290fca1b1469743c30ac844f0.jpg" alt="KH&ID Cipasung — nook duduk & jendela tinggi" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/0d603aff43f0e77dbbe0d557e961f12d.jpg" alt="KH&ID Cipasung — mezzanine & rak buku" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/771ce03b56c2ec89739c205772b4671d.jpg" alt="KH&ID Cipasung — kamar tidur & meja kerja" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/caa275c90cb496e7b9157941243e039f.jpg" alt="KH&ID Cipasung — detail rak kamar tidur" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/4951993910862c591ba3bc57c830d686.jpg" alt="KH&ID Cipasung — walk-in closet" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Gedung Kuliah Terpadu Universitas Siliwangi</h3><span class="pill">Akademik — Kampus</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/adb88ba852cb42e12d24784494436d64.jpg" alt="Gedung Kuliah Terpadu UNSIL — tampak depan" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/cbae6c356693c7d11eb439f45f373209.jpg" alt="Gedung Kuliah Terpadu UNSIL — foto udara" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/438581c192557cea254daf7c926ff69a.jpg" alt="Gedung Kuliah Terpadu UNSIL — tampak sudut sore" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/7d1c9d897bd433c3404f613b8b8f5cdf.jpg" alt="Gedung Kuliah Terpadu UNSIL — gedung kelas" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b7846f6691273172cd56cf0d18b4228a.jpg" alt="Gedung Kuliah Terpadu UNSIL — atrium & skylight" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/f89a21e29dcdf1f72d22b58f22362ff3.jpg" alt="Gedung Kuliah Terpadu UNSIL — auditorium 1" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b087d3192e79f809b3cfb552211e0d25.jpg" alt="Gedung Kuliah Terpadu UNSIL — auditorium 2" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Studio Podcast KPU Ciamis</h3><span class="pill">Publik — Studio Media</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/f65aa988c06c54acf7882a9019f93663.jpg" alt="Studio Podcast KPU Ciamis — meja & backdrop" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/9372cd1f20b0efe04eea831bc66ec991.jpg" alt="Studio Podcast KPU Ciamis — setup kamera & lighting" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/f6a034e4a219ebb3bc2bca35de8b93aa.jpg" alt="Studio Podcast KPU Ciamis — sudut dinding panel kayu" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <h3 style="font-size:19px;margin-bottom:14px;">BA House Ciamis</h3>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/f6edae22e5683e9eb001060d8f34e4ae.jpg" alt="BA House Ciamis — gerbang & fasad" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/304b3bdd8ac9ef5c6580eabf1dd7222b.jpg" alt="BA House Ciamis — foto udara" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/5015150074fa75fdda04e0bdfe6ad871.jpg" alt="BA House Ciamis — deck & pergola" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/5f43305aac72bd4af4c380213e880bd6.jpg" alt="BA House Ciamis — jalan masuk" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/16dbb23f24b25c4feda64469ef47c5ea.jpg" alt="BA House Ciamis — rooftop terrace senja" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/1037a624a3170039f25d0c01584d3e17.jpg" alt="BA House Ciamis — rooftop terrace sunset" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/929e5d6dfbbbf648fa0a7ed3fbf43b6d.jpg" alt="BA House Ciamis — ruang keluarga & tangga" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/9ab46b4f57157892400a7de3520c7161.jpg" alt="BA House Ciamis — kamar tidur mezzanine" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/0627e7b92fc204fface9e20065ccac9e.jpg" alt="BA House Ciamis — kamar tidur utama" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/060983cfa9a0dd8437307e13858d2d9e.jpg" alt="BA House Ciamis — tampak tepi kanal" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">JD House Boarding Ciangir</h3><span class="pill">Komersial — Rumah Kos</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/fb0af3b3a2668651146db0105b23cfd6.jpg" alt="JD House Boarding Ciangir — area parkir" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/695d823f9f417a52ae1a0ff597ca2690.jpg" alt="JD House Boarding Ciangir — tampak sudut" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/604ded44935fa560f66b7dc70cee9319.jpg" alt="JD House Boarding Ciangir — tampak samping & tangga" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/51e579d4a1e35e9880aa28bf899b9526.jpg" alt="JD House Boarding Ciangir — tangga interior" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/b5210c5f574da04e16dc6faaba7c0456.jpg" alt="JD House Boarding Ciangir — koridor kamar" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <div style="margin-top:44px;">
-      <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-        <h3 style="font-size:19px;">Kopi Siloka Bandung</h3><span class="pill">Komersial — Kafe</span>
-      </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
-        <img src="assets/4339240ba587efea495e42edbf083edc.jpg" alt="Kopi Siloka Bandung — counter & signage" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/38cb5fcff334de9225503e00318af81f.jpg" alt="Kopi Siloka Bandung — koridor menuju counter" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/5a6a69b338ffd5b7cbadae836f3c62cf.jpg" alt="Kopi Siloka Bandung — area duduk & display roti" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/e36a0c2f1153b1c41fa5fa85ae10ab43.jpg" alt="Kopi Siloka Bandung — area co-working balkon" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/266c58bd2bed21e4a745275fa2b5fc7f.jpg" alt="Kopi Siloka Bandung — rooftop lounge sunset" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-        <img src="assets/d8fa26d0e9b909aa844d3d779e6a993e.jpg" alt="Kopi Siloka Bandung — detail sudut display lilin" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;">
-      </div>
-    </div>
-
-    <p style="font-size:12.5px;color:var(--ink-3);margin-top:24px;">*Beri tahu saya jika ada foto yang masih salah label proyek — mudah diperbaiki.</p>
   </div>
 </section>
 
 <section class="section section-alt" id="layanan">
   <div class="wrap">
-    <span class="tag">Lingkup Layanan</span>
     <h2 class="h2">Kami melayani berbagai tipe bangunan</h2>
     <p class="kicker">Dari rumah tinggal sampai fasilitas publik dan medis — setiap tipe proyek punya standar dan regulasinya sendiri.</p>
     <div class="tabbar" id="layananTabs"></div>
@@ -493,21 +428,22 @@ footer a:hover{opacity:1;}
 
 <section class="section" id="paket">
   <div class="wrap">
-    <span class="tag">Struktur Harga</span>
-    <h2 class="h2">Paket Architecture &amp; Interior</h2>
-    <p class="kicker">Harga dasar per m² (arsitektur) dan per ruangan (interior). Gunakan Kalkulator di bawah untuk estimasi otomatis sesuai kebutuhan Anda.</p>
+    <h2 class="h2">Harga desain dan bangun</h2>
+    <p class="kicker">Semua harga terbuka. Konsultasi awal gratis, dan pengukuran lokasi satu kali sudah termasuk biaya desain.</p>
     <h3 style="margin-top:34px;font-size:15px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;">Architecture Design — per m²</h3>
     <div class="pkg-grid" id="archPkgGrid"></div>
     <h3 style="margin-top:34px;font-size:15px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;">Interior Design — per ruangan</h3>
     <div class="pkg-grid" id="intPkgGrid"></div>
+    <h3 style="margin-top:34px;font-size:15px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;">Konstruksi oleh DAG Build — per m²</h3>
+    <div class="pkg-grid" id="bldPkgGrid"></div>
+    <p style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7;max-width:75ch;">Harga konstruksi adalah perkiraan untuk bangunan baru. Angka pastinya keluar dari RAB setelah gambar kerja selesai. Kitchen set dan built-in dihitung terpisah di lingkup interior.</p>
   </div>
 </section>
 
 <section class="section section-alt" id="kalkulator">
   <div class="wrap">
-    <span class="tag">Kalkulator Estimasi</span>
     <h2 class="h2">Hitung estimasi biaya &amp; buat penawaran</h2>
-    <p class="kicker">Isi kebutuhan proyek Anda — estimasi terhitung otomatis. Dari sini Anda bisa langsung mengunduh dokumen Penawaran Harga (PDF) dan mengirimkannya ke WhatsApp.</p>
+    <p class="kicker">Totalnya ikut berubah setiap kali Anda memilih. Kalau sudah cocok, unduh penawaran PDF atau kirim ringkasannya ke WhatsApp.</p>
 
     <div style="margin-top:28px;">
       <div class="card calc-step">
@@ -611,8 +547,15 @@ footer a:hover{opacity:1;}
         </div>
       </div>
 
+      <div class="card calc-step" id="bldStepCard">
+        <h3><span class="step-num">5</span>Sekalian dibangun?</h3>
+        <p style="font-size:13px;color:var(--ink-2);margin:-6px 0 16px;line-height:1.65;">Opsional. Lihat perkiraan biaya bangunnya bila dikerjakan DAG Build.</p>
+        <div class="tier-grid" id="bldTierGrid"></div>
+        <div class="note-box" id="bldNote"></div>
+      </div>
+
       <div class="card calc-step">
-        <h3><span class="step-num">5</span>Data klien &amp; proyek</h3>
+        <h3><span class="step-num">6</span>Data klien &amp; proyek</h3>
         <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
           <div class="field"><label>Nama Klien</label><input type="text" id="clName" placeholder="Nama lengkap"></div>
           <div class="field"><label>No. WhatsApp Klien</label><input type="text" id="clPhone" placeholder="08xxxxxxxxxx"></div>
@@ -621,7 +564,7 @@ footer a:hover{opacity:1;}
       </div>
 
       <div class="card calc-step">
-        <h3><span class="step-num">6</span>Diskon penyesuaian (nego)</h3>
+        <h3><span class="step-num">7</span>Diskon penyesuaian (nego)</h3>
         <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px;">Diskon kombinasi otomatis (bila memilih arsitektur + interior sekaligus) sudah terhitung di ringkasan. Kolom ini untuk penyesuaian tambahan saat negosiasi harga dengan klien.</p>
         <div class="disc-row">
           <select id="discType"><option value="percent">Persen (%)</option><option value="nominal">Nominal (Rp)</option></select>
@@ -629,13 +572,14 @@ footer a:hover{opacity:1;}
         </div>
       </div>
 
-      <div class="card calc-step" style="background:#161616;color:#ffffff;border-color:#161616;">
-        <h3 style="color:#ffffff;"><span class="step-num" style="background:var(--accent);">7</span>Ringkasan Penawaran</h3>
+      <div class="card calc-step" id="ringkasan" style="background:#161616;color:#ffffff;border-color:#161616;">
+        <h3 style="color:#ffffff;"><span class="step-num" style="background:var(--accent);">8</span>Ringkasan Penawaran</h3>
         <div id="summaryLines"></div>
         <div class="note-box" id="dpNote" style="background:rgba(255,255,255,.08);color:#fff2e6;"></div>
         <div id="termsSummary" style="margin-top:14px;padding:16px 18px;border-radius:var(--radius-sm);background:rgba(255,255,255,.06);font-size:13px;color:#e9e6e1;line-height:1.75;"></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
           <button class="btn btn-primary" id="btnQuotePdf">Unduh Penawaran (PDF)</button>
+          <button class="btn btn-onphoto" id="btnSumWa" type="button">Kirim ringkasan ke WhatsApp</button>
         </div>
       </div>
     </div>
@@ -644,9 +588,8 @@ footer a:hover{opacity:1;}
 
 <section class="section" id="persetujuan">
   <div class="wrap">
-    <span class="tag">Persetujuan Langsung</span>
-    <h2 class="h2">Setujui &amp; tanda tangan di tempat</h2>
-    <p class="kicker">Setelah harga disepakati, klien dapat menyetujui dan tanda tangan langsung di layar — dokumen persetujuan resmi langsung terbit tanpa menunggu cetak.</p>
+    <h2 class="h2">Setujui dan tanda tangan di layar</h2>
+    <p class="kicker">Setelah harga disepakati, klien dapat menyetujui dan tanda tangan langsung di layar — dokumen persetujuannya langsung terbit. Setelah itu tim kami menyiapkan kontrak kerja.</p>
 
     <div class="two-col" style="margin-top:24px;">
       <div class="card" style="padding:26px;">
@@ -682,7 +625,6 @@ footer a:hover{opacity:1;}
 
 <section class="section section-alt" id="alur">
   <div class="wrap">
-    <span class="tag">Proses Pengerjaan</span>
     <h2 class="h2">Bagaimana kami bekerja bersama Anda</h2>
     <p class="kicker">Dari ide pertama hingga dokumen siap bangun — tujuh tahapan terstruktur dan transparan.</p>
     <div style="margin-top:30px;" id="alurList"></div>
@@ -691,7 +633,6 @@ footer a:hover{opacity:1;}
 
 <section class="section" id="syarat">
   <div class="wrap">
-    <span class="tag">Ketentuan Layanan</span>
     <h2 class="h2">Syarat &amp; Ketentuan</h2>
     <div class="term-grid" id="termGrid" style="margin-top:24px;"></div>
 
@@ -734,7 +675,9 @@ footer a:hover{opacity:1;}
     </div>
     <div style="font-size:13.5px;line-height:2;">
       <div style="color:#8f8d8a;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;margin-bottom:8px;">Kontak</div>
-      <a href="#" id="footWaLink">WhatsApp Konsultasi</a><br>
+      <a href="#" id="footWaLink">WhatsApp 0852-2089-0007</a><br>
+      <a href="https://instagram.com/dagstudio.design" rel="noopener">Instagram @dagstudio.design</a><br>
+      <a href="https://dagstudio.id" rel="noopener">dagstudio.id</a><br>
       <span style="color:#c9c7c3;">Tasikmalaya, Jawa Barat</span>
     </div>
   </div>
@@ -748,6 +691,17 @@ footer a:hover{opacity:1;}
     </div>
   </div>
 </footer>
+
+<div class="totalbar" id="totalbar" aria-live="polite"><div class="wrap">
+  <div class="tb-nums" id="tbNums"></div>
+  <a class="btn btn-primary" href="#ringkasan">Lihat ringkasan</a>
+</div></div>
+
+<dialog class="lb" id="lb" aria-label="Galeri foto proyek">
+  <div class="lb-top"><div><b id="lbTitle"></b><span id="lbCount"></span></div><button type="button" id="lbClose" aria-label="Tutup galeri">×</button></div>
+  <div class="lb-stage"><button type="button" id="lbPrev" aria-label="Foto sebelumnya">‹</button><img id="lbImg" alt=""><button type="button" id="lbNext" aria-label="Foto berikutnya">›</button></div>
+  <p class="lb-cap" id="lbCap"></p>
+</dialog>
 
 <div class="toast" id="toast"></div>
 
@@ -770,17 +724,17 @@ const PATHS = [
     cocok:'Anda memiliki tanah dan ingin membangun baru — butuh desain lengkap sampai dokumen izin dan gambar kerja untuk kontraktor.',
     dapat:['Survei tapak & cek regulasi (KDB/KLB/GSB)','Konsep, denah, tampak & potongan','Render 3D eksterior','Gambar kerja arsitektur, struktur & MEP','RAB, BQ & Kurva S','RKS & asistensi PBG (paket Premium)'],
     paket:'Paket Architecture Standard atau Premium — dihitung per m² luas bangunan',
-    waktu:'6–12 minggu untuk paket lengkap' },
+    waktu:'21–28 hari kerja (Standard) atau 35–60 hari kerja (Premium)' },
   { key:'renovasi', label:'Renovasi / perluasan', short:'Bangunan lama ingin diubah atau ditambah',
     cocok:'Bangunan existing yang ingin diperbarui tampilannya, ditambah lantai/ruang, atau diubah fungsinya.',
     dapat:['Pengukuran & gambar kondisi existing','Desain perubahan/penambahan','Render 3D bagian yang diubah','Gambar kerja renovasi','RAB (paket Standard) & asistensi PBG (paket Premium)'],
     paket:'Paket Architecture Lite/Basic untuk perubahan ringan, Standard bila menyentuh struktur',
-    waktu:'1–3 minggu, tergantung cakupan perubahan' },
+    waktu:'mengikuti paket: 3–5 hari kerja (Lite), 10–14 (Basic), 21–28 (Standard)' },
   { key:'allin', label:'All-in sampai konstruksi', short:'Ingin desain dan pembangunan satu pintu',
     cocok:'Anda tidak ingin mengurus banyak pihak: desain, pemilihan material, RAB, sampai pelaksanaan pembangunan ditangani satu tim.',
     dapat:['Seluruh isi Architecture Premium: arsitektur, struktur, MEP, RAB & RKS','Asistensi PBG','Interior Premium per ruangan','Pemilihan material lewat panorama 360°','Animasi jadwal kerja','Pelaksanaan konstruksi oleh DAG Build'],
-    paket:'Paket Architecture Premium + Interior Premium; biaya konstruksi dihitung terpisah lewat RAB',
-    waktu:'Desain 8–12 minggu, konstruksi mengikuti hasil RAB' },
+    paket:'Paket Architecture Premium + Interior Premium; konstruksi mulai Rp 3.950.000/m², angka pasti lewat RAB',
+    waktu:'desain 35–60 hari kerja, konstruksi mengikuti hasil RAB' },
 ];
 
 const TABS = [
@@ -856,8 +810,8 @@ const ROOM_DATA = {
 const ARCH_DELIV = {
   35000: { name:'Architecture Lite', mayor:1, minor:1, items:['Konsultasi awal','Denah arsitektur lantai 1','Tampak 4 sisi','2 gambar potongan','ISO view potongan','Render eksterior 2 view','1× revisi mayor + 1× revisi minor · 3–5 hari kerja'] },
   80000: { name:'Architecture Basic', mayor:2, minor:2, items:['Konsultasi awal','Gambar kerja khusus rumah sederhana: denah, tampak, potongan, detail kusen, denah MEP','Render eksterior','Render interior ruang utama','Belum termasuk gambar struktur dan PBG','2× revisi mayor + 2× revisi minor · 10–14 hari kerja'] },
-  125000: { name:'Architecture Standard', mayor:3, minor:3, items:['Gambar kerja arsitektur (26 item)','Gambar struktur (15 item)','MEP dasar','RAB + BQ + Kurva S','Render eksterior 4 view','Interior 3D panorama 360°','Belum termasuk PBG','3× revisi mayor + 3× revisi minor · 21–28 hari kerja'] },
-  200000: { name:'Architecture Premium', mayor:4, minor:7, items:['Semua isi paket Standard','Perhitungan struktur lengkap','RKS','Asistensi PBG','Render realistis','Panorama 360° dengan pemilihan material','Animasi jadwal kerja','Disarankan untuk bangunan 800 m² ke atas','4× revisi mayor + 7× revisi minor · 35–60 hari kerja'] },
+  125000: { name:'Architecture Standard', mayor:3, minor:3, items:['Gambar kerja arsitektur (26 item)','Gambar struktur (15 item)','MEP dasar','RAB + BQ + Kurva S','Render eksterior 4 view','Panorama 360° eksterior','Belum termasuk PBG','3× revisi mayor + 3× revisi minor · 21–28 hari kerja'] },
+  200000: { name:'Architecture Premium', mayor:4, minor:7, items:['Semua isi paket Standard','Perhitungan struktur lengkap','RKS','Asistensi PBG','Render realistis','Panorama 360° dengan pemilihan material','Animasi jadwal kerja','1× kunjungan lapangan saat pemasangan bouwplank','Disarankan untuk bangunan 800 m² ke atas','4× revisi mayor + 7× revisi minor · 35–60 hari kerja'] },
 };
 const INT_DELIV = {
   500000: { name:'Interior Basic', mayor:1, minor:1, items:['Konsultasi','Render 2 view per ruangan','1× revisi mayor + 1× revisi minor'] },
@@ -888,23 +842,123 @@ const CL_TABS = [
 
 const ALUR_STEPS = [
   { title:'Konsultasi & Brief', desc:'Kami mendengarkan kebutuhan, mimpi, dan anggaran Anda secara menyeluruh — termasuk survei lokasi & pengukuran tapak.', est:'1–2 hari' },
-  { title:'Konsep Desain', desc:'Ide pertama dituangkan — denah skematik, tampak konsep, dan perspektif 3D awal. Anda beri masukan & setujui sebelum lanjut.', est:'3–10 hari' },
-  { title:'Pengembangan Desain', desc:'Konsep diperkuat — denah detail semua lantai, tampak 4 sisi, material eksterior, dan estimasi biaya awal.', est:'7–12 hari' },
-  { title:'Gambar Kerja Lengkap', desc:'Dokumen teknis detail untuk kontraktor — arsitektur, struktur, dan mekanikal-elektrikal.', est:'21–35 hari' },
+  { title:'Konsep Desain', desc:'Ide pertama dituangkan — denah skematik, tampak konsep, dan perspektif 3D awal. Anda beri masukan & setujui sebelum lanjut.', est:'mengikuti paket' },
+  { title:'Pengembangan Desain', desc:'Konsep diperkuat — denah detail semua lantai, tampak 4 sisi, material eksterior, dan estimasi biaya awal.', est:'mengikuti paket' },
+  { title:'Gambar Kerja Lengkap', desc:'Dokumen teknis detail untuk kontraktor — arsitektur, struktur, dan mekanikal-elektrikal.', est:'mengikuti paket' },
   { title:'Desain Interior', desc:'Layout furnitur, render 3D interior, dan gambar kerja per ruangan (bila mengambil paket interior).', est:'menyesuaikan paket' },
   { title:'Dokumen RAB & Perizinan', desc:'RAB mulai paket Standard. RKS dan asistensi PBG ada di paket Premium.', est:'menyesuaikan proyek' },
-  { title:'Serah Terima Dokumen', desc:'File final diserahkan setelah pelunasan — siap digunakan untuk proses pembangunan.', est:'—' },
+  { title:'Serah Terima Dokumen', desc:'File final diserahkan setelah pelunasan — siap digunakan untuk proses pembangunan.', est:'setelah pelunasan' },
 ];
 
 const TERM_CARDS = [
-  { title:'Pembayaran', items:['DP 50% sebelum pengerjaan dimulai','Pelunasan 50% sebelum file final diserahkan','Pembayaran via transfer bank / e-wallet','Bukti transfer dikonfirmasi via WhatsApp'] },
+  { title:'Pembayaran desain', items:['DP 50% setelah pengukuran, sebelum gambar kerja dimulai','Pelunasan 50% sebelum file final diserahkan','Pembayaran via transfer bank / e-wallet','Bukti transfer dikonfirmasi via WhatsApp'] },
   { title:'Revisi', items:['Revisi Mayor: perubahan besar pada konsep/layout utama (posisi ruang, zonasi, fasad, jumlah lantai)','Revisi Minor: penyesuaian kecil non-layout (warna, material finishing, tata letak furnitur)','Jumlah jatah revisi mayor & minor mengikuti paket yang dipilih — lihat tabel di bawah','Revisi di luar jatah paket: Rp 200.000/sesi (minor) · Rp 500.000/sesi (mayor)','Permintaan revisi melalui form tertulis, dihitung per sesi feedback'] },
-  { title:'Waktu Pengerjaan', items:['Konsep awal: 5–7 hari kerja','Gambar kerja lengkap: 14–21 hari kerja','Timeline final disepakati di awal kontrak','Keterlambatan akibat klien tidak dihitung'] },
+  { title:'Waktu Pengerjaan', items:['Architecture Lite: 3–5 hari kerja','Architecture Basic: 10–14 hari kerja','Architecture Standard: 21–28 hari kerja','Architecture Premium: 35–60 hari kerja','Timeline final disepakati di awal kontrak','Keterlambatan akibat klien tidak dihitung'] },
+  { title:'Pembayaran konstruksi', items:['30% DP di awal','50% setelah progres minimal 31%','15% setelah progres minimal 81%','2,5% setelah selesai 100%','2,5% setelah masa pemeliharaan 30 hari','Progres diperiksa bersama di lapangan sebelum penagihan'] },
+  { title:'Perizinan PBG', items:['Asistensi PBG termasuk di paket Architecture Premium','Untuk paket lain, biaya pengurusan PBG terpisah','Retribusi resmi ke pemerintah dibayar terpisah untuk semua paket'] },
   { title:'Hak Kekayaan Intelektual', items:['Desain menjadi hak klien setelah pelunasan','DAG Studio berhak mempublikasi untuk portofolio','File sumber (Revit/CAD) tidak disertakan kecuali disepakati','Penggunaan desain untuk tujuan lain perlu konfirmasi'] },
 ];
 
 const fmt = n => 'Rp ' + Math.round(n||0).toLocaleString('id-ID');
 const toast = msg => { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('show'),3200); };
+
+/* ============ KONSTRUKSI (harga tier resmi DAG per m²) ============ */
+const BUILD = {
+  3950000: { name:'Ekonomis', mulai:true, items:['Kusen kayu, daun pintu solid','Lantai keramik 40×40 / 50×50','Dinding & lantai toilet keramik 30×30','Plafon gypsum flat, downlight standar','Cat setara Falcon Gold'] },
+  4300000: { name:'Standard', items:['Kusen aluminium, pintu finish HPL','Lantai granit 60×60','Dinding toilet keramik 30×60','Meja dapur beton + backsplash','Lampu setara Inlite, cat setara Mowilex'] },
+  5500000: { name:'Premium', items:['Kusen aluminium premium (Alexindo/YKK)','Lantai granit 80×80','Dinding toilet 60×60 sampai plafon','Sanitair setara TOTO kelas menengah','Drop ceiling + cove lighting, cat Dulux/Jotun'] },
+  7500000: { name:'Luxury', mulai:true, items:['Bukaan lebar frameless, pintu custom','Granit import / marmer di area utama','Sanitair TOTO premium + water heater','Plafon custom, smart lighting','Dinding finishing khusus, pre-wiring smart home'] },
+};
+const bangunCost = () => calc.bangun * (parseFloat(calc.area)||0);
+function renderBangun(){
+  document.getElementById('bldPkgGrid').innerHTML = Object.entries(BUILD).map(([p,d])=>`
+    <div class="card pkg-card"><b>${d.name}</b><div class="price"><span style="font-size:12px;color:var(--ink-3);">${d.mulai?'mulai ':'± '}</span>${fmt(p)}<span style="font-size:12px;color:var(--ink-3);"> /m²</span></div>
+    <ul>${d.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+  const g = document.getElementById('bldTierGrid');
+  g.style.display = calc.renovasi ? 'none' : '';
+  g.innerHTML = `<button type="button" class="tier-card ${!calc.bangun?'on':''}" data-p="0"><b>Desain saja</b><span>Pembangunan diputuskan nanti</span></button>` +
+    Object.entries(BUILD).map(([p,d])=>`<button type="button" class="tier-card ${calc.bangun==p?'on':''}" data-p="${p}"><b>${d.name}</b><span>${d.mulai?'mulai ':'± '}${fmt(p)}/m²</span></button>`).join('');
+  g.querySelectorAll('.tier-card').forEach(b=>b.addEventListener('click',()=>{ calc.bangun = parseInt(b.dataset.p); renderBangun(); renderSummary(); }));
+}
+function renderBangunNote(){
+  const a = parseFloat(calc.area)||0;
+  document.getElementById('bldNote').innerHTML = calc.renovasi
+    ? 'Biaya renovasi tergantung kondisi bangunan lama, jadi dihitung setelah survei. Kirim ringkasan Anda ke WhatsApp, tim kami akan menjadwalkan surveinya.'
+    : !calc.bangun ? 'Harga untuk bangunan baru. Renovasi dihitung setelah survei.'
+    : !a ? 'Isi luas bangunan di langkah 2 untuk melihat perkiraannya.'
+    : `Perkiraan biaya bangun <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Bisa naik atau turun sesuai spesifikasi; angka pastinya dari RAB. Tidak termasuk dalam total desain.`;
+}
+function renderTotalbar(t){
+  const parts = [];
+  if (calc.arch || calc.intp) parts.push(`<div>Biaya desain<b>${t.total>0?fmt(t.total):(calc.arch&&!t.area?'Isi luas dulu':'Pilih ruang dulu')}</b></div>`);
+  if (calc.bangun) parts.push(`<div>Perkiraan bangun<b>${t.area?'± '+fmt(bangunCost()):'Isi luas dulu'}</b></div>`);
+  document.getElementById('tbNums').innerHTML = parts.join('') || '<div>Biaya desain<b>Pilih paket dulu</b></div>';
+}
+(function(){ // bar total tampil hanya selama kalkulator terlihat dan ringkasan belum terlihat
+  const bar = document.getElementById('totalbar'), k = document.getElementById('kalkulator'), r = document.getElementById('ringkasan');
+  const cek = ()=>{ const H = innerHeight, a = k.getBoundingClientRect(), b = r.getBoundingClientRect();
+    bar.classList.toggle('show', a.top < H*.55 && b.top > H*.75); };
+  addEventListener('scroll', cek, {passive:true}); addEventListener('resize', cek); cek();
+})();
+function applyPath(key){ // pilihan situasi langsung menyetel kalkulator
+  calc.scope = {interior:'interior', nol:'nol', renovasi:'nol', allin:'allin'}[key];
+  calc.renovasi = key==='renovasi';
+  if (calc.scope==='interior') calc.arch = 0;
+  if (calc.scope==='nol') calc.intp = 0;
+  calc.bangun = key==='allin' ? (calc.bangun || 4300000) : 0;
+  renderScopeBtns(); renderArchTiers(); renderIntTiers(); renderBangun(); updateStepVisibility(); renderIntRooms(); renderSummary();
+}
+function summaryText(){
+  const t = computeTotals(), v = id => document.getElementById(id).value.trim(), L = ['Halo DAG Studio, ini ringkasan rencana saya:'];
+  if (v('clName')) L.push('Nama: '+v('clName'));
+  if (v('clProject')) L.push('Proyek: '+v('clProject'));
+  if (calc.renovasi) L.push('Jenis: renovasi / perluasan');
+  if (t.area) L.push('Luas bangunan: '+t.area+' m²');
+  if (calc.arch) L.push('Arsitektur: '+ARCH_DELIV[calc.arch].name);
+  if (calc.intp) L.push('Interior: '+INT_DELIV[calc.intp].name+' ('+t.totalRooms+' ruangan)');
+  if (t.total) L.push('Total biaya desain: '+fmt(t.total));
+  if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(t.area?', perkiraan ± '+fmt(bangunCost()):''));
+  L.push('', 'Mohon dijadwalkan konsultasinya.');
+  return L.join('\n');
+}
+document.getElementById('btnSumWa').addEventListener('click', ()=>{ window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(summaryText()), '_blank', 'noopener'); });
+
+/* ============ PORTOFOLIO ============ */
+const PROJECTS = [{"n": "DJ House", "k": "hunian", "t": "Rumah tinggal · Nominee Building of the Year 2023, ArchDaily", "c": "Peran DAG: engineering & main contractor. Arsitek: Rakta Studio. Foto berlabel nominee: KIE, via ArchDaily.", "f": [["dj-house-senja.jpg", "DJ House — tampak sudut saat senja"], ["dj-house-nominee-sudut.jpg", "DJ House — nominee Building of the Year 2023, tampak sudut"], ["dj-house-nominee-kolam.jpg", "DJ House — nominee Building of the Year 2023, kolam & courtyard"], ["dj-house-nominee-depan.jpg", "DJ House — nominee Building of the Year 2023, tampak depan"], ["dj-house-ruang-tamu.jpg", "DJ House — detail ruang tamu"]]}, {"n": "ANS House", "k": "hunian", "t": "Rumah tinggal tropis kontemporer, Tasikmalaya", "c": "Visualisasi desain DAG Studio.", "f": [["ans-house-fasad.jpg", "ANS House — fasad & halaman depan"], ["ans-house-entrance.jpg", "ANS House — entrance & roster"], ["ans-house-teras.jpg", "ANS House — teras & taman dalam"], ["ans-house-dapur.jpg", "ANS House — ruang makan & dapur"], ["ans-house-closet.jpg", "ANS House — walk-in closet"]]}, {"n": "BA House Ciamis", "k": "hunian", "t": "Rumah tinggal", "c": "", "f": [["f6edae22e5683e9eb001060d8f34e4ae.jpg", "BA House Ciamis — gerbang & fasad"], ["304b3bdd8ac9ef5c6580eabf1dd7222b.jpg", "BA House Ciamis — foto udara"], ["5015150074fa75fdda04e0bdfe6ad871.jpg", "BA House Ciamis — deck & pergola"], ["5f43305aac72bd4af4c380213e880bd6.jpg", "BA House Ciamis — jalan masuk"], ["16dbb23f24b25c4feda64469ef47c5ea.jpg", "BA House Ciamis — rooftop terrace senja"], ["1037a624a3170039f25d0c01584d3e17.jpg", "BA House Ciamis — rooftop terrace sunset"], ["929e5d6dfbbbf648fa0a7ed3fbf43b6d.jpg", "BA House Ciamis — ruang keluarga & tangga"], ["9ab46b4f57157892400a7de3520c7161.jpg", "BA House Ciamis — kamar tidur mezzanine"], ["0627e7b92fc204fface9e20065ccac9e.jpg", "BA House Ciamis — kamar tidur utama"], ["060983cfa9a0dd8437307e13858d2d9e.jpg", "BA House Ciamis — tampak tepi kanal"]]}, {"n": "Gedung Mandala", "k": "publik", "t": "Universitas Siliwangi, Tasikmalaya", "c": "", "f": [["a79bedb1f6ab285d3b4bf9402445118d.jpg", "Gedung Mandala UNSIL — tampak sudut"], ["gedung-mandala-depan.jpg", "Gedung Mandala UNSIL — tampak depan"]]}, {"n": "Villa Canggu, Bali", "k": "hunian", "t": "Villa", "c": "", "f": [["d23be0dac99ed454e9f46ce35a077b62.jpg", "Villa Canggu — tampak jalan"], ["6d71e2c49836d344ceb158456a8766ed.jpg", "Villa Canggu — foto udara"], ["bbc08b5294ffcd9a81d8d24019594ac3.jpg", "Villa Canggu — kolam renang"], ["01b44793470bfc1ebfda2f976ca1c491.jpg", "Villa Canggu — taman & dinding bata"], ["ef35153f07468f433310cae3a69e5970.jpg", "Villa Canggu — deck & taman belakang"]]}, {"n": "DT House", "k": "interior", "t": "Interior rumah tinggal", "c": "", "f": [["9cc8a8859a92fd02766b7eb4f3969381.jpg", "DT House — ruang keluarga"], ["7e20e4c8df645b451f8fddef10c766ab.jpg", "DT House — dapur"], ["b337b27adeb3c9e0a1acee5c8d127d9c.jpg", "DT House — kamar utama"], ["786ab06e40c9443e579dc61cebebd7f2.jpg", "DT House — area rias kamar utama"]]}, {"n": "KH&ID Cipasung", "k": "hunian", "t": "Rumah tinggal & food court", "c": "", "f": [["2abc79dd50187737458e339b33b398d7.jpg", "KH&ID Cipasung — Food Court, tampak jalan"], ["7fe8b158e8a2ec120bdaf4890e2500d9.jpg", "KH&ID Cipasung — foto udara rumah & food court"], ["46079c64385aaf8b49800d91bef23e65.jpg", "KH&ID Cipasung — entrance & dinding bata"], ["b87be95ee3326813dcd5623d5612042a.jpg", "KH&ID Cipasung — taman belakang"], ["7e958be5463ac2da238deb1ec899fd06.jpg", "KH&ID Cipasung — koridor & kolam refleksi"], ["62794695f42d8575d0e1c491b5d0a42d.jpg", "KH&ID Cipasung — pergola & jalan kayu"], ["96cd56e15b65d977f65a077bdba32653.jpg", "KH&ID Cipasung — dapur island hijau"], ["28d7769290fca1b1469743c30ac844f0.jpg", "KH&ID Cipasung — nook duduk & jendela tinggi"], ["0d603aff43f0e77dbbe0d557e961f12d.jpg", "KH&ID Cipasung — mezzanine & rak buku"], ["771ce03b56c2ec89739c205772b4671d.jpg", "KH&ID Cipasung — kamar tidur & meja kerja"], ["caa275c90cb496e7b9157941243e039f.jpg", "KH&ID Cipasung — detail rak kamar tidur"], ["4951993910862c591ba3bc57c830d686.jpg", "KH&ID Cipasung — walk-in closet"]]}, {"n": "Villa JDP", "k": "usaha", "t": "Villa & rest area", "c": "", "f": [["00962ae6d81cbad0cbb490d1023fd0ab.jpg", "Villa JDP — detail balkon"], ["d7a47504a4d73611de129f015d907909.jpg", "Villa JDP — tampak sudut"]]}, {"n": "Kopi Roemah Eyang Djogjakarta", "k": "usaha", "t": "Kafe", "c": "", "f": [["877d9e5f089c189c7045b593d215cc16.jpg", "Kopi Roemah Eyang Djogjakarta — tampak sudut halaman"], ["30a141e7da947d8de65801afa88af69e.jpg", "Kopi Roemah Eyang Djogjakarta — tampak depan"], ["466df31e90447a25ab68e3b78ec5de1f.jpg", "Kopi Roemah Eyang Djogjakarta — interior ruang makan"], ["6393e7f7238933066b48f8cc6dd028da.jpg", "Kopi Roemah Eyang Djogjakarta — area duduk outdoor"]]}, {"n": "Kopi Langkah", "k": "usaha", "t": "Kafe", "c": "", "f": [["a731d51f6f36951e9d53f00d590078b9.jpg", "Kopi Langkah — fasad"], ["f6156cf65dc369fe5fe31a2ea4962480.jpg", "Kopi Langkah — area duduk"], ["b59963a18961cbbad67ebb81950fdf3c.jpg", "Kopi Langkah — bar kopi"]]}, {"n": "Kopi Siloka Bandung", "k": "usaha", "t": "Kafe", "c": "", "f": [["4339240ba587efea495e42edbf083edc.jpg", "Kopi Siloka Bandung — counter & signage"], ["38cb5fcff334de9225503e00318af81f.jpg", "Kopi Siloka Bandung — koridor menuju counter"], ["5a6a69b338ffd5b7cbadae836f3c62cf.jpg", "Kopi Siloka Bandung — area duduk & display roti"], ["e36a0c2f1153b1c41fa5fa85ae10ab43.jpg", "Kopi Siloka Bandung — area co-working balkon"], ["266c58bd2bed21e4a745275fa2b5fc7f.jpg", "Kopi Siloka Bandung — rooftop lounge sunset"], ["d8fa26d0e9b909aa844d3d779e6a993e.jpg", "Kopi Siloka Bandung — detail sudut display lilin"]]}, {"n": "IN House", "k": "hunian", "t": "Rumah tinggal", "c": "", "f": [["324a93a545b075dd440dfb89f4f5a5da.jpg", "IN House — tampak malam"]]}, {"n": "AF House", "k": "hunian", "t": "Rumah tinggal", "c": "", "f": [["2670cb15ed80b7060fc20396c6a3dfb6.jpg", "AF House — fasad batu bata berlubang"]]}, {"n": "JD House Boarding Ciangir", "k": "usaha", "t": "Rumah kos", "c": "", "f": [["fb0af3b3a2668651146db0105b23cfd6.jpg", "JD House Boarding Ciangir — area parkir"], ["695d823f9f417a52ae1a0ff597ca2690.jpg", "JD House Boarding Ciangir — tampak sudut"], ["604ded44935fa560f66b7dc70cee9319.jpg", "JD House Boarding Ciangir — tampak samping & tangga"], ["51e579d4a1e35e9880aa28bf899b9526.jpg", "JD House Boarding Ciangir — tangga interior"], ["b5210c5f574da04e16dc6faaba7c0456.jpg", "JD House Boarding Ciangir — koridor kamar"]]}, {"n": "Gedung Kuliah Terpadu Universitas Siliwangi", "k": "publik", "t": "Kampus", "c": "", "f": [["adb88ba852cb42e12d24784494436d64.jpg", "Gedung Kuliah Terpadu UNSIL — tampak depan"], ["cbae6c356693c7d11eb439f45f373209.jpg", "Gedung Kuliah Terpadu UNSIL — foto udara"], ["438581c192557cea254daf7c926ff69a.jpg", "Gedung Kuliah Terpadu UNSIL — tampak sudut sore"], ["7d1c9d897bd433c3404f613b8b8f5cdf.jpg", "Gedung Kuliah Terpadu UNSIL — gedung kelas"], ["b7846f6691273172cd56cf0d18b4228a.jpg", "Gedung Kuliah Terpadu UNSIL — atrium & skylight"], ["f89a21e29dcdf1f72d22b58f22362ff3.jpg", "Gedung Kuliah Terpadu UNSIL — auditorium 1"], ["b087d3192e79f809b3cfb552211e0d25.jpg", "Gedung Kuliah Terpadu UNSIL — auditorium 2"]]}, {"n": "Mal Pelayanan Publik Kota Tasikmalaya", "k": "publik", "t": "Interior fasilitas pemerintah", "c": "", "f": [["fc8471ca498e8ed597fe84effb693610.jpg", "MPP Kota Tasikmalaya — area loket"], ["37a92a90f2f07cc851d940cefa7212c0.jpg", "MPP Kota Tasikmalaya — lobi tunggu"]]}, {"n": "Studio Podcast KPU Ciamis", "k": "publik", "t": "Interior studio media", "c": "", "f": [["f65aa988c06c54acf7882a9019f93663.jpg", "Studio Podcast KPU Ciamis — meja & backdrop"], ["9372cd1f20b0efe04eea831bc66ec991.jpg", "Studio Podcast KPU Ciamis — setup kamera & lighting"], ["f6a034e4a219ebb3bc2bca35de8b93aa.jpg", "Studio Podcast KPU Ciamis — sudut dinding panel kayu"]]}, {"n": "Kolam Renang Je De Pe", "k": "usaha", "t": "Fasilitas rekreasi", "c": "", "f": [["4f334dbbbffdcf0e4b6df8fb2e304ed3.jpg", "Kolam Renang Je De Pe — area kolam & perosotan"], ["b803036a60de6a95057da952df0844d8.jpg", "Kolam Renang Je De Pe — deck & mural"]]}];
+const PORTO_CATS = [['semua','Semua'],['hunian','Hunian'],['interior','Interior'],['usaha','Tempat usaha'],['publik','Bangunan publik']];
+let portoCat = 'semua', portoAll = false;
+function renderPorto(){
+  const tabs = document.getElementById('portoTabs'), grid = document.getElementById('portoGrid'), more = document.getElementById('portoMore');
+  tabs.innerHTML = PORTO_CATS.map(([k,l])=>`<button type="button" class="tabbtn ${k===portoCat?'on':''}" aria-pressed="${k===portoCat}" data-k="${k}">${l}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ portoCat = b.dataset.k; renderPorto(); }));
+  const all = PROJECTS.filter(p=>portoCat==='semua' || p.k===portoCat || (portoCat==='interior' && /interior/i.test(p.t)));
+  const list = (portoCat==='semua' && !portoAll) ? all.slice(0,8) : all;
+  grid.innerHTML = list.map((p,i)=>`<button type="button" class="pj ${i<2?'big':''}" data-i="${PROJECTS.indexOf(p)}">
+    <span class="ph"><img loading="lazy" src="assets/${p.f[0][0]}" alt="${esc(p.f[0][1])}"></span><b>${esc(p.n)}</b><small>${esc(p.t)}</small></button>`).join('');
+  grid.querySelectorAll('.pj').forEach(b=>b.addEventListener('click',()=>openLb(+b.dataset.i)));
+  more.style.display = list.length < all.length ? '' : 'none';
+  more.textContent = `Lihat semua ${all.length} proyek`;
+  more.onclick = ()=>{ portoAll = true; renderPorto(); };
+}
+const lb = document.getElementById('lb'); let lbP = 0, lbI = 0;
+function showLb(){
+  const p = PROJECTS[lbP], f = p.f[lbI], im = document.getElementById('lbImg');
+  im.src = 'assets/'+f[0]; im.alt = f[1];
+  document.getElementById('lbTitle').textContent = p.n;
+  document.getElementById('lbCount').textContent = `${lbI+1} / ${p.f.length}`;
+  const cap = f[1].split(' — ').slice(1).join(' — ');
+  document.getElementById('lbCap').textContent = (cap ? cap.charAt(0).toUpperCase()+cap.slice(1)+'. ' : '') + p.c;
+  const one = p.f.length < 2; document.getElementById('lbPrev').hidden = one; document.getElementById('lbNext').hidden = one;
+}
+function openLb(i){ lbP = i; lbI = 0; showLb(); lb.showModal(); document.documentElement.style.overflow = 'hidden'; }
+const stepLb = d => { const n = PROJECTS[lbP].f.length; lbI = (lbI+d+n)%n; showLb(); };
+document.getElementById('lbPrev').addEventListener('click',()=>stepLb(-1));
+document.getElementById('lbNext').addEventListener('click',()=>stepLb(1));
+document.getElementById('lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('close',()=>{ document.documentElement.style.overflow = ''; });
+lb.addEventListener('keydown',e=>{ if (e.key==='ArrowLeft') stepLb(-1); if (e.key==='ArrowRight') stepLb(1); });
+(function(){ let x0=null; lb.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',e=>{ if (x0===null) return; const d=e.changedTouches[0].clientX-x0; x0=null; if (Math.abs(d)>45) stepLb(d<0?1:-1); }); })();
 
 /* ============ 1. PATH WIZARD ============ */
 let curPath = 'nol';
@@ -931,9 +985,10 @@ function renderPathDetail(){
       <div>
         <h4 style="font-size:15px;margin-bottom:8px;">Paket &amp; waktu</h4>
         <p style="font-size:14px;color:var(--ink-2);line-height:1.7;"><b>${p.paket}</b><br>Estimasi waktu: ${p.waktu}</p>
-        <a class="btn btn-primary" href="#kalkulator" style="margin-top:16px;">Hitung Estimasi →</a>
+        <a class="btn btn-primary" href="#kalkulator" id="pathGo" style="margin-top:16px;">Hitung biayanya</a>
       </div>
     </div>`;
+  document.getElementById('pathGo').addEventListener('click', ()=>applyPath(p.key));
 }
 
 /* ============ 2. LAYANAN TABS ============ */
@@ -966,7 +1021,7 @@ const FACILITY_OPTS = ['Smart Home System','Panel Surya (Solar Panel)','Water He
 
 const KDB_MAX = 0.70;   // batas tapak DAG: maks 70% bangunan : 30% ruang terbuka (RTH)
 const KDB_IDEAL = 0.60; // ideal 60% bangunan : 40% ruang terbuka
-const calc = { kdbPilihan:'ikuti', scope:'nol', arch:0, area:'', intp:0, discType:'percent', discVal:0,
+const calc = { kdbPilihan:'ikuti', scope:'nol', arch:0, area:'', intp:0, bangun:0, renovasi:false, discType:'percent', discVal:0,
   roomMode:'luas', roomList:[], intSelected:{}, customIntRooms:[], facilities:[] };
 let roomRowSeq = 0;
 const esc = v => String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -980,12 +1035,16 @@ function renderScopeBtns(){
     calc.scope = b.dataset.k;
     if (calc.scope==='interior') calc.arch = 0;
     if (calc.scope==='nol') calc.intp = 0;
-    renderScopeBtns(); renderArchTiers(); renderIntTiers(); updateStepVisibility(); renderIntRooms(); renderSummary();
+    calc.renovasi = false;
+    if (calc.scope==='interior') calc.bangun = 0;
+    renderBangun(); renderScopeBtns(); renderArchTiers(); renderIntTiers(); updateStepVisibility(); renderIntRooms(); renderSummary();
   }));
 }
 function updateStepVisibility(){
   document.getElementById('archStepCard').style.display = calc.scope==='interior' ? 'none' : '';
   document.getElementById('intStepCard').style.display = calc.scope==='nol' ? 'none' : '';
+  document.getElementById('bldStepCard').style.display = calc.scope==='interior' ? 'none' : '';
+  [...document.querySelectorAll('#kalkulator .calc-step')].filter(c=>c.style.display!=='none').forEach((c,i)=>{ c.querySelector('.step-num').textContent = i+1; });
 }
 function renderArchTiers(){
   const grid = document.getElementById('archTierGrid');
@@ -1084,9 +1143,9 @@ function updateArea(){
   document.getElementById('autoAreaOut').textContent = b.total + ' m²';
   const info = document.getElementById('archAreaInfo');
   const a = parseFloat(calc.area)||0;
-  if (!a) info.textContent = 'Isi luas bangunan atau daftar ruang di Step 2 untuk menghitung biaya arsitektur.';
+  if (!a) info.textContent = 'Isi luas bangunan atau daftar ruang di langkah 2 untuk menghitung biaya arsitektur.';
   else if (calc.roomMode==='detail') info.textContent = `Dasar perhitungan: ${a} m² — dari daftar ruang (${b.netto} m²) + koridor & sirkulasi ${KORIDOR_PCT}% (${b.koridor} m²).`;
-  else info.textContent = `Dasar perhitungan: ${a} m² — luas bangunan yang Anda isi di Step 2.`;
+  else info.textContent = `Dasar perhitungan: ${a} m² — luas bangunan yang Anda isi di langkah 2.`;
   renderKDB();
 }
 
@@ -1198,8 +1257,8 @@ function renderIntRooms(){
   const rooms = interiorRooms();
   const fromBrief = rooms.length && rooms[0].src==='brief';
   document.getElementById('intRoomNote').innerHTML = fromBrief
-    ? 'Daftar ruang di bawah <b>otomatis diambil dari kebutuhan ruang di Step 2</b>. Hapus centang ruang yang tidak perlu desain interior (mis. carport/taman).'
-    : 'Pilih ruang yang akan dibuatkan desain interiornya. Daftar ini standar rumah tinggal DAG — isi "Daftar ruang + ukuran" di Step 2 bila ingin daftar sesuai kebutuhan Anda.';
+    ? 'Daftar ruang di bawah <b>otomatis diambil dari kebutuhan ruang di langkah 2</b>. Hapus centang ruang yang tidak perlu desain interior (mis. carport/taman).'
+    : 'Pilih ruang yang akan dibuatkan desain interiornya. Daftar ini standar rumah tinggal DAG — isi "Daftar ruang + ukuran" di langkah 2 bila ingin daftar sesuai kebutuhan Anda.';
   document.getElementById('intCustomAdd').style.display = fromBrief ? 'none' : 'flex';
   const box = document.getElementById('intRoomList');
   box.innerHTML = rooms.map(r=>`<label class="synced-room-row"><input type="checkbox" data-sid="${r.id}" ${isIntSelected(r)?'checked':''}>
@@ -1252,7 +1311,8 @@ function briefData(){
     paket: {
       arsitektur: calc.arch>0 ? ARCH_DELIV[calc.arch].name : null,
       interior: calc.intp>0 ? INT_DELIV[calc.intp].name : null
-    }
+    },
+    konstruksi: calc.bangun ? { tingkat: BUILD[calc.bangun].name, hargaPerM2: calc.bangun, perkiraan: bangunCost() } : null
   };
 }
 
@@ -1311,13 +1371,16 @@ function renderSummary(){
     if (calc.intp>0) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);"><span>Interior Design (${t.totalRooms} ruangan × ${fmt(calc.intp)}/ruangan)</span><span>${fmt(t.intCost)}</span></div>`;
     if (t.comboPct>0) html += `<div class="summary-line neg" style="border-color:rgba(255,255,255,.15);"><span>Diskon kombinasi ${t.comboLabel}</span><span>– ${fmt(t.comboDisc)}</span></div>`;
     if (t.manualDisc>0) html += `<div class="summary-line neg" style="border-color:rgba(255,255,255,.15);"><span>Diskon penyesuaian (nego)</span><span>– ${fmt(t.manualDisc)}</span></div>`;
-    html += `<div class="summary-line total"><span style="color:#fff;font-family:var(--font-b);font-size:14px;align-self:center;">Total estimasi</span><span>${fmt(t.total)}</span></div>`;
+    html += `<div class="summary-line total"><span style="color:#fff;font-family:var(--font-b);font-size:14px;align-self:center;">Total biaya desain</span><span>${fmt(t.total)}</span></div>`;
   }
+  if (calc.bangun && t.area) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.25);margin-top:6px;"><span>Perkiraan konstruksi ${BUILD[calc.bangun].name} (${t.area} m² × ${BUILD[calc.bangun].mulai?'mulai ':'± '}${fmt(calc.bangun)}/m²)<br><small style="color:#b9b5ae;">Di luar total desain dan di luar penawaran ini. Angka pasti lewat RAB.</small></span><span>± ${fmt(bangunCost())}</span></div>`;
   box.innerHTML = html;
   document.getElementById('dpNote').textContent = t.total>0 ? `DP 50%: ${fmt(t.dp)}  ·  Pelunasan 50%: ${fmt(t.dp)}` : 'Estimasi bersifat indikatif sebelum survei lokasi.';
   renderTermsSummary(t);
   const disabled = !(calc.arch || calc.intp);
   document.getElementById('btnQuotePdf').disabled = disabled;
+  document.getElementById('btnSumWa').disabled = !(calc.arch || calc.intp || calc.bangun);
+  renderBangunNote(); renderTotalbar(t);
   refreshApprovalSummary();
 }
 
@@ -1440,6 +1503,7 @@ function appendBriefPage(doc, qno){
   }
 
   head('FASILITAS & CATATAN');
+  if (d.konstruksi) kv('Rencana bangun', `${d.konstruksi.tingkat}, perkiraan +/- ${fmt(d.konstruksi.perkiraan)} (di luar penawaran desain)`);
   kv('Fasilitas tambahan', d.fasilitas.length ? d.fasilitas.join(', ') : '-');
   kv('Catatan', d.catatan);
 
@@ -1497,12 +1561,22 @@ function buildQuoteDoc(){
   let y = doc.lastAutoTable.finalY + 8;
   doc.setDrawColor(230,230,230); doc.line(16,y,194,y); y+=8;
   doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(255,106,0);
-  doc.text('TOTAL ESTIMASI', 16, y);
+  doc.text('TOTAL BIAYA DESAIN', 16, y);
   doc.text(fmt(t.total), 194, y, {align:'right'}); y+=10;
   doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(60,60,60);
   doc.text(`DP 50%: ${fmt(t.dp)}`, 16, y); y+=5;
   doc.text(`Pelunasan 50%: ${fmt(t.dp)}`, 16, y); y+=10;
 
+  if (calc.bangun && t.area){
+    doc.setFillColor(255,245,236); doc.rect(16, y-4, 178, 20, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(40,40,40);
+    doc.text(`Perkiraan biaya konstruksi (${BUILD[calc.bangun].name})`, 20, y+2);
+    doc.text('+/- ' + fmt(bangunCost()), 190, y+2, {align:'right'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
+    doc.text(`${t.area} m² x ${BUILD[calc.bangun].mulai?'mulai ':''}${fmt(calc.bangun)}. Tidak termasuk dalam total desain di atas dan bukan penawaran;`, 20, y+7.5);
+    doc.text('angka pasti mengikuti RAB setelah gambar kerja selesai.', 20, y+11.5);
+    y += 24;
+  }
   doc.setFontSize(9); doc.setTextColor(120,120,120);
   const revLines = [];
   if (calc.arch>0){ const d=ARCH_DELIV[calc.arch]; revLines.push(`- Jatah revisi Arsitektur (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
@@ -1654,7 +1728,7 @@ function refreshApprovalSummary(){
   const clProject = document.getElementById('clProject') ? document.getElementById('clProject').value : '';
   box.innerHTML = `
     <div>Proyek: <b>${clProject||'—'}</b></div>
-    <div>Total estimasi: <b style="color:var(--accent-dark);">${fmt(t.total)}</b></div>
+    <div>Total biaya desain: <b style="color:var(--accent-dark);">${fmt(t.total)}</b></div>
     <div>DP 50%: ${fmt(t.dp)} &nbsp;·&nbsp; Pelunasan 50%: ${fmt(t.dp)}</div>`;
 }
 
@@ -1680,7 +1754,7 @@ document.getElementById('btnApprove').addEventListener('click', async ()=>{
   document.getElementById('btnApprovalPdf').onclick = ()=>saveBlob(fname, blob);
 
   await saveBlob(fname, blob);
-  toast('Persetujuan tersimpan — kontrak resmi terbentuk tanpa perlu cetak.');
+  toast('Persetujuan tersimpan. Kirim dokumennya ke WhatsApp kami untuk disiapkan kontraknya.');
 });
 
 /* ============ discount / client inputs live binding ============ */
@@ -1771,17 +1845,19 @@ document.getElementById('btnClSendWa').addEventListener('click', ()=>{
 
 /* ============ RD House 360 VIEWER (immersive sphere panorama via three.js) ============ */
 const PANO_SCENES = {
-  scene1: { title:'Ruang Makan & Dapur', img:'assets/efc1ed7199d2dd5fe0da8c1889953bb4.jpg' },
-  scene2: { title:'Ruang Tamu', img:'assets/0121ecc33c9bd8ead6a13c62c78103ab.jpg' },
+  zm1: { title:'ZM House: ruang keluarga', img:'assets/zm-house-360-ruang-keluarga.jpg', lon:160 },
+  zm2: { title:'ZM House: kamar tidur', img:'assets/zm-house-360-kamar.jpg', lon:215 },
+  rd1: { title:'RD House: dapur & ruang makan', img:'assets/rd-house-360-dapur.jpg', lon:0 },
+  rd2: { title:'RD House: ruang tamu', img:'assets/0121ecc33c9bd8ead6a13c62c78103ab.jpg', lon:180 },
 };
-const panoState = { curScene:'scene1', lon:0, lat:0, dragging:false, downX:0, downY:0, downLon:0, downLat:0, hinted:false };
+const panoState = { curScene:'zm1', lon:160, lat:0, dragging:false, downX:0, downY:0, downLon:0, downLat:0, hinted:false };
 let panoThree = null;
 
 function renderPanoTabs(){
   document.getElementById('panoTabs').innerHTML = Object.entries(PANO_SCENES).map(([id,s])=>
     `<button class="tabbtn ${id===panoState.curScene?'on':''}" data-scene="${id}">${s.title}</button>`).join('');
   document.querySelectorAll('#panoTabs .tabbtn').forEach(b=>b.addEventListener('click',()=>{
-    if (b.dataset.scene !== panoState.curScene){ panoState.curScene = b.dataset.scene; panoState.lon = 0; panoState.lat = 0; panoLoadTexture(); renderPanoTabs(); }
+    if (b.dataset.scene !== panoState.curScene){ panoState.curScene = b.dataset.scene; panoState.lon = PANO_SCENES[b.dataset.scene].lon; panoState.lat = 0; panoLoadTexture(); renderPanoTabs(); }
   }));
 }
 function panoLoadTexture(){
@@ -1826,6 +1902,7 @@ function renderPano360(){
   container.addEventListener('pointerup', onUp);
   container.addEventListener('pointercancel', onUp);
   container.addEventListener('wheel', e=>{
+    if (!e.ctrlKey) return; // scroll biasa tetap menggulir halaman
     e.preventDefault();
     const fov = camera.fov + e.deltaY*0.05;
     camera.fov = Math.max(35, Math.min(95, fov));
@@ -1889,8 +1966,10 @@ function renderPano360(){
 })();
 
 /* ============ INIT ============ */
-renderPathGrid(); renderPathDetail();
-renderPano360();
+renderPathGrid(); renderPathDetail(); renderPorto(); renderBangun();
+(function(){ const el=document.getElementById('pano360'); let on=false; const go=()=>{ if(!on){ on=true; renderPano360(); } };
+  if (!('IntersectionObserver' in window)) return go();
+  const io=new IntersectionObserver(es=>{ if (es.some(x=>x.isIntersecting)){ io.disconnect(); go(); } },{rootMargin:'600px'}); io.observe(el); })();
 renderLayanan(); renderPaket();
 renderScopeBtns(); updateStepVisibility(); renderArchTiers(); renderIntTiers();
 renderRoomModeBtns(); togglePanels(); renderQuickFillSelect(); renderRoomDetailList(); renderFacilities(); renderIntRooms(); renderSummary();
