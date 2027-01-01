@@ -304,6 +304,9 @@ a.hero-cap:hover b{text-decoration:underline;}
 .snk{display:inline-block;margin-top:12px;font-size:12.5px;text-decoration:underline;color:var(--accent-dark);}
 @media (max-width:1100px){#bldPkgGrid{grid-template-columns:repeat(3,1fr);}}
 @media (max-width:760px){#bldPkgGrid{grid-template-columns:1fr;}}
+#snk-struktur{grid-column:1/-1;}#snk-struktur ul{columns:2;column-gap:44px;}#snk-struktur li{break-inside:avoid;}
+#bldTierGrid{grid-template-columns:repeat(3,1fr);}
+@media (max-width:760px){#snk-struktur ul{columns:1;}#bldTierGrid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -860,9 +863,9 @@ const TERM_CARDS = [
   { title:'Revisi', items:['Revisi Mayor: perubahan besar pada konsep/layout utama (posisi ruang, zonasi, fasad, jumlah lantai)','Revisi Minor: penyesuaian kecil non-layout (warna, material finishing, tata letak furnitur)','Jumlah jatah revisi mayor & minor mengikuti paket yang dipilih — lihat tabel di bawah','Revisi di luar jatah paket: Rp 200.000/sesi (minor) · Rp 500.000/sesi (mayor)','Permintaan revisi melalui form tertulis, dihitung per sesi feedback'] },
   { title:'Waktu Pengerjaan', items:['Architecture Lite: 3–5 hari kerja','Architecture Basic: 10–14 hari kerja','Architecture Standard: 21–28 hari kerja','Architecture Premium: 35–60 hari kerja','Timeline final disepakati di awal kontrak','Keterlambatan akibat klien tidak dihitung'] },
   { title:'Pembayaran konstruksi', items:['30% DP di awal','50% setelah progres minimal 31%','15% setelah progres minimal 81%','2,5% setelah selesai 100%','2,5% setelah masa pemeliharaan 30 hari','Progres diperiksa bersama di lapangan sebelum penagihan'] },
-  { id:'snk-struktur', title:'Harga Struktur saja (mulai Rp 3.500.000/m²)', items:['Untuk bangunan baru 1–2 lantai dengan luas minimal 100 m²','Lingkup: pondasi, sloof, kolom, balok, plat lantai, dinding bata, rangka dan penutup atap','Tidak termasuk plester, aci, lantai, plafon, kusen, cat, listrik, air, sanitair, pagar, dan taman','Berlaku untuk tanah datar dan keras dengan pondasi biasa; tiang pancang, bor, urugan, dan dinding penahan tanah dihitung terpisah','Lokasi di Kota Tasikmalaya dengan akses truk sampai lokasi; di luar itu ada biaya mobilisasi','Mutu beton K-225, bentang dan bentuk bangunan wajar; kantilever atau bentang lebar mengikuti hitungan struktur','Harga bahan mengikuti harga saat RAB disetujui; harga mengikat setelah RAB dan SPK ditandatangani','Perubahan gambar atau pekerjaan tambah dihitung lewat addendum sebelum dikerjakan'] },
   { title:'Perizinan PBG', items:['Asistensi PBG termasuk di paket Architecture Premium','Untuk paket lain, biaya pengurusan PBG terpisah','Retribusi resmi ke pemerintah dibayar terpisah untuk semua paket'] },
   { title:'Hak Kekayaan Intelektual', items:['Desain menjadi hak klien setelah pelunasan','DAG Studio berhak mempublikasi untuk portofolio','File sumber (Revit/CAD) tidak disertakan kecuali disepakati','Penggunaan desain untuk tujuan lain perlu konfirmasi'] },
+  { id:'snk-struktur', title:'Harga Struktur saja (mulai Rp 3.500.000/m²)', items:['Untuk bangunan baru 1–2 lantai dengan luas minimal 100 m²','Lingkup: pondasi, sloof, kolom, balok, plat lantai, dinding bata, rangka dan penutup atap','Tidak termasuk plester, aci, lantai, plafon, kusen, cat, listrik, air, sanitair, pagar, dan taman','Berlaku untuk tanah datar dan keras dengan pondasi biasa; tiang pancang, bor, urugan, dan dinding penahan tanah dihitung terpisah','Lokasi di Kota Tasikmalaya dengan akses truk sampai lokasi; di luar itu ada biaya mobilisasi','Mutu beton K-225, bentang dan bentuk bangunan wajar; kantilever atau bentang lebar mengikuti hitungan struktur','Harga bahan mengikuti harga saat RAB disetujui; harga mengikat setelah RAB dan SPK ditandatangani','Perubahan gambar atau pekerjaan tambah dihitung lewat addendum sebelum dikerjakan'] },
 ];
 
 const fmt = n => 'Rp ' + Math.round(n||0).toLocaleString('id-ID');
