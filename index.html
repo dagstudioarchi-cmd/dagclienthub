@@ -379,6 +379,26 @@ nav.links a,.navcta .btn{white-space:nowrap;}
 .ba-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .ba-steps img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);display:block;}
 @media (max-width:760px){.ba-grid{grid-template-columns:1fr;gap:28px;}.ba-steps{grid-template-columns:1fr;gap:24px;}}
+/* ===== Area klien ===== */
+.ak{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;}
+.ak-list{margin:26px 0 28px;}.ak-list div{padding:16px 0;border-top:1px solid var(--line-2);}
+.ak-list dt{font-family:var(--font-h);font-weight:600;font-size:18px;}.ak-list dd{margin:4px 0 0;font-size:15px;line-height:1.65;color:var(--ink-2);max-width:52ch;}
+.ak-note{font-size:13px;line-height:1.65;color:var(--ink-2);margin:16px 0 0;max-width:52ch;}
+.ak-hp{margin:0 auto;width:min(100%,330px);background:#161616;border-radius:40px;padding:12px;}
+.ak-layar{background:#fff;color:#161616;border-radius:29px;overflow:hidden;display:flex;flex-direction:column;height:520px;}
+.ak-top{padding:22px 20px 14px;border-bottom:1px solid #ece8e1;}.ak-top b{display:block;font-family:var(--font-h);font-size:19px;}.ak-top span{font-size:12.5px;color:#5b5d61;}
+.ak-isi{flex:1;padding:18px 20px;min-height:0;}.ak-isi svg{width:100%;height:auto;display:block;}
+.ak-besar{margin:0 0 10px;font-family:var(--font-h);font-size:42px;font-weight:600;line-height:1;}.ak-besar small{font:400 13.5px var(--font-b);color:#5b5d61;margin-left:10px;}
+.ak-isi ul{list-style:none;margin:16px 0 0;padding:0;}.ak-isi li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ece8e1;font-size:14px;}
+.ak-isi li small{display:block;font-size:13px;line-height:1.55;color:#5b5d61;margin-top:3px;}
+.ak-isi[data-t="1"] ul{margin-top:0;}.ak-isi[data-t="1"] li:first-child{border:0;padding-top:0;}.ak-isi[data-t="1"] li span{font-weight:600;}.ak-isi[data-t="1"] small{font-weight:400;}
+.ak-minta{margin:0 0 16px;font-size:14px;line-height:1.6;color:#5b5d61;}.ak-minta b{display:block;color:#161616;font-size:17px;font-family:var(--font-h);}
+.ak-ttd{border:1px dashed #b9b5ae;border-radius:10px;background:#fbfaf8;}
+.ak-setuju{margin:14px 0 0;font-size:14px;font-weight:600;color:#1f7a45;}
+.ak-tab{display:flex;border-top:1px solid #ece8e1;padding:8px;gap:4px;}
+.ak-tab button{flex:1;min-height:44px;border:0;border-radius:18px;background:none;font-size:12.5px;font-weight:600;color:#5b5d61;}.ak-tab button[aria-pressed=true]{background:#161616;color:#fff;}
+@media (max-width:860px){.ak{grid-template-columns:1fr;}}
+.pj{align-self:start;}
 </style>
 </head>
 <body>
@@ -395,6 +415,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
       
       <a href="#paket">Paket &amp; Harga</a>
       <a href="#kalkulator">Kalkulator</a>
+      <a href="#area-klien">Area klien</a>
       
       
     </nav>
@@ -411,6 +432,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
     <a href="#layanan">Layanan</a>
     <a href="#paket">Paket &amp; Harga</a>
     <a href="#kalkulator">Kalkulator</a>
+      <a href="#area-klien">Area klien</a>
     <a href="#persetujuan">Persetujuan</a>
     <a href="#alur">Alur</a>
     <a href="#syarat">Syarat</a>
@@ -508,6 +530,35 @@ nav.links a,.navcta .btn{white-space:nowrap;}
       <figure><img src="assets/uchie-parfume-dinding.jpg" width="614" height="409" loading="lazy" alt="Dinding Uchie Parfume sedang dikerjakan"><figcaption><b>September 2026</b>Struktur dan dinding berdiri</figcaption></figure>
       <figure><img src="assets/uchie-parfume-sampul.jpg" width="1280" height="853" loading="lazy" alt="Bagian dalam Uchie Parfume setelah selesai"><figcaption><b>Desember 2026</b>Selesai dan diperiksa bersama pemilik</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="section" id="area-klien">
+  <div class="wrap ak">
+    <div>
+      <h2 class="h2">Pantau pembangunan dari HP</h2>
+      <p class="kicker">Klien DAG Build punya halaman proyek sendiri. Buka kapan saja, tanpa perlu datang ke lokasi atau menunggu kabar.</p>
+      <dl class="ak-list">
+        <div><dt>Progres</dt><dd>Setiap tahap pekerjaan, dibandingkan dengan rencananya lewat Kurva S.</dd></div>
+        <div><dt>Laporan lapangan</dt><dd>Catatan harian: pekerjaan, jumlah pekerja, cuaca, dan kendala.</dd></div>
+        <div><dt>Persetujuan</dt><dd>Setiap tahap yang selesai Anda periksa dan tanda tangani di layar. Nama dan waktunya tercatat.</dd></div>
+      </dl>
+      <a class="btn btn-primary" href="https://dag-buildmanager.netlify.app/dag-owner" target="_blank" rel="noopener">Masuk area klien</a>
+      <p class="ak-note">Masuk dengan kode proyek. Kode diberikan setelah kontrak pembangunan ditandatangani, dan hanya membuka proyek Anda sendiri.</p>
+    </div>
+    <figure class="ak-hp">
+      <div class="ak-layar">
+        <div class="ak-top"><b>Rumah Bapak A</b><span>Contoh tampilan</span></div>
+        <div class="ak-isi" data-t="0"><p class="ak-besar">62%<small>rencana 60%</small></p>
+          <svg viewBox="0 0 260 120" role="img" aria-label="Contoh Kurva S: realisasi sedikit di atas rencana"><path d="M0 119H260M0 79H260M0 39H260" stroke="#e6e2db"/><path d="M0 118C60 112 80 84 120 58S200 8 260 4" fill="none" stroke="#8a8c90" stroke-width="2" stroke-dasharray="5 5"/><path d="M0 118C50 112 76 84 112 58L148 40" fill="none" stroke="#FF6A00" stroke-width="3.5" stroke-linecap="round"/><circle cx="148" cy="40" r="5.5" fill="#FF6A00"/></svg>
+          <ul><li><span>Struktur bawah</span><b>Selesai</b></li><li><span>Struktur atas</span><b>Selesai</b></li><li><span>Arsitektur</span><b>Berjalan</b></li></ul></div>
+        <div class="ak-isi" data-t="1" hidden><ul><li><span>Selasa<small>Plester dinding kamar utama. 8 pekerja, cerah.</small></span></li><li><span>Senin<small>Pasang bata ringan lantai 2. 9 pekerja, hujan sore.</small></span></li><li><span>Sabtu<small>Rangka atap terpasang. 10 pekerja, cerah.</small></span></li></ul></div>
+        <div class="ak-isi" data-t="2" hidden><p class="ak-minta"><b>Struktur atas selesai</b>Mohon diperiksa dan disetujui.</p>
+          <svg class="ak-ttd" viewBox="0 0 260 90" role="img" aria-label="Contoh tanda tangan"><path d="M40 62c18-44 34-46 30-14-3 22-16 20-8 2 10-22 26-18 20 2 14-22 26-16 22 2 20-26 34-12 54-8s36-10 58-14" fill="none" stroke="#161616" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <p class="ak-setuju">Disetujui dan ditandatangani</p></div>
+        <div class="ak-tab" role="group" aria-label="Contoh isi area klien"><button type="button" aria-pressed="true">Progres</button><button type="button" aria-pressed="false">Laporan</button><button type="button" aria-pressed="false">Persetujuan</button></div>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -809,6 +860,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
       <a href="#" id="footWaLink">WhatsApp 0852-2089-0007</a><br>
       <a href="https://instagram.com/dagstudio.design" rel="noopener">Instagram @dagstudio.design</a><br>
       <a href="https://dagstudio.id" rel="noopener">dagstudio.id</a><br>
+      <a href="https://dag-buildmanager.netlify.app/dag-owner" target="_blank" rel="noopener">Masuk area klien</a><br>
       <span style="color:#c9c7c3;">Tasikmalaya, Jawa Barat</span>
     </div>
   </div>
@@ -1357,6 +1409,9 @@ function stMulai(){ stUbah(); const el = document.getElementById('studio3d'); ne
 
 /* ============ DESAIN vs HASIL ============ */
 document.querySelectorAll('.ba input').forEach(i=>i.addEventListener('input',()=>i.parentNode.style.setProperty('--p',i.value+'%')));
+
+/* ============ AREA KLIEN (contoh tampilan) ============ */
+document.querySelectorAll('.ak-tab button').forEach((b,i,all)=>b.addEventListener('click',()=>{ all.forEach((x,k)=>x.setAttribute('aria-pressed',k===i)); document.querySelectorAll('.ak-isi').forEach((x,k)=>{ x.hidden = k!==i; }); }));
 
 /* ============ 1. PATH WIZARD ============ */
 let curPath = 'nol';
