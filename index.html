@@ -1012,10 +1012,11 @@ const REVISI_DEF = {
   minor: 'Penyesuaian kecil yang tidak mengubah layout utama — mis. ganti warna/material finishing, ukuran & tata letak furnitur, detail estetika.',
   extra: 'Revisi di luar jatah paket dikenakan biaya tambahan per sesi sesuai tabel di bawah.'
 };
-const DISKON_MAKS = 0.5; // batas diskon interior, dan batas atas semua diskon; di batas ini jatah revisi menjadi separuh
-// batas diskon arsitektur (%) per paket, tiap 10 m² mulai 50 m²; di atas 300 m² memakai angka terakhir
-const DISKON_ARS = { 35000:[0,0,0,11,21,29,35,40,45,49,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 80000:[0,9,22,32,39,45,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 125000:[0,0,0,13,22,30,36,42,46,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 200000:[0,0,0,0,0,6,15,22,28,33,37,41,45,48,50,50,50,50,50,50,50,50,50,50,50,50] };
-function batasDiskonArs(p, a){ const t = DISKON_ARS[p]; if (!t || a < 50) return 0; return t[Math.min(t.length-1, Math.floor((a-50)/10))] / 100; }
+const DISKON_MAKS = 0.5; // batas atas semua diskon; di batas ini jatah revisi menjadi separuh
+// ruang diskon (%) per paket: arsitektur tiap 10 m² mulai 30 m², interior tiap ruangan mulai 1. Angka minus memakai ruang diskon bagian lain dari proyek yang sama
+const DISKON_ARS = { 35000:[-137,-78,-42,-19,-2,11,21,29,35,40,45,49,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 80000:[-81,-36,-9,9,22,32,39,45,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 125000:[-132,-74,-39,-16,0,13,22,30,36,42,46,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 200000:[-211,-133,-87,-56,-33,-17,-4,6,15,22,28,33,37,41,45,48,50,50,50,50,50,50,50,50,50,50,50,50] };
+const DISKON_INT = { 500000:[-397,-149,-66,-25,0,17,29,37,44,50,50,50,50,50,50], 750000:[-231,-66,-11,17,33,44,50,50,50,50,50,50,50,50,50], 1250000:[-99,0,33,50,50,50,50,50,50,50,50,50,50,50,50] };
+function ruangDiskon(T, p, i){ const t = T[p]; return !t ? 0 : i < 0 ? -1 : t[Math.min(t.length-1, Math.floor(i))] / 100; }
 const DISKON_TAHAP1 = 0.25; // mulai dari sini jatah berkurang 1 mayor dan 1 minor
 function jatahRevisi(d, t){ // revisi mayor minimal 1
   if (t.revisiTahap === 2) return { name:d.name, mayor:Math.max(1, Math.floor(d.mayor/2)), minor:Math.floor(d.minor/2) };
@@ -1809,7 +1810,7 @@ function computeTotals(){
   const comboDisc = intCost * comboPct; // hanya memotong harga interior
   const afterCombo = subtotal - comboDisc;
   const manualDisc = calc.discType==='percent' ? afterCombo * (discVal/100) : discVal;
-  const batasNego = archCost * batasDiskonArs(calc.arch, area) + intCost * DISKON_MAKS;
+  const batasNego = Math.min(subtotal * DISKON_MAKS, archCost * ruangDiskon(DISKON_ARS, calc.arch, (area-30)/10) + intCost * ruangDiskon(DISKON_INT, calc.intp, totalRooms-1));
   const ruangNego = Math.max(0, batasNego - comboDisc);
   const manualDiscClamped = Math.min(manualDisc, ruangNego);
   const diskonMentok = manualDisc > ruangNego + 0.5;
@@ -1853,7 +1854,7 @@ function revisiTxt(t){
 function renderDiscNote(t){
   const el = document.getElementById('discNote'), o = [];
   if (t.comboGugur) o.push(`Diskon penyesuaian menggantikan diskon kombinasi ${t.comboGugur}. Kosongkan kolom ini untuk memakai diskon kombinasi.`);
-  if (t.diskonMentok && t.subtotal) o.push(t.manualDisc > 0 ? `Diskon tertinggi untuk paket dan luas ini ${pct(t)}.` : 'Harga paket untuk luas ini sudah harga terbaik kami.');
+  if (t.diskonMentok && t.subtotal) o.push(t.manualDisc > 0 ? `Diskon tertinggi untuk ${calc.arch ? 'paket dan luas ini' : 'paket dan jumlah ruangan ini'} ${pct(t)}.` : 'Harga paket ini sudah harga terbaik kami.');
   if (t.revisiPotong) o.push(`Dengan diskon ${pct(t)}, jatah revisi menjadi: <b>${revisiTxt(t)}</b>.`);
   el.hidden = !o.length; el.innerHTML = o.join(' ');
 }
