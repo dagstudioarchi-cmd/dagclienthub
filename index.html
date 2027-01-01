@@ -344,7 +344,8 @@ a.hero-cap:hover b{text-decoration:underline;}
 .seg{display:flex;gap:4px;background:#1b1f26;border-radius:10px;padding:4px;}
 .seg button{flex:1;background:none;border:0;color:#c6c8cd;border-radius:7px;min-height:38px;padding:0 6px;font-size:13px;font-weight:500;}
 .seg button:hover{color:#fff;}.seg button[aria-pressed=true]{background:#fff;color:#0d0f13;font-weight:600;}
-.seg button.off{opacity:.4;text-decoration:line-through;}
+.seg button.off{opacity:.45;}
+.st-panel .btn[hidden]{display:none;}
 .wrapseg{display:grid;grid-template-columns:repeat(6,1fr);}.wrapseg button{grid-column:span 2;}.wrapseg button:nth-child(n+4){grid-column:span 3;}
 .st-note{font-size:12.5px;line-height:1.6;color:#a3a7b0;margin:0;}
 .tanpa3d::after{content:'Perangkat ini belum mendukung tampilan 3D. Perkiraan biayanya tetap bisa dipakai.';position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px;color:#c6c8cd;}
@@ -435,8 +436,9 @@ nav.links a,.navcta .btn{white-space:nowrap;}
       </div>
       <div class="st-f"><span>Tingkat bangunan</span><div class="seg wrapseg" id="stTier"></div></div>
       <label class="st-f"><span>Waktu <output id="stJamO"></output></span><input type="range" id="stJam" min="6" max="21" step="0.25" value="18.25"></label>
+      <button class="btn btn-onphoto" type="button" id="stWa" hidden></button>
       <button class="btn btn-primary" type="button" id="stPakai">Lanjutkan di kalkulator</button>
-      <p class="st-note">Model ini ilustrasi, bukan desain final. Angka pasti keluar dari RAB.</p>
+      <p class="st-note">Bentuk rumah mengikuti desain Anda nanti. Harga akhir kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai.</p>
     </div>
   </div>
 </section>
@@ -525,13 +527,13 @@ nav.links a,.navcta .btn{white-space:nowrap;}
     <div class="pkg-grid" id="intPkgGrid"></div>
     <h3 style="margin-top:34px;font-size:15px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;">Konstruksi oleh DAG Build — per m²</h3>
     <div class="pkg-grid" id="bldPkgGrid"></div>
-    <p style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7;max-width:75ch;">Harga konstruksi adalah perkiraan untuk bangunan baru. Angka pastinya keluar dari RAB setelah gambar kerja selesai. Kitchen set dan built-in dihitung terpisah di lingkup interior.</p>
+    <p style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7;max-width:75ch;">Harga untuk bangunan baru. Setelah gambar kerja selesai, kami susun RAB dan harganya dikunci begitu Anda setujui. Kitchen set dan built-in masuk lingkup interior.</p>
   </div>
 </section>
 
 <section class="section section-alt" id="kalkulator">
   <div class="wrap">
-    <h2 class="h2">Hitung estimasi biaya &amp; buat penawaran</h2>
+    <h2 class="h2">Hitung biaya &amp; buat penawaran</h2>
     <p class="kicker">Totalnya ikut berubah setiap kali Anda memilih. Kalau sudah cocok, unduh penawaran PDF atau kirim ringkasannya ke WhatsApp.</p>
 
     <div style="margin-top:28px;">
@@ -808,7 +810,7 @@ const PATHS = [
     cocok:'Rumah/ruko/kantor yang bangunannya sudah berdiri dan Anda ingin memperbaiki tampilan serta fungsi ruang dalam — tanpa mengubah struktur.',
     dapat:['Konsultasi kebutuhan & tema tiap ruang','Render 3D per ruangan','Gambar kerja interior (mulai paket Standard)','Panorama 360° (paket Premium)'],
     paket:'Paket Interior Design — dihitung per ruangan (Rp 500.000 – Rp 1.250.000/ruangan)',
-    waktu:'2–4 minggu, tergantung jumlah ruangan' },
+    waktu:'2–4 minggu, mengikuti jumlah ruangan' },
   { key:'nol', label:'Bangun dari nol', short:'Punya lahan kosong, belum ada gambar apa pun',
     cocok:'Anda memiliki tanah dan ingin membangun baru — butuh desain lengkap sampai dokumen izin dan gambar kerja untuk kontraktor.',
     dapat:['Survei tapak & cek regulasi (KDB/KLB/GSB)','Konsep, denah, tampak & potongan','Render 3D eksterior','Gambar kerja arsitektur, struktur & MEP','RAB, BQ & Kurva S','RKS & asistensi PBG (paket Premium)'],
@@ -822,7 +824,7 @@ const PATHS = [
   { key:'allin', label:'All-in sampai konstruksi', short:'Ingin desain dan pembangunan satu pintu',
     cocok:'Anda tidak ingin mengurus banyak pihak: desain, pemilihan material, RAB, sampai pelaksanaan pembangunan ditangani satu tim.',
     dapat:['Seluruh isi Architecture Premium: arsitektur, struktur, MEP, RAB & RKS','Asistensi PBG','Interior Premium per ruangan','Pemilihan material lewat panorama 360°','Animasi jadwal kerja','Pelaksanaan konstruksi oleh DAG Build'],
-    paket:'Paket Architecture Premium + Interior Premium; konstruksi siap huni mulai Rp 3.950.000/m² (1 lantai, 100–200 m²), struktur saja mulai Rp 3.500.000/m², angka pasti lewat RAB',
+    paket:'Paket Architecture Premium + Interior Premium; konstruksi siap huni mulai Rp 3.950.000/m² (1 lantai, 100–200 m²), struktur saja mulai Rp 3.500.000/m²',
     waktu:'desain 35–60 hari kerja, konstruksi mengikuti hasil RAB' },
 ];
 
@@ -946,7 +948,7 @@ const TERM_CARDS = [
   { title:'Pembayaran konstruksi', items:['30% DP di awal','50% setelah progres minimal 31%','15% setelah progres minimal 81%','2,5% setelah selesai 100%','2,5% setelah masa pemeliharaan 30 hari','Progres diperiksa bersama di lapangan sebelum penagihan'] },
   { title:'Perizinan PBG', items:['Asistensi PBG termasuk di paket Architecture Premium','Untuk paket lain, biaya pengurusan PBG terpisah','Retribusi resmi ke pemerintah dibayar terpisah untuk semua paket'] },
   { title:'Hak Kekayaan Intelektual', items:['Desain menjadi hak klien setelah pelunasan','DAG Studio berhak mempublikasi untuk portofolio','File sumber (Revit/CAD) tidak disertakan kecuali disepakati','Penggunaan desain untuk tujuan lain perlu konfirmasi'] },
-  { title:'Harga Ekonomis (mulai Rp 3.950.000/m²)', items:['Untuk rumah baru 1 lantai dengan luas 100–200 m²','Luas di bawah 100 m² dihitung lewat RAB','Rumah 2 lantai atau di atas 200 m² memakai tingkat Standard ke atas','Berlaku untuk tanah datar dan keras dengan pondasi biasa','Belum termasuk pagar, taman, sumur bor, AC, kitchen set, dan built-in','Harga mengikat setelah RAB dan SPK ditandatangani'] },
+  { title:'Harga Ekonomis (mulai Rp 3.950.000/m²)', items:['Untuk rumah baru 1 lantai dengan luas 100–200 m²','Luas di bawah 100 m² dihitung sesuai denah dan lokasi','Rumah 2 lantai atau di atas 200 m² memakai tingkat Standard ke atas','Berlaku untuk tanah datar dan keras dengan pondasi biasa','Belum termasuk pagar, taman, sumur bor, AC, kitchen set, dan built-in','Harga mengikat setelah RAB dan SPK ditandatangani'] },
   { id:'snk-struktur', title:'Harga Struktur saja (mulai Rp 3.500.000/m²)', items:['Untuk bangunan baru 1–2 lantai dengan luas minimal 100 m²','Lingkup: pondasi, sloof, kolom, balok, plat lantai, dinding bata, rangka dan penutup atap','Tidak termasuk plester, aci, lantai, plafon, kusen, cat, listrik, air, sanitair, pagar, dan taman','Berlaku untuk tanah datar dan keras dengan pondasi biasa; tiang pancang, bor, urugan, dan dinding penahan tanah dihitung terpisah','Lokasi di Kota Tasikmalaya dengan akses truk sampai lokasi; di luar itu ada biaya mobilisasi','Mutu beton K-225, bentang dan bentuk bangunan wajar; kantilever atau bentang lebar mengikuti hitungan struktur','Harga bahan mengikuti harga saat RAB disetujui; harga mengikat setelah RAB dan SPK ditandatangani','Perubahan gambar atau pekerjaan tambah dihitung lewat addendum sebelum dikerjakan'] },
 ];
 
@@ -955,24 +957,24 @@ const toast = msg => { const t=document.getElementById('toast'); t.textContent=m
 
 /* ============ KONSTRUKSI (harga tier resmi DAG per m²) ============ */
 const BUILD = {
-  3500000: { name:'Struktur saja', mulai:true, snk:true, items:['Pondasi, sloof, kolom, balok','Plat lantai untuk bangunan 2 lantai','Pasangan dinding bata','Rangka dan penutup atap','Belum termasuk finishing dan instalasi'] },
+  3500000: { name:'Struktur saja', mulai:true, snk:true, items:['Pondasi, sloof, kolom, balok','Plat lantai untuk bangunan 2 lantai','Pasangan dinding bata','Rangka dan penutup atap','Finishing dan instalasi bisa dilanjutkan kemudian'] },
   3950000: { name:'Ekonomis', mulai:true, eko:true, syarat:'Khusus rumah 1 lantai, 100–200 m²', items:['Kusen kayu, daun pintu solid','Lantai keramik 40×40 / 50×50','Dinding & lantai toilet keramik 30×30','Plafon gypsum flat, downlight standar','Cat setara Falcon Gold'] },
   4300000: { name:'Standard', items:['Kusen aluminium, pintu finish HPL','Lantai granit 60×60','Dinding toilet keramik 30×60','Meja dapur beton + backsplash','Lampu setara Inlite, cat setara Mowilex'] },
   5500000: { name:'Premium', items:['Kusen aluminium premium (Alexindo/YKK)','Lantai granit 80×80','Dinding toilet 60×60 sampai plafon','Sanitair setara TOTO kelas menengah','Drop ceiling + cove lighting, cat Dulux/Jotun'] },
   7500000: { name:'Luxury', mulai:true, items:['Bukaan lebar frameless, pintu custom','Granit import / marmer di area utama','Sanitair TOTO premium + water heater','Plafon custom, smart lighting','Dinding finishing khusus, pre-wiring smart home'] },
 };
 const EKO = 3950000, EKO_MAX = 200, LUAS_MIN = 100; // Ekonomis: 1 lantai, 100–200 m²
-const ekoTolak = (a, lt) => lt > 1 ? 'Harga Ekonomis hanya untuk rumah 1 lantai.' : a > EKO_MAX ? `Harga Ekonomis hanya sampai ${EKO_MAX} m².` : '';
-const lewatRab = (p, a) => (BUILD[p]||{}).mulai && p < 4300000 && a > 0 && a < LUAS_MIN; // rumah kecil: biaya per m² lebih tinggi
+const ekoTolak = (a, lt) => (lt > 1 || a > EKO_MAX) ? `Ekonomis untuk rumah 1 lantai, ${LUAS_MIN}–${EKO_MAX} m². Rencana Anda mulai dari Standard.` : '';
+const lewatRab = (p, a) => (BUILD[p]||{}).mulai && p < 4300000 && a > 0 && a < LUAS_MIN; // rumah kecil: dihitung sesuai gambar
 const jmlLantai = () => parseInt(lantaiEfektif()) || 1;
 const bangunCost = () => { const a = parseFloat(calc.area)||0; return lewatRab(calc.bangun, a) ? 0 : calc.bangun * a; };
-const bangunTxt = pre => bangunCost() ? pre + fmt(bangunCost()) : 'dihitung lewat RAB';
+const bangunTxt = pre => bangunCost() ? pre + fmt(bangunCost()) : 'Harga sesuai denah';
 let ekoOff = false, ekoInfo = '';
 function cekEkonomis(){ // dipanggil setiap ringkasan dihitung ulang
   const no = ekoTolak(parseFloat(calc.area)||0, jmlLantai());
   if (!no) ekoInfo = '';
   const pindah = no && calc.bangun === EKO;
-  if (pindah){ calc.bangun = 4300000; ekoInfo = no + ' Pilihan dipindahkan ke Standard.'; }
+  if (pindah){ calc.bangun = 4300000; ekoInfo = no; }
   if (pindah || !!no !== ekoOff){ ekoOff = !!no; renderBangun(); }
 }
 function renderBangun(){
@@ -988,12 +990,12 @@ function renderBangun(){
 function renderBangunNote(){
   const a = parseFloat(calc.area)||0;
   document.getElementById('bldNote').innerHTML = (ekoInfo ? `<b>${ekoInfo}</b> ` : '') + (calc.renovasi
-    ? 'Biaya renovasi tergantung kondisi bangunan lama, jadi dihitung setelah survei. Kirim ringkasan Anda ke WhatsApp, tim kami akan menjadwalkan surveinya.'
-    : !calc.bangun ? 'Harga untuk bangunan baru. Renovasi dihitung setelah survei.'
+    ? 'Harga renovasi kami siapkan setelah melihat bangunannya. Kirim ringkasan Anda ke WhatsApp, tim kami jadwalkan surveinya.'
+    : !calc.bangun ? 'Pilih salah satu untuk melihat biaya bangunnya.'
     : !a ? 'Isi luas bangunan di langkah 2 untuk melihat perkiraannya.'
-    : lewatRab(calc.bangun, a) ? `Luas di bawah ${LUAS_MIN} m² <b>dihitung lewat RAB</b>, karena biaya per m² rumah kecil lebih tinggi. Kirim ringkasannya, tim kami siapkan hitungannya.`
-    : BUILD[calc.bangun].snk ? `Perkiraan struktur saja mulai <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Belum termasuk finishing, listrik, air, dan sanitair, jadi rumah belum siap huni. <a href="#snk-struktur" style="text-decoration:underline;">Syarat & ketentuan berlaku</a>.`
-    : `Perkiraan biaya bangun <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Bisa naik atau turun sesuai spesifikasi; angka pastinya dari RAB. ${a<LUAS_MIN?`Untuk luas di bawah ${LUAS_MIN} m², biaya per m² biasanya lebih tinggi. `:''}Tidak termasuk dalam total desain.`);
+    : lewatRab(calc.bangun, a) ? `<b>Harga rumah ${a} m² kami hitung sesuai denah dan lokasi Anda.</b> Kirim ringkasannya ke WhatsApp, konsultasinya gratis.`
+    : BUILD[calc.bangun].snk ? `Perkiraan struktur saja mulai <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Meliputi pondasi, rangka beton, dinding bata, dan atap. Finishing, listrik, dan air dikerjakan di tahap berikutnya. <a href="#snk-struktur" style="text-decoration:underline;">Syarat & ketentuan berlaku</a>.`
+    : `Perkiraan biaya bangun <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Harga akhirnya kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai. Biaya desain dihitung terpisah.`);
 }
 function renderTotalbar(t){
   const parts = [];
@@ -1024,7 +1026,7 @@ function summaryText(){
   if (calc.arch) L.push('Arsitektur: '+ARCH_DELIV[calc.arch].name);
   if (calc.intp) L.push('Interior: '+INT_DELIV[calc.intp].name+' ('+t.totalRooms+' ruangan)');
   if (t.total) L.push('Total biaya desain: '+fmt(t.total));
-  if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(BUILD[calc.bangun].snk?' (tanpa finishing)':'')+(t.area?(bangunCost()?', perkiraan ± '+fmt(bangunCost()):', mohon dihitung lewat RAB'):''));
+  if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(BUILD[calc.bangun].snk?' (tanpa finishing)':'')+(t.area?(bangunCost()?', perkiraan ± '+fmt(bangunCost()):', mohon info harganya'):''));
   L.push('', 'Mohon dijadwalkan konsultasinya.');
   return L.join('\n');
 }
@@ -1159,7 +1161,7 @@ function stBuild(){
 const zfLamp = D => D/2+1.2;
 function stProg(){
   const batas = ST_GAYA[ST.tier].kosong ? 4 : 5, p = Math.min(ST.p,batas), a = Math.min(4,Math.floor(p-1e-6)<0?0:Math.floor(p-1e-6));
-  document.getElementById('stTahap').textContent = p<=0 ? 'Lahan siap' : p>=batas ? (batas===4?'Struktur selesai, tanpa finishing':'Rumah siap huni') : `Tahap ${a+1}: ${ST_TAHAP[a]}`;
+  document.getElementById('stTahap').textContent = p<=0 ? 'Lahan siap' : p>=batas ? (batas===4?'Struktur selesai':'Rumah siap huni') : `Tahap ${a+1}: ${ST_TAHAP[a]}`;
   document.querySelectorAll('#stMarks button').forEach((b,i)=>{ b.classList.toggle('on', i<p-1e-6); b.disabled = i>=batas; });
   document.getElementById('stProg').value = ST.p; document.getElementById('stProg').style.setProperty('--v',ST.p/5*100+'%');
   if (!st3) return;
@@ -1184,11 +1186,12 @@ function stJam(){
 let stAngka = 0, stRaf = 0;
 function stHarga(){
   const d = BUILD[ST.tier], rab = lewatRab(ST.tier,ST.luas), tot = ST.tier*ST.luas, el = document.getElementById('stHarga');
-  document.getElementById('stLabel').textContent = d.snk ? 'Perkiraan struktur saja, mulai' : d.mulai ? 'Perkiraan biaya bangun, mulai' : 'Perkiraan biaya bangun';
-  document.getElementById('stKet').textContent = rab ? `Di bawah ${LUAS_MIN} m², biaya per m² lebih tinggi` : `${ST.luas} m² × ${fmt(ST.tier)}/m²${d.snk?', belum siap huni, S&K berlaku':''}`;
+  document.getElementById('stLabel').textContent = rab ? `${d.name}, di bawah ${LUAS_MIN} m²` : d.snk ? 'Perkiraan struktur saja, mulai' : d.mulai ? 'Perkiraan biaya bangun, mulai' : 'Perkiraan biaya bangun';
+  document.getElementById('stKet').textContent = rab ? `Tim kami hitungkan untuk rumah ${ST.luas} m² Anda. Konsultasi gratis.` : `${ST.luas} m² × ${fmt(ST.tier)}/m²${d.snk?'. Pondasi, rangka, dinding, atap. S&K berlaku':''}`;
   document.getElementById('stLuasO').textContent = ST.luas+' m²'; document.getElementById('stLuas').style.setProperty('--v',(ST.luas-60)/440*100+'%');
+  const wa = document.getElementById('stWa'); wa.hidden = !rab; wa.textContent = `Tanya harga rumah ${ST.luas} m²`;
   cancelAnimationFrame(stRaf);
-  if (rab){ el.textContent = 'Lewat RAB'; stAngka = 0; return; }
+  if (rab){ el.textContent = 'Harga sesuai denah'; stAngka = 0; return; }
   const dari = stAngka||tot, t0 = performance.now(), jalan = t=>{ const u = ST_DIAM ? 1 : Math.min(1,(t-t0)/450), e = 1-Math.pow(1-u,3); stAngka = Math.round((dari+(tot-dari)*e)/1e5)*1e5; el.textContent = fmt(u<1?stAngka:tot); if (u<1) stRaf = requestAnimationFrame(jalan); else stAngka = tot; };
   jalan(t0);
 }
@@ -1203,7 +1206,7 @@ function stSeg(id,opts,key){
 let stT = 0;
 function stUbah(){
   const no = ekoTolak(ST.luas,ST.lt);
-  if (no && ST.tier===EKO){ ST.tier = 4300000; toast(no+' Dipindahkan ke Standard.'); }
+  if (no && ST.tier===EKO){ ST.tier = 4300000; toast(no); }
   stSeg('stLt',[[1,'1'],[2,'2']],'lt'); stSeg('stRoof',[['pelana','Pelana'],['limasan','Limasan'],['datar','Datar']],'roof');
   stSeg('stTier',Object.entries(BUILD).map(([p,d])=>[p,d.name,p==EKO&&no]),'tier');
   stHarga(); if (!st3) { stProg(); stJam(); return; }
@@ -1261,6 +1264,7 @@ function stInit(){
   $('stLuas').addEventListener('input',e=>{ ST.luas = +e.target.value; stUbah(); });
   $('stJam').addEventListener('input',e=>{ ST.jam = +e.target.value; stJam(); });
   $('stAtap').addEventListener('click',e=>{ ST.buka = !ST.buka; e.target.setAttribute('aria-pressed',ST.buka); e.target.textContent = ST.buka?'Pasang atap':'Angkat atap'; if (st3){ st3.kotor = true; if (ST.buka) st3.el = Math.max(st3.el,.62); } });
+  $('stWa').addEventListener('click',()=>window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(`Halo DAG Studio, saya ingin tahu harga bangun rumah ${ST.luas} m², ${ST.lt} lantai, ${BUILD[ST.tier].name}, atap ${ST.roof}.`),'_blank','noopener'));
   $('stPakai').addEventListener('click',()=>{
     calc.scope = 'nol'; calc.intp = 0; calc.renovasi = false; calc.bangun = ST.tier; if (!calc.arch) calc.arch = 125000;
     const rm = document.querySelector('#roomModeBtns [data-k="luas"]'); if (rm) rm.click();
@@ -1686,9 +1690,9 @@ function renderSummary(){
     if (t.manualDisc>0) html += `<div class="summary-line neg" style="border-color:rgba(255,255,255,.15);"><span>Diskon penyesuaian (nego)</span><span>– ${fmt(t.manualDisc)}</span></div>`;
     html += `<div class="summary-line total"><span style="color:#fff;font-family:var(--font-b);font-size:14px;align-self:center;">Total biaya desain</span><span>${fmt(t.total)}</span></div>`;
   }
-  if (calc.bangun && t.area) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.25);margin-top:6px;"><span>Perkiraan konstruksi ${BUILD[calc.bangun].name} (${t.area} m² × ${BUILD[calc.bangun].mulai?'mulai ':'± '}${fmt(calc.bangun)}/m²)<br><small style="color:#b9b5ae;">Di luar total desain dan di luar penawaran ini. ${BUILD[calc.bangun].snk?'Belum termasuk finishing & instalasi, S&K berlaku. ':''}Angka pasti lewat RAB.</small></span><span>${bangunTxt('± ')}</span></div>`;
+  if (calc.bangun && t.area) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.25);margin-top:6px;"><span>Perkiraan konstruksi ${BUILD[calc.bangun].name} (${t.area} m²${bangunCost()?` × ${BUILD[calc.bangun].mulai?'mulai ':'± '}${fmt(calc.bangun)}/m²`:''})<br><small style="color:#b9b5ae;">Terpisah dari biaya desain. ${BUILD[calc.bangun].snk?'Meliputi pondasi, rangka, dinding, atap. S&K berlaku. ':''}Harga akhir dikunci di RAB yang Anda setujui.</small></span><span>${bangunTxt('± ')}</span></div>`;
   box.innerHTML = html;
-  document.getElementById('dpNote').textContent = t.total>0 ? `DP 50%: ${fmt(t.dp)}  ·  Pelunasan 50%: ${fmt(t.dp)}` : 'Estimasi bersifat indikatif sebelum survei lokasi.';
+  document.getElementById('dpNote').textContent = t.total>0 ? `DP 50%: ${fmt(t.dp)}  ·  Pelunasan 50%: ${fmt(t.dp)}` : 'Pembayaran dua tahap: DP 50% dan pelunasan 50%.';
   renderTermsSummary(t);
   const disabled = !(calc.arch || calc.intp);
   document.getElementById('btnQuotePdf').disabled = disabled;
@@ -1816,7 +1820,7 @@ function appendBriefPage(doc, qno){
   }
 
   head('FASILITAS & CATATAN');
-  if (d.konstruksi) kv('Rencana bangun', `${d.konstruksi.tingkat}, ${d.konstruksi.perkiraan ? 'perkiraan +/- ' + fmt(d.konstruksi.perkiraan) : 'dihitung lewat RAB'} (di luar penawaran desain)`);
+  if (d.konstruksi) kv('Rencana bangun', `${d.konstruksi.tingkat}, ${d.konstruksi.perkiraan ? 'perkiraan +/- ' + fmt(d.konstruksi.perkiraan) : 'harga sesuai denah dan lokasi'} (terpisah dari biaya desain)`);
   kv('Fasilitas tambahan', d.fasilitas.length ? d.fasilitas.join(', ') : '-');
   kv('Catatan', d.catatan);
 
@@ -1886,8 +1890,8 @@ function buildQuoteDoc(){
     doc.text(`Perkiraan biaya konstruksi (${BUILD[calc.bangun].name})`, 20, y+2);
     doc.text(bangunTxt('+/- '), 190, y+2, {align:'right'});
     doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
-    doc.text(`${t.area} m² x ${BUILD[calc.bangun].mulai?'mulai ':''}${fmt(calc.bangun)}. Tidak termasuk dalam total desain di atas dan bukan penawaran;`, 20, y+7.5);
-    doc.text(BUILD[calc.bangun].snk ? 'belum termasuk finishing & instalasi. Syarat & ketentuan berlaku; angka pasti mengikuti RAB dan SPK.' : 'angka pasti mengikuti RAB setelah gambar kerja selesai.', 20, y+11.5);
+    doc.text(`${t.area} m²${bangunCost()?` x ${BUILD[calc.bangun].mulai?'mulai ':''}${fmt(calc.bangun)}`:''}. Terpisah dari biaya desain di atas.`, 20, y+7.5);
+    doc.text(BUILD[calc.bangun].snk ? 'Meliputi pondasi, rangka, dinding, dan atap. S&K berlaku. Harga akhir dikunci di RAB dan SPK yang disetujui.' : 'Harga akhir dikunci di RAB yang disetujui sebelum pembangunan dimulai.', 20, y+11.5);
     y += 24;
   }
   doc.setFontSize(9); doc.setTextColor(120,120,120);
@@ -1896,7 +1900,7 @@ function buildQuoteDoc(){
   if (calc.intp>0){ const d=INT_DELIV[calc.intp]; revLines.push(`- Jatah revisi Interior (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
   if (calc.arch>0 || calc.intp>0) revLines.push(`- Revisi di luar jatah: ${fmt(REVISI_FEE.minor)}/sesi (minor), ${fmt(REVISI_FEE.mayor)}/sesi (mayor).`);
   const terms = [
-    '- Harga bersifat estimasi indikatif sebelum survei lokasi & belum termasuk PPN.',
+    '- Harga dikonfirmasi setelah survei lokasi. Belum termasuk PPN.',
     '- DP 50% dibayarkan sebelum pengerjaan dimulai, pelunasan sebelum file final diserahkan.',
     ...revLines,
   ];
