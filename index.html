@@ -358,6 +358,9 @@ a.hero-cap:hover b{text-decoration:underline;}
 nav.links a,.navcta .btn{white-space:nowrap;}
 .st-body{min-height:min(calc(100vh - 96px),720px);}
 @media (max-width:960px){.st-body{min-height:0;}}
+.st-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+@media (max-width:600px){.st-tools{flex-direction:column;align-items:flex-end;}}
+.st-price b{font-size:32px;}
 </style>
 </head>
 <body>
@@ -416,12 +419,12 @@ nav.links a,.navcta .btn{white-space:nowrap;}
 <section class="studio" id="studio3d" aria-label="Studio 3D">
   <div class="wrap st-head">
     <h2 class="h2">Shaping Spaces, Building Futures</h2>
-    <p>Atur rumahnya, lalu lihat berdiri dari pondasi sampai lampunya menyala. Perkiraan biayanya ikut berubah.</p>
+    <p>Luas yang sama bisa jadi rumah biasa, bisa juga jadi rumah yang selalu dilirik. Pilih gayanya, lalu lihat berdiri dari pondasi sampai lampunya menyala.</p>
   </div>
   <div class="st-body">
     <div class="st-view" id="stView">
       <div class="st-hud"><span id="stTahap"></span><small>Geser untuk memutar</small></div>
-      <div class="st-tools"><button type="button" id="stAtap" aria-pressed="false">Angkat atap</button></div>
+      <div class="st-tools"><button type="button" id="stBiasa" aria-pressed="false">Bandingkan rumah biasa</button><button type="button" id="stAtap" aria-pressed="false">Angkat atap</button></div>
       <div class="st-time">
         <button type="button" id="stPlay" aria-label="Putar tahap pembangunan">▶</button>
         <div><input type="range" id="stProg" min="0" max="5" step="0.01" value="5" aria-label="Tahap pembangunan"><div class="st-marks" id="stMarks"></div></div>
@@ -432,13 +435,13 @@ nav.links a,.navcta .btn{white-space:nowrap;}
       <label class="st-f"><span>Luas bangunan <output id="stLuasO"></output></span><input type="range" id="stLuas" min="60" max="500" step="5" value="160"></label>
       <div class="st-two">
         <div class="st-f"><span>Lantai</span><div class="seg" id="stLt"></div></div>
-        <div class="st-f"><span>Atap</span><div class="seg" id="stRoof"></div></div>
+        <div class="st-f"><span>Gaya rumah</span><div class="seg" id="stRoof"></div></div>
       </div>
       <div class="st-f"><span>Tingkat bangunan</span><div class="seg wrapseg" id="stTier"></div></div>
       <label class="st-f"><span>Waktu <output id="stJamO"></output></span><input type="range" id="stJam" min="6" max="21" step="0.25" value="18.25"></label>
       <button class="btn btn-onphoto" type="button" id="stWa" hidden></button>
       <button class="btn btn-primary" type="button" id="stPakai">Lanjutkan di kalkulator</button>
-      <p class="st-note">Bentuk rumah mengikuti desain Anda nanti. Harga akhir kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai.</p>
+      <p class="st-note">Ini contoh gaya. Rumah Anda kami rancang khusus sesuai lahan dan kebutuhan. Kolam, taman, pagar, dan mobil hanya pelengkap gambar, di luar kisaran harga. Harga akhir kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai.</p>
     </div>
   </div>
 </section>
@@ -527,7 +530,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
     <div class="pkg-grid" id="intPkgGrid"></div>
     <h3 style="margin-top:34px;font-size:15px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;">Konstruksi oleh DAG Build — per m²</h3>
     <div class="pkg-grid" id="bldPkgGrid"></div>
-    <p style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7;max-width:75ch;">Harga untuk bangunan baru. Setelah gambar kerja selesai, kami susun RAB dan harganya dikunci begitu Anda setujui. Kitchen set dan built-in masuk lingkup interior.</p>
+    <p style="font-size:13px;color:var(--ink-2);margin-top:14px;line-height:1.7;max-width:75ch;">Harga per m² di atas untuk bangunan baru dengan bentuk sederhana. Bentuk dengan kaca besar, teras beratap, atau kantilever berada di angka atas kisaran yang tampil di kalkulator. Setelah gambar kerja selesai, kami susun RAB dan harganya dikunci begitu Anda setujui. Kitchen set dan built-in masuk lingkup interior.</p>
   </div>
 </section>
 
@@ -948,7 +951,7 @@ const TERM_CARDS = [
   { title:'Pembayaran konstruksi', items:['30% DP di awal','50% setelah progres minimal 31%','15% setelah progres minimal 81%','2,5% setelah selesai 100%','2,5% setelah masa pemeliharaan 30 hari','Progres diperiksa bersama di lapangan sebelum penagihan'] },
   { title:'Perizinan PBG', items:['Asistensi PBG termasuk di paket Architecture Premium','Untuk paket lain, biaya pengurusan PBG terpisah','Retribusi resmi ke pemerintah dibayar terpisah untuk semua paket'] },
   { title:'Hak Kekayaan Intelektual', items:['Desain menjadi hak klien setelah pelunasan','DAG Studio berhak mempublikasi untuk portofolio','File sumber (Revit/CAD) tidak disertakan kecuali disepakati','Penggunaan desain untuk tujuan lain perlu konfirmasi'] },
-  { title:'Harga Ekonomis (mulai Rp 3.950.000/m²)', items:['Untuk rumah baru 1 lantai dengan luas 100–200 m²','Luas di bawah 100 m² dihitung sesuai denah dan lokasi','Rumah 2 lantai atau di atas 200 m² memakai tingkat Standard ke atas','Berlaku untuk tanah datar dan keras dengan pondasi biasa','Belum termasuk pagar, taman, sumur bor, AC, kitchen set, dan built-in','Harga mengikat setelah RAB dan SPK ditandatangani'] },
+  { title:'Harga Ekonomis (mulai Rp 3.950.000/m²)', items:['Untuk rumah baru 1 lantai dengan luas 100–200 m²','Luas di bawah 100 m² dihitung sesuai denah dan lokasi','Rumah 2 lantai atau di atas 200 m² memakai tingkat Standard ke atas','Harga per m² untuk bentuk sederhana; kalkulator menampilkan kisaran sampai bentuk yang lebih istimewa','Berlaku untuk tanah datar dan keras dengan pondasi biasa','Belum termasuk pagar, taman, sumur bor, AC, kitchen set, dan built-in','Harga mengikat setelah RAB dan SPK ditandatangani'] },
   { id:'snk-struktur', title:'Harga Struktur saja (mulai Rp 3.500.000/m²)', items:['Untuk bangunan baru 1–2 lantai dengan luas minimal 100 m²','Lingkup: pondasi, sloof, kolom, balok, plat lantai, dinding bata, rangka dan penutup atap','Tidak termasuk plester, aci, lantai, plafon, kusen, cat, listrik, air, sanitair, pagar, dan taman','Berlaku untuk tanah datar dan keras dengan pondasi biasa; tiang pancang, bor, urugan, dan dinding penahan tanah dihitung terpisah','Lokasi di Kota Tasikmalaya dengan akses truk sampai lokasi; di luar itu ada biaya mobilisasi','Mutu beton K-225, bentang dan bentuk bangunan wajar; kantilever atau bentang lebar mengikuti hitungan struktur','Harga bahan mengikuti harga saat RAB disetujui; harga mengikat setelah RAB dan SPK ditandatangani','Perubahan gambar atau pekerjaan tambah dihitung lewat addendum sebelum dikerjakan'] },
 ];
 
@@ -968,7 +971,14 @@ const ekoTolak = (a, lt) => (lt > 1 || a > EKO_MAX) ? `Ekonomis untuk rumah 1 la
 const lewatRab = (p, a) => (BUILD[p]||{}).mulai && p < 4300000 && a > 0 && a < LUAS_MIN; // rumah kecil: dihitung sesuai gambar
 const jmlLantai = () => parseInt(lantaiEfektif()) || 1;
 const bangunCost = () => { const a = parseFloat(calc.area)||0; return lewatRab(calc.bangun, a) ? 0 : calc.bangun * a; };
-const bangunTxt = pre => bangunCost() ? pre + fmt(bangunCost()) : 'Harga sesuai denah';
+/* SATU-SATUNYA rumus kisaran biaya bangun: dipakai Studio 3D, kalkulator, PDF, WhatsApp, dan data brief.
+   Batas bawah = harga tingkat (bentuk sederhana). Batas atas = bentuk berarsitek (kaca besar, teras beratap, kantilever),
+   hasil uji biaya dari geometri model dengan harga satuan TEMPLATE 2026. Ubah di sini saja supaya tidak ada selisih antar bagian. */
+const faktorBentuk = a => { const K = [[100,1.25],[150,1.15],[200,1.10],[300,1.05]]; if (a<=100) return 1.25; for (let i=1;i<K.length;i++) if (a<=K[i][0]) return K[i-1][1]+(K[i][1]-K[i-1][1])*(a-K[i-1][0])/(K[i][0]-K[i-1][0]); return 1.05; };
+const kisaran = (p, a) => [p*a, BUILD[p].snk ? p*a : Math.round(p*a*faktorBentuk(a)/1e6)*1e6];
+const ringkasRp = n => n >= 1e9 ? [(Math.round(n/1e7)/100).toFixed(2).replace('.',','),'miliar'] : [String(Math.round(n/1e6)),'juta'];
+const kisaranTxt = ([lo,hi]) => { if (lo===hi) return fmt(lo); const x = ringkasRp(lo), y = ringkasRp(hi); return x[1]===y[1] ? `Rp ${x[0]}–${y[0]} ${y[1]}` : `Rp ${x[0]} ${x[1]} – ${y[0]} ${y[1]}`; };
+const bangunTxt = () => bangunCost() ? kisaranTxt(kisaran(calc.bangun, parseFloat(calc.area)||0)) : 'Harga sesuai denah';
 let ekoOff = false, ekoInfo = '';
 function cekEkonomis(){ // dipanggil setiap ringkasan dihitung ulang
   const no = ekoTolak(parseFloat(calc.area)||0, jmlLantai());
@@ -994,13 +1004,13 @@ function renderBangunNote(){
     : !calc.bangun ? 'Pilih salah satu untuk melihat biaya bangunnya.'
     : !a ? 'Isi luas bangunan di langkah 2 untuk melihat perkiraannya.'
     : lewatRab(calc.bangun, a) ? `<b>Harga rumah ${a} m² kami hitung sesuai denah dan lokasi Anda.</b> Kirim ringkasannya ke WhatsApp, konsultasinya gratis.`
-    : BUILD[calc.bangun].snk ? `Perkiraan struktur saja mulai <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Meliputi pondasi, rangka beton, dinding bata, dan atap. Finishing, listrik, dan air dikerjakan di tahap berikutnya. <a href="#snk-struktur" style="text-decoration:underline;">Syarat & ketentuan berlaku</a>.`
-    : `Perkiraan biaya bangun <b>± ${fmt(bangunCost())}</b> untuk ${a} m². Harga akhirnya kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai. Biaya desain dihitung terpisah.`);
+    : BUILD[calc.bangun].snk ? `Perkiraan struktur saja mulai <b>${bangunTxt()}</b> untuk ${a} m². Meliputi pondasi, rangka beton, dinding bata, dan atap. Finishing, listrik, dan air dikerjakan di tahap berikutnya. <a href="#snk-struktur" style="text-decoration:underline;">Syarat & ketentuan berlaku</a>.`
+    : `Kisaran biaya bangun <b>${bangunTxt()}</b> untuk ${a} m². Bentuk sederhana di angka bawah, bentuk dengan kaca besar, teras beratap, atau kantilever di angka atas. Harga akhirnya kami kunci di RAB yang Anda setujui sebelum pembangunan dimulai. Biaya desain dihitung terpisah.`);
 }
 function renderTotalbar(t){
   const parts = [];
   if (calc.arch || calc.intp) parts.push(`<div>Biaya desain<b>${t.total>0?fmt(t.total):(calc.arch&&!t.area?'Isi luas dulu':'Pilih ruang dulu')}</b></div>`);
-  if (calc.bangun) parts.push(`<div>Perkiraan bangun<b>${t.area?bangunTxt('± '):'Isi luas dulu'}</b></div>`);
+  if (calc.bangun) parts.push(`<div>Kisaran bangun<b>${t.area?bangunTxt('± '):'Isi luas dulu'}</b></div>`);
   document.getElementById('tbNums').innerHTML = parts.join('') || '<div>Biaya desain<b>Pilih paket dulu</b></div>';
 }
 (function(){ // bar total tampil hanya selama kalkulator terlihat dan ringkasan belum terlihat
@@ -1026,7 +1036,7 @@ function summaryText(){
   if (calc.arch) L.push('Arsitektur: '+ARCH_DELIV[calc.arch].name);
   if (calc.intp) L.push('Interior: '+INT_DELIV[calc.intp].name+' ('+t.totalRooms+' ruangan)');
   if (t.total) L.push('Total biaya desain: '+fmt(t.total));
-  if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(BUILD[calc.bangun].snk?' (tanpa finishing)':'')+(t.area?(bangunCost()?', perkiraan ± '+fmt(bangunCost()):', mohon info harganya'):''));
+  if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(BUILD[calc.bangun].snk?' (tanpa finishing)':'')+(t.area?(bangunCost()?', kisaran '+bangunTxt():', mohon info harganya'):''));
   L.push('', 'Mohon dijadwalkan konsultasinya.');
   return L.join('\n');
 }
@@ -1070,7 +1080,7 @@ lb.addEventListener('keydown',e=>{ if (e.key==='ArrowLeft') stepLb(-1); if (e.ke
   lb.addEventListener('touchend',e=>{ if (x0===null) return; const d=e.changedTouches[0].clientX-x0; x0=null; if (Math.abs(d)>45) stepLb(d<0?1:-1); }); })();
 
 /* ============ STUDIO 3D ============ */
-const ST = { luas:160, lt:2, roof:'pelana', tier:4300000, jam:18.25, p:5, buka:false };
+const ST = { luas:160, lt:2, model:'tropis', biasa:false, tier:4300000, jam:18.25, p:5, buka:false };
 const ST_TAHAP = ['Pondasi','Struktur','Dinding','Atap','Finishing'];
 const ST_GAYA = { // bukaan & warna per tingkat
   3500000:{ kosong:true, w:1.3, h:1.3, sill:.95 },
@@ -1079,89 +1089,117 @@ const ST_GAYA = { // bukaan & warna per tingkat
   5500000:{ w:2.1, h:2.1, sill:.35, dinding:0xf4f2ee, kusen:0x17181a, atap:0x2f3236, pintu:0x8b5a35, kanopi:1, kisi:1, batu:1 },
   7500000:{ w:2.7, h:2.6, sill:.08, dinding:0xf6f4f0, kusen:0x131416, atap:0x26282b, pintu:0x9a6238, kanopi:1, kisi:1, batu:1, kolam:1 } };
 let st3 = null;
+const ST_MODEL = [['tropis','Tropis'],['japandi','Japandi'],['kotak','Kubus']];
+function stMassa(G){ // susunan massa: semua luas lantai dijumlah = luas pilihan klien
+  const lt = ST.lt, m = ST.biasa ? 'biasa' : ST.model, V = [], skala = s => Math.sqrt(ST.luas/s);
+  const kaca = (x,w,y=.06,h=2.6)=>({x,w,y,h,besar:1}), jd = (x,w=G.w,o={})=>Object.assign({x,w,y:G.sill,h:Math.min(G.h,2.7-G.sill)},o);
+  const sisi = (d,n)=>{ const k = n||Math.max(1,Math.floor(d/4)); return Array.from({length:k},(_,i)=>jd(-d/2+(i+.5)*d/k,Math.min(G.w*.8,d/k-.9))); };
+  const pintu = (x,w=1.15)=>({x,w,y:0,h:2.45,pintu:1});
+  if (m==='biasa'){ const W = Math.sqrt(ST.luas/lt*1.05), D = ST.luas/lt/W;
+    V.push({x:0,z:0,w:W,d:D,f0:0,n:lt,h:3.1,roof:'limas',over:.7,sl:.5,cat:0xe8e0d0,atap:0x7a4331,depan:f=>f?[{x:-W*.25,w:1.2,y:.95,h:1.2},{x:W*.25,w:1.2,y:.95,h:1.2}]:[{x:-W*.25,w:.95,y:0,h:2.1,pintu:1},{x:W*.2,w:1.3,y:.95,h:1.2}],belakang:()=>[{x:0,w:1,y:1,h:1.1}],samping:()=>[{x:-D*.2,w:1,y:1,h:1.1},{x:D*.22,w:1,y:1,h:1.1}]});
+    return { V, W, D, zf:D/2, px:-W*.25, mobil:null }; }
+  if (m==='tropis'){ const k = skala(.667*lt+.36), aw = .58*k, ad = 1.15*k, bw = .5*k, bd = .72*k, T = aw+bw, ax = T/2-aw/2, bx = -T/2+bw/2, zf = ad/2, bz = zf-.27*k;
+    V.push({x:ax,z:0,w:aw,d:ad,f0:0,n:lt,h:3.3,roof:'pelana',over:.55,sl:.74,portal:1.25,cat:G.dinding,atap:G.atap,gabel:1,depan:f=>[kaca(0,aw-1.1,.06,2.75)],belakang:()=>sisi(aw),kanan:f=>f?sisi(ad):sisi(ad).map((o,i)=>i%2?o:kaca(o.x,o.w+.6)),kiri:f=>f?sisi(ad*.9,2):[],kisi:{x0:.02,x1:.5,f:lt-1}});
+    V.push({x:bx,z:bz-bd/2,w:bw,d:bd,f0:0,n:1,h:3.0,roof:'datar',cat:0x4a4d50,atap:0x2a2c2f,batu:1,depan:()=>[pintu(bw*.3),jd(-bw*.2,Math.min(bw*.42,2.2))],belakang:()=>sisi(bw),kiri:()=>sisi(bd)});
+    return { V, W:T, D:ad, zf, px:bx+bw*.3, pz:bz, mobil:[bx-bw*.1,zf+.4], tenda:{x:bx,w:bw+.1,z0:bz,z1:zf+1.5,y:3.0} }; }
+  if (m==='japandi'){ const k = skala((.5*1.0+.5*.84)*lt), aw = .5*k, ad = 1.0*k, bw = .5*k, bd = .84*k, T = aw+bw, ax = T/2-aw/2, bx = -T/2+bw/2, zf = ad/2, bz = zf-.2*k;
+    V.push({x:ax,z:0,w:aw,d:ad,f0:0,n:lt,h:3.1,roof:'pelana',over:.1,sl:.92,portal:.9,cat:0xf3efe7,atap:0x4a4743,gabel:1,depan:f=>[kaca(0,aw-1.3,.06,2.6)],belakang:()=>sisi(aw),kanan:f=>sisi(ad),kisi:{x0:-.5,x1:-.06,f:0}});
+    V.push({x:bx,z:bz-bd/2,w:bw,d:bd,f0:0,n:lt,h:3.1,roof:'pelana',over:.1,sl:.92,portal:.12,cat:0xcdb89b,atap:0x4a4743,papan:1,depan:f=>f?[jd(0,Math.min(bw*.42,2.4))]:[pintu(bw*.27),jd(-bw*.17,Math.min(bw*.45,2.4))],belakang:()=>sisi(bw),kiri:f=>sisi(bd)});
+    return { V, W:T, D:ad, zf, px:bx+bw*.27, pz:bz, mobil:[bx-bw*.16,zf+1.1], tenda:{x:bx,w:bw+.05,z0:bz,z1:bz+Math.min(2.6,.2*k+.5),y:2.75,tipis:1} }; }
+  if (lt===1){ const k = skala(.62*1.08+.5*.8), aw = .62*k, ad = 1.08*k, bw = .5*k, bd = .8*k, T = aw+bw, ax = T/2-aw/2, bx = -T/2+bw/2, zf = ad/2, bz = zf-.24*k;
+    V.push({x:ax,z:0,w:aw,d:ad,f0:0,n:1,h:4.1,roof:'datar',portal:1.3,cat:G.dinding,atap:G.dinding,depan:()=>[kaca(0,aw-.8,.06,3.3)],belakang:()=>sisi(aw),kanan:()=>sisi(ad).map((o,i)=>i%2?o:kaca(o.x,o.w+.6)),kisi:{x0:.04,x1:.46,f:0}});
+    V.push({x:bx,z:bz-bd/2,w:bw,d:bd,f0:0,n:1,h:3.0,roof:'datar',cat:0x44474b,atap:0x2a2c2f,batu:1,depan:()=>[pintu(bw*.3,1.3),jd(-bw*.2,Math.min(bw*.42,2.4))],belakang:()=>sisi(bw),kiri:()=>sisi(bd)});
+    return { V, W:T, D:ad, zf, px:bx+bw*.3, pz:bz, mobil:[bx-bw*.1,zf+.3], tenda:{x:bx,w:bw+.1,z0:bz,z1:zf+1.6,y:3.0} }; }
+  const k = skala(2), lw = .92*k, ld = 1/.92*k, uw = 1.14*k, ud = 1/1.14*k, lx = .11*k, zf = ld/2, uz = zf+1.5-ud/2;
+  V.push({x:lx,z:0,w:lw,d:ld,f0:0,n:1,h:3.1,roof:'datar',cat:0x3f4246,atap:0x2a2c2f,batu:1,teras:1,depan:()=>[pintu(-lw*.36,1.3),kaca(lw*.14,lw*.56)],belakang:()=>sisi(lw),kanan:()=>sisi(ld).map((o,i)=>i?o:kaca(o.x,o.w+.9)),kiri:()=>sisi(ld,1)});
+  V.push({x:0,z:uz,w:uw,d:ud,f0:1,n:1,h:3.2,roof:'datar',portal:1.1,cat:G.dinding,atap:G.dinding,depan:()=>[kaca(uw*.2,uw*.46,.06,2.7),kaca(-uw*.24,uw*.3,.06,2.7)],belakang:()=>sisi(uw),kanan:()=>sisi(ud,2),kiri:()=>sisi(ud,2),kisi:{x0:-.42,x1:-.06,f:0}});
+  return { V, W:uw, D:ld+1.5, zf:zf+1.5, px:lx-lw*.36, pz:zf, mobil:[-uw/2+1.35,zf-.6], tiang:[[-uw/2+.25,zf+1.2],[-uw/2+.25,uz-ud/2+.4]] };
+}
 function stBuild(){
-  const T = THREE, { scene, layers } = st3, G = ST_GAYA[ST.tier], lt = ST.lt;
+  const T = THREE, { layers } = st3, G = ST_GAYA[ST.tier], polos = !!G.kosong, t = .15, y0 = .45, PI = Math.PI;
   layers.forEach(L=>{ L.g.traverse(o=>{ if (o.geometry) o.geometry.dispose(); }); L.g.clear(); });
-  const fp = ST.luas/lt, W = Math.sqrt(fp*1.05), D = fp/W, H = 3.2, y0 = .45, top = y0+H*lt, t = .15;
   const mat = (i,c,o={})=>{ const k = i+'|'+c+'|'+JSON.stringify(o), M = st3.mats; if (!M[k]){ const {tex,...x} = o; M[k] = new T.MeshStandardMaterial(Object.assign({ color:new T.Color(c).convertSRGBToLinear(), roughness:.85, side:T.DoubleSide, clippingPlanes:[layers[i].plane], clipShadows:true }, x, tex?{map:st3.tex[tex]}:{})); } return M[k]; };
-  const add = (i,geo,m,x,y,z,ry)=>{ const o = new T.Mesh(geo,m); o.position.set(x,y,z); if (ry) o.rotation.y = ry; o.castShadow = o.receiveShadow = true; layers[i].g.add(o); return o; };
-  const box = (i,w,h,d,x,y,z,m)=>add(i,new T.BoxGeometry(w,h,d),m,x,y,z);
-  // as kolom
-  const as = L=>{ const n = Math.max(2,Math.round(L/3.6)); return Array.from({length:n+1},(_,k)=>-L/2+t/2+k*(L-t)/n); };
-  const X = as(W), Z = as(D), batu = mat(0,0x8c867c), bt = mat(0,0xa9a7a2);
-  // 1 pondasi
-  X.forEach((x,i)=>{ if (i===0||i===X.length-1||i===(X.length>>1)) box(0,.5,.3,D+.3,x,.15,0,batu); });
-  Z.forEach((z,i)=>{ if (i===0||i===Z.length-1||i===(Z.length>>1)) box(0,W+.3,.3,.5,0,.15,z,batu); });
-  X.forEach(x=>Z.forEach(z=>box(0,.85,.2,.85,x,.1,z,bt)));
-  // 2 struktur
-  const bs = mat(1,0xb9b7b2);
-  box(1,W,.12,D,0,y0-.06,0,mat(1,0xa5a39d));
-  for (let f=0; f<lt; f++) X.forEach(x=>Z.forEach(z=>box(1,t,H,t,x,y0+H*f+H/2,z,bs)));
-  for (let f=0; f<=lt; f++){ const y = f ? y0+H*f-.12 : .36; X.forEach(x=>box(1,t,.24,D,x,y,0,bs)); Z.forEach(z=>box(1,W,.24,t,0,y,z,bs)); if (f && (f<lt || ST.roof==='datar')) box(1,W,.12,D,0,y0+H*f+.06,0,mat(1,0xa5a39d)); }
-  // atap: tinggi & bubungan
-  const over = .75, rise = ST.roof==='datar' ? 0 : Math.min(3.1,(W/2+over)*.56), slope = rise/(W/2+over), gab = rise - over*slope;
-  // 3 dinding berlubang + 5 lapis plester
-  const dinding = (len,x,z,ry,f,buka,gable)=>{
-    const buat = (tb,susut,m,i)=>{
-      const s = new T.Shape(), b = y0+H*f, hh = f===lt-1 ? H-.02 : H; const L2 = len/2+(i===4&&!ry?.035:0); s.moveTo(-L2,0); s.lineTo(L2,0); s.lineTo(L2,hh); if (gable) s.lineTo(0,hh+gab); s.lineTo(-L2,hh); s.closePath();
-      buka.forEach(o=>{ const q = new T.Path(), w = o.w/2-susut, a = Math.max(.02,o.y+(o.y>.05?susut:0)), e = o.y+o.h-susut; q.moveTo(o.x-w,a); q.lineTo(o.x-w,e); q.lineTo(o.x+w,e); q.lineTo(o.x+w,a); q.closePath(); s.holes.push(q); });
-      const g = new T.ExtrudeGeometry(s,{depth:tb,bevelEnabled:false}); g.translate(0,0,-tb/2); add(i,g,m,x,b,z,ry); };
-    buat(t-.01,0,mat(2,0xffffff,{tex:'bata'}),2);
-    if (!G.kosong){ buat(t+.07,.02,mat(4,G.dinding),4);
-      buka.forEach(o=>{ const g = new T.Group(); g.position.set(x,y0+H*f,z); g.rotation.y = ry; layers[4].g.add(g);
-        const k = mat(4,G.kusen,{roughness:.5}), b3 = (w,h,d,px,py,mm,pz=0)=>{ const e = new T.Mesh(new T.BoxGeometry(w,h,d),mm); e.position.set(px,py,pz); e.castShadow = true; g.add(e); };
-        const r = .07, cy = o.y+o.h/2; b3(r,o.h,.16,o.x-o.w/2+r/2,cy,k); b3(r,o.h,.16,o.x+o.w/2-r/2,cy,k); b3(o.w,r,.16,o.x,o.y+o.h-r/2,k); if (!o.pintu) b3(o.w,r,.16,o.x,o.y+r/2,k);
-        if (o.pintu) b3(o.w-r*2,o.h-r,.07,o.x,cy,mat(4,G.pintu,{roughness:.6}));
-        else { b3(o.w-r,o.h-r,.03,o.x,cy,st3.kaca); const n = Math.round(o.w/1.05); for (let q=1;q<n;q++) b3(.05,o.h,.12,o.x-o.w/2+q*o.w/n,cy,k); } }); }
-  };
-  const jend = (len,lewat)=>{ const n = Math.max(1,Math.floor(len/(G.w+1.5))), a = []; for (let i=0;i<n;i++){ const x = -len/2+(i+.5)*len/n; if (!lewat || !lewat(x)) a.push({x,w:Math.min(G.w,len/n-.7),y:G.sill,h:Math.min(G.h,2.72-G.sill)}); } return a; };
-  const pel = ST.roof==='pelana';
-  for (let f=0; f<lt; f++){
-    const atas = f===lt-1, px = -W*.5+W*.25;
-    const dpn = f ? jend(W) : [{x:px,w:1.05,y:0,h:2.25,pintu:1},{x:W*.17,w:Math.min(W*.44,G.w*1.55),y:G.sill,h:Math.min(G.h,2.72-G.sill)}];
-    dinding(W,0,D/2-t/2,0,f,dpn,pel&&atas); dinding(W,0,-D/2+t/2,0,f,jend(W),pel&&atas);
-    dinding(D-t*2,W/2-t/2,0,Math.PI/2,f,jend(D)); dinding(D-t*2,-W/2+t/2,0,Math.PI/2,f,jend(D));
-    // sekat dalam (ilustrasi)
-    const sz = -D*.08, sx = W*.06; dinding(W*.34,-W*.32,sz,0,f,[]); dinding(W*.3,W*.3,sz,0,f,[]);
-    dinding(D*.42-t,sx,-D/2+D*.21,Math.PI/2,f,[]);
+  const add = (i,geo,m,x,y,z,ry,rz)=>{ const o = new T.Mesh(geo,m); o.position.set(x,y,z); if (ry) o.rotation.y = ry; if (rz) o.rotation.z = rz; o.castShadow = o.receiveShadow = true; layers[i].g.add(o); return o; };
+  const uv = (g,a,b)=>{ const u = g.attributes.uv; for (let i=0;i<u.count;i++) u.setXY(i,u.getX(i)*a,u.getY(i)*b); return g; };
+  const box = (i,w,h,d,x,y,z,m,rz)=>add(i,new T.BoxGeometry(w,h,d),m,x,y,z,0,rz);
+  const S = stMassa(G), kayu = 0xa4693a, kusen = G.kusen||0x1d1f22; let tinggi = 0;
+  const bt = mat(1,0xb9b7b2), plat = mat(1,0xa5a39d), ra = mat(3,0xb8bdc2,{metalness:.5,roughness:.4});
+  S.V.forEach(v=>{
+    const { w:W, d:D, x:cx, z:cz, h:H } = v, yb = y0+(v.f0?3.1:0), top = yb+H*v.n, pel = v.roof==='pelana', sl = v.sl||0, ov = v.over||0, p = v.portal||0;
+    const as = L=>{ const n = Math.max(1,Math.round(L/3.8)); return Array.from({length:n+1},(_,k)=>-L/2+t/2+k*(L-t)/n); }, X = as(W), Z = as(D), gab = pel ? W/2*sl : 0;
+    tinggi = Math.max(tinggi, top+gab+(v.roof==='limas'?(Math.min(W,D)/2+ov)*sl:.6));
+    // 1 pondasi
+    if (!v.f0){ const a = mat(0,0x8c867c), b = mat(0,0xa9a7a2); [X[0],X[X.length-1]].forEach(x=>box(0,.5,.3,D+.3,cx+x,.15,cz,a)); [Z[0],Z[Z.length-1]].forEach(z=>box(0,W+.3,.3,.5,cx,.15,cz+z,a)); X.forEach(x=>Z.forEach(z=>box(0,.85,.2,.85,cx+x,.1,cz+z,b))); }
+    // 2 struktur
+    box(1,W,.14,D,cx,yb-.07,cz,plat);
+    for (let f=0;f<v.n;f++) X.forEach(x=>Z.forEach(z=>box(1,t,H,t,cx+x,yb+H*f+H/2,cz+z,bt)));
+    for (let f=0;f<=v.n;f++){ const y = f?yb+H*f-.12:yb-.1; X.forEach(x=>box(1,t,.24,D,cx+x,y,cz,bt)); Z.forEach(z=>box(1,W,.24,t,cx,y,cz+z,bt)); if (f && (f<v.n || v.roof==='datar')) box(1,W,.12,D,cx,yb+H*f+.06,cz,plat); }
+    // 3 dinding + 5 lapis akhir, kusen, kaca
+    const dinding = (len,x,z,ry,f,buka,gable,muka)=>{
+      const b = yb+H*f, hh = f===v.n-1 ? H-.02 : H, B = buka.filter(o=>o.w>.5).map(o=>{ const gb = o.besar && gable && v.gabel; return Object.assign({},o,{ h:Math.min(o.h,hh-.35), at:q=> gb ? hh+gab-Math.abs(q)*sl-.62 : o.y+Math.min(o.h,hh-.35), gb }); });
+      const buat = (tb,s0,m,i)=>{ const s = new T.Shape(), L2 = len/2+(i===4&&!ry?.035:0); s.moveTo(-L2,0); s.lineTo(L2,0); s.lineTo(L2,hh); if (gable) s.lineTo(0,hh+gab); s.lineTo(-L2,hh); s.closePath();
+        B.forEach(o=>{ const q = new T.Path(), e = o.w/2-s0, a = Math.max(.02,o.y+(o.y>.05?s0:0)); q.moveTo(o.x-e,a); q.lineTo(o.x-e,o.at(o.x-e)-s0); if (o.gb && Math.abs(o.x)<e) q.lineTo(0,o.at(0)-s0); q.lineTo(o.x+e,o.at(o.x+e)-s0); q.lineTo(o.x+e,a); q.closePath(); s.holes.push(q); });
+        const g = new T.ExtrudeGeometry(s,{depth:tb,bevelEnabled:false}); g.translate(0,0,-tb/2); add(i,g,m,x,b,z,ry); };
+      buat(t-.01,0,mat(2,0xffffff,{tex:'bata'}),2); if (polos) return;
+      const lapis = muka && v.batu && G.batu ? mat(4,0xffffff,{tex:'batu'}) : v.papan && G.kisi ? mat(4,0xffffff,{tex:'papan'}) : mat(4,v.cat); buat(t+.07,.02,lapis,4);
+      const km = mat(4,kusen,{roughness:.5}), gr = new T.Group(); gr.position.set(x,b,z); gr.rotation.y = ry; layers[4].g.add(gr);
+      const k3 = (w,h,d,px,py,mm,rz)=>{ const e = new T.Mesh(new T.BoxGeometry(w,h,d),mm); e.position.set(px,py,0); if (rz) e.rotation.z = rz; e.castShadow = true; gr.add(e); };
+      B.forEach(o=>{ const r = .07, L = o.x-o.w/2, R = o.x+o.w/2, hL = o.at(L), hR = o.at(R), tg = (q,w)=>k3(w,o.at(q)-o.y,.14,q,(o.at(q)+o.y)/2,km); tg(L+r/2,r); tg(R-r/2,r);
+        if (!o.gb) k3(o.w,r,.14,o.x,o.y+o.h-r/2,km); else [-1,1].forEach(s=>{ const n = o.w/2, c = Math.hypot(n,n*sl); k3(c,r,.14,s*n/2,(o.at(0)+o.at(n))/2-.02,km,-s*Math.atan(sl)); });
+        if (o.pintu){ k3(o.w-r*2,o.h-r,.07,o.x,(o.h)/2,mat(4,0xffffff,{tex:'papan',roughness:.6})); return; }
+        k3(o.w,r,.14,o.x,o.y+r/2,km);
+        const s = new T.Shape(); s.moveTo(L,o.y); s.lineTo(L,hL); if (o.gb) s.lineTo(0,o.at(0)); s.lineTo(R,hR); s.lineTo(R,o.y); s.closePath(); const g = new T.Mesh(new T.ShapeGeometry(s),st3.kaca); gr.add(g);
+        const n = Math.max(1,Math.round(o.w/1.3)); for (let q=1;q<n;q++) tg(L+q*o.w/n,.05); if (o.gb) k3(o.w,.05,.12,o.x,o.y+2.45,km); });
+    };
+    for (let f=0;f<v.n;f++){ const at = f===v.n-1, sm = v.samping;
+      dinding(W,cx,cz+D/2-t/2,0,f,v.depan(f),pel&&at,1); dinding(W,cx,cz-D/2+t/2,0,f,v.belakang(f),pel&&at);
+      dinding(D-t*2,cx+W/2-t/2,cz,PI/2,f,(v.kanan||sm||(()=>[]))(f)); dinding(D-t*2,cx-W/2+t/2,cz,PI/2,f,(v.kiri||sm||(()=>[]))(f));
+      dinding(W*.56,cx-W*.2,cz-D*.08,0,f,[]); if (W>4.5) dinding(D*.38,cx+W*.08,cz-D*.29,PI/2,f,[]); }
+    // 4 atap
+    const wa = polos ? 0x6b4a3a : v.atap, cv = mat(3,wa,{roughness:.6}), zA = cz-D/2-ov, zB = cz+D/2+Math.max(ov,p), LZ = zB-zA, mz = (zA+zB)/2;
+    if (v.roof==='datar'){ if (!v.teras || polos){ const pr = .5; [[W+.1,.14,0,D/2],[W+.1,.14,0,-D/2]].forEach(a=>box(3,a[0],pr,a[1],cx,top+pr/2+.06,cz+a[3],cv)); [1,-1].forEach(s=>box(3,.14,pr,D,cx+s*W/2,top+pr/2+.06,cz,cv)); } }
+    else if (pel){ const LX = W/2+ov, c = Math.hypot(LX,LX*sl), an = Math.atan(sl), yr = top+gab, yt = yr-LX*sl/2; for (let z=zA+.2;z<zB;z+=1.1) [1,-1].forEach(s=>box(3,c,.1,.06,cx+s*LX/2,yt+.06,z,ra,-s*an));
+      [1,-1].forEach(s=>add(3,uv(new T.BoxGeometry(c+.08,.14,LZ),c/.36,1),mat(3,wa,{roughness:.6,tex:'genteng'}),cx+s*LX/2,yt+.2,mz,0,-s*an)); box(3,.3,.1,LZ+.02,cx,yr+.3,mz,cv); }
+    else { const LX = W/2+ov, Lz = D/2+ov, hip = Math.min(LX,Lz-.3), rise = hip*sl, ya = top-ov*sl+.12, q = [], tri = (...a)=>{ for (let i=1;i<a.length-1;i++) q.push(...a[0],...a[i],...a[i+1]); }, A=[-LX,ya,Lz],B=[LX,ya,Lz],C=[LX,ya,-Lz],E=[-LX,ya,-Lz],F=[0,ya+rise,Lz-hip],K=[0,ya+rise,-Lz+hip]; tri(B,C,K,F); tri(E,A,F,K); tri(A,B,F); tri(C,E,K);
+      const g = new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(q,3)); g.computeVertexNormals(); add(3,g,cv,cx,0,cz); const ls = mat(3,0xf0ece4); [1,-1].forEach(s=>{ box(3,.06,.2,Lz*2,cx+s*LX,ya,cz,ls); box(3,LX*2,.2,.06,cx,ya,cz+s*Lz,ls); }); }
+    if (polos) return;
+    // 5 bingkai depan, plafon kayu, kisi
+    const zf = cz+D/2, bk = mat(4,v.roof==='datar'?G.dinding:v.cat), wd = mat(4,0xffffff,{tex:'papan'});
+    if (p>.3){ const tb = .2, hb = pel ? H*v.n : H+.5; [1,-1].forEach(s=>box(4,tb,hb,p,cx+s*(W/2+.02),yb+hb/2,zf+p/2,bk));
+      if (v.f0 || !pel) { box(4,W+.24,.26,p,cx,yb+hb-.1,zf+p/2,bk); box(4,W-.2,.04,p-.05,cx,yb+hb-.26,zf+p/2,wd); } if (v.f0) box(4,W+.24,.26,p,cx,yb-.1,zf+p/2,bk);
+      if (pel){ const LX = W/2+ov, c = Math.hypot(LX,LX*sl); [1,-1].forEach(s=>{ box(4,c,.05,p-.04,cx+s*LX/2,top+gab-LX*sl/2+.02,zf+p/2,wd,-s*Math.atan(sl)); box(4,c+.1,.3,.1,cx+s*LX/2,top+gab-LX*sl/2+.15,zf+p+.02,mat(4,v.roof==='pelana'&&ST.model==='japandi'?v.cat:kusen),-s*Math.atan(sl)); }); if (v.n>1) box(4,W,.3,p*.75,cx,yb+H-.1,zf+p*.375,bk);
+        if (v.n>1){ box(4,W-.3,.9,.03,cx,yb+H+.5,zf+p*.72,st3.pagar).castShadow = false; } } }
+    if (v.f0) { box(4,W,.04,1.5,cx,yb-.24,zf-.75,wd); }
+    if (v.kisi && G.kisi){ const a = cx+v.kisi.x0*W, b = cx+v.kisi.x1*W, y = yb+H*v.kisi.f, n = Math.round((b-a)/.17), hx = x=>pel&&v.kisi.f===v.n-1 ? H+gab-Math.abs(x-cx)*sl-.25 : H-.15; for (let i=0;i<=n;i++){ const x = a+i*(b-a)/n, h = hx(x); box(4,.06,h,.12,x,y+h/2,zf+p*.9,mat(4,kayu)); } }
+  });
+  // tapak
+  const { W, D, zf } = S; st3.lampu[0].position.set(S.px,2.3,(S.pz??zf)+1); st3.lampu[1].position.set(W*.28,2.2,zf+.7);
+  if (!polos){
+    const pz = S.pz??zf, px = S.px, lx = W/2+2.6, zd = zf+4.6, zb = -D/2-1.6;
+    const r = mat(4,0x5f7d45), pv = mat(4,0xb9b4aa), ps = mat(4,0x8f8b84); box(4,lx*2,.08,zd-zb,0,.02,(zd+zb)/2,r).castShadow = false;
+    S.V.filter(v=>!v.f0).forEach(v=>box(4,v.w+1,.36,v.d+.9+(v.portal>.3?v.portal:0),v.x,.2,v.z+(v.portal>.3?v.portal/2:0),pv));
+    for (let z=pz+1;z<zd-.3;z+=.85) box(4,1.7,.1,.62,px,.08,z,pv);
+    if (S.mobil){ const [mx,mz] = S.mobil; box(4,3,.1,zd-pz,mx,.07,(zd+pz)/2,ps); // mobil sebagai pembanding skala
+      const bd = mat(4,0xd9dbdd,{metalness:.5,roughness:.3}), gl = mat(4,0x1b2126,{roughness:.1,metalness:.4}), bn = mat(4,0x151515); box(4,1.75,.62,4.1,mx,.72,mz+.2,bd); box(4,1.5,.55,2.2,mx,1.28,mz-.1,gl); box(4,1.46,.06,1.9,mx,1.57,mz-.1,bd); [-1,1].forEach(a=>[-1.3,1.3].forEach(b=>add(4,new T.CylinderGeometry(.34,.34,.2,14),bn,mx+a*.8,.45,mz+.2+b,0,PI/2))); [-1,1].forEach(a=>box(4,.34,.14,.05,mx+a*.6,.82,mz+2.26,st3.kaca)); }
+    if (S.tenda){ const a = S.tenda, d = a.z1-a.z0, th = a.tipis?.12:.34; box(4,a.w,th,d,a.x,y0+a.y+(a.tipis?0:.2),a.z0+d/2,mat(4,a.tipis?kusen:G.kanopi?0x2a2c2f:G.dinding)); box(4,a.w-.2,.04,d-.1,a.x,y0+a.y+(a.tipis?-.08:.01),a.z0+d/2,mat(4,0xffffff,{tex:'papan'})); if (!a.tipis) box(4,.22,y0+a.y,d*.55,a.x-a.w/2+.12,(y0+a.y)/2,a.z1-d*.3,G.batu?mat(4,0xffffff,{tex:'batu'}):mat(4,G.dinding)); }
+    (S.tiang||[]).forEach(a=>box(4,.14,3.2,.14,a[0],1.65,a[1],mat(4,kusen)));
+    if (G.kolam){ const kd = Math.min(D*.7,7); box(4,2.9,.16,kd+.5,W/2+2.2,.1,0,pv); const a = box(4,2.4,.05,kd,W/2+2.2,.19,0,mat(4,0x2f8fa3,{roughness:.08,metalness:.3,emissive:0x0c4652,emissiveIntensity:.8})); a.castShadow = false; }
+    const btg = mat(4,0x5b4330), dn = mat(4,0x4f7a3a), d2 = mat(4,0x6a8f4a), dw = (x,y,z,a,b,m)=>{ const o = add(4,new T.IcosahedronGeometry(1,1),m,x,y,z,x*3); o.scale.set(a,b,a); };
+    const ketapang = (x,z,s)=>{ add(4,new T.CylinderGeometry(.05*s,.09*s,4.3*s,6),btg,x,2.15*s,z); [[2.2,1.35],[3,1.1],[3.7,.8],[4.3,.45]].forEach((a,i)=>dw(x+(i%2?.12:-.1)*s,a[0]*s,z,a[1]*s,.24*s,i%2?d2:dn)); }, semak = (x,z,s,m=dn)=>dw(x,.3*s,z,.42*s,.4*s,m);
+    if (ST.biasa){ dw(W/2+1.5,1.9,zf+1.5,.9,.9,dn); add(4,new T.CylinderGeometry(.08,.1,1.6,6),btg,W/2+1.5,.8,zf+1.5); }
+    else { ketapang(W/2+1.5,zf+2.6,1.15); ketapang(-W/2-1.6,zb+2.4,1.35); if (!G.kolam) ketapang(W/2+1.7,-D*.25,1.25);
+      const a = px+1.5, n = Math.floor((W/2-a)/.75); for (let i=0;i<n;i++) semak(a+i*.75,zf+2.1+(i%2)*.25,.85+(i%3)*.15,i%2?d2:dn);
+      box(4,lx-px-1.2,.75,.18,(lx+px+1.2)/2,.4,zd-.2,G.batu?mat(4,0xffffff,{tex:'batu'}):mat(4,G.dinding)); for (let i=0;i<4;i++) semak(lx-.8-i*.8,zd-.7,.8,d2); }
   }
-  // 4 atap
-  const ra = mat(3,0xb8bdc2,{metalness:.5,roughness:.4}), cv = mat(3,G.kosong?0x6b4a3a:G.atap,{roughness:.6}), ya = top;
-  const R = layers[3].g;
-  if (ST.roof==='datar'){ [[W+.1,.55,.14,0,D/2],[W+.1,.55,.14,0,-D/2]].forEach(a=>box(3,a[0],a[1],a[2],a[3],ya+.38,a[4],cv)); [1,-1].forEach(s=>box(3,.14,.55,D,s*W/2,ya+.38,0,cv)); }
-  else {
-    const LZ = D/2+over, LX = W/2+over, yb = ya-over*slope+.1, hip = pel ? 0 : Math.min(LX,LZ-.4), sl = Math.hypot(LX,rise), an = Math.atan2(rise,LX);
-    for (let z=-LZ+hip+.1; z<=LZ-hip-.05; z+=1.1) [1,-1].forEach(s=>{ const m = new T.Mesh(new T.BoxGeometry(sl,.1,.06),ra); m.position.set(s*LX/2,yb+rise/2-.07,z); m.rotation.z = -s*an; m.castShadow = true; R.add(m); });
-    box(3,.08,.14,(LZ-hip)*2,0,yb+rise-.1,0,ra);
-    const v = [], q = (...p)=>{ for (let i=1;i<p.length-1;i++) v.push(...p[0],...p[i],...p[i+1]); }, A=[-LX,yb,LZ], B=[LX,yb,LZ], C=[LX,yb,-LZ], E=[-LX,yb,-LZ], F=[0,yb+rise,LZ-hip], K=[0,yb+rise,-LZ+hip];
-    q(B,C,K,F); q(E,A,F,K); if (hip){ q(A,B,F); q(C,E,K); }
-    const g = new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(v,3)); g.computeVertexNormals(); add(3,g,cv,0,.05,0);
-    const fs = mat(3,G.kosong?0x8a8f94:G.kusen,{roughness:.6}); // lisplang
-    [1,-1].forEach(s=>{ box(3,.06,.2,LZ*2,s*LX,yb,0,fs); if (hip) box(3,LX*2,.2,.06,0,yb,s*LZ,fs); else [1,-1].forEach(k=>{ const m = new T.Mesh(new T.BoxGeometry(sl,.22,.06),fs); m.position.set(k*LX/2,yb+rise/2,s*LZ); m.rotation.z = -k*an; m.castShadow = true; R.add(m); }); });
-  }
-  // 5 tapak & aksen
-  if (!G.kosong){
-    const zf = D/2;
-    box(4,W+1.1,.24,D+1.1,0,.12,0,mat(4,0x9a968e)); box(4,W+1.1,.12,1.5,0,.3,zf+.8,mat(4,0xaaa69d)); box(4,2.2,.06,3.4,-W*.25,.04,zf+3.2,mat(4,0x77746e));
-    if (G.kanopi){ box(4,W*.52,.16,2,-W*.24,y0+2.72,zf+1,mat(4,G.kusen)); box(4,.1,2.7,.1,-W*.48,1.6,zf+1.85,mat(4,G.kusen)); }
-    if (G.batu) box(4,W*.24,lt>1?H*lt-.1:H-.1,.1,-W*.38+.02,y0+(lt>1?H*lt:H)/2-.05,zf+.09,mat(4,0xffffff,{tex:'batu'})).visible = W>6.5;
-    if (G.kisi && lt>1){ const n = Math.round(W*.4/.18); for (let i=0;i<n;i++) box(4,.06,H-.5,.1,W*.08+i*.18,y0+H*1.5,zf+.22,mat(4,0xa06a3c)); }
-    if (G.kolam){ box(4,3,.14,Math.min(D,7),W/2+2.9,.05,0,mat(4,0xd8d5ce)); const a = box(4,2.5,.05,Math.min(D,7)-.5,W/2+2.9,.13,0,mat(4,0x2f8fa3,{roughness:.08,metalness:.3,emissive:0x0c4652,emissiveIntensity:.8})); a.castShadow = false; }
-    const daun = mat(4,0x54723f), btg = mat(4,0x5b4330), ph = (x,z,s)=>{ add(4,new T.CylinderGeometry(.07*s,.1*s,1.7*s,6),btg,x,.85*s,z); [[0,2.3,0,.95],[.5,1.95,.2,.65],[-.45,2,-.25,.7]].forEach(a=>add(4,new T.IcosahedronGeometry(a[3]*s,1),daun,x+a[0]*s,a[1]*s,z+a[2]*s)); };
-    ph(W/2+1.3,zf+2.8,1.15); ph(-W/2-2.2,zf-1,1.4); ph(-W/2-2,-D/2+.6,1); if (!G.kolam) ph(W/2+2.2,-D*.2,1.25);
-    for (let i=0;i<5;i++) add(4,new T.IcosahedronGeometry(.34,1),daun,W*.04+i*.62,.4,zf+2.05);
-  }
-  st3.lampu.forEach((l,i)=>l.position.set(i?W*.2:-W*.25,2.6,i?0:zfLamp(D)));
-  st3.dim = { W, D, top, max:top+rise+.6 };
-  layers[0].r = [-.05,.5]; layers[1].r = [0,top+.3]; layers[2].r = [y0,top+rise]; layers[3].r = [top-.9,top+rise+.6]; layers[4].r = [-.05,top+rise+.6];
-  const ss = Math.max(W,D)*.5+5; st3.scan.scale.set(W+3,D+3,1); st3.box.scale.set(W+3,1,D+3);
-  const sc = st3.sun.shadow.camera; sc.left = sc.bottom = -ss-3; sc.right = sc.top = ss+3; sc.updateProjectionMatrix();
+  const R = Math.max(W,D)*.5+6, mx = tinggi; st3.dim = { W, D:D+1, max:mx };
+  layers[0].r = [-.05,.5]; layers[1].r = [0,mx]; layers[2].r = [y0,mx]; layers[3].r = [y0+2.4,mx+.6]; layers[4].r = [-.05,mx+.6];
+  st3.scan.scale.set(W+3,D+4,1); st3.box.scale.set(W+3,1,D+4);
+  const sc = st3.sun.shadow.camera; sc.left = sc.bottom = -R-2; sc.right = sc.top = R+2; sc.updateProjectionMatrix();
   stProg(); stJam();
 }
-const zfLamp = D => D/2+1.2;
 function stProg(){
   const batas = ST_GAYA[ST.tier].kosong ? 4 : 5, p = Math.min(ST.p,batas), a = Math.min(4,Math.floor(p-1e-6)<0?0:Math.floor(p-1e-6));
-  document.getElementById('stTahap').textContent = p<=0 ? 'Lahan siap' : p>=batas ? (batas===4?'Struktur selesai':'Rumah siap huni') : `Tahap ${a+1}: ${ST_TAHAP[a]}`;
+  document.getElementById('stTahap').textContent = p<=0 ? 'Lahan siap' : p>=batas ? (batas===4?'Struktur selesai':ST.biasa?'Rumah tanpa arsitek':'Rumah dengan arsitek') : `Tahap ${a+1}: ${ST_TAHAP[a]}`;
   document.querySelectorAll('#stMarks button').forEach((b,i)=>{ b.classList.toggle('on', i<p-1e-6); b.disabled = i>=batas; });
   document.getElementById('stProg').value = ST.p; document.getElementById('stProg').style.setProperty('--v',ST.p/5*100+'%');
   if (!st3) return;
@@ -1185,14 +1223,14 @@ function stJam(){
 }
 let stAngka = 0, stRaf = 0;
 function stHarga(){
-  const d = BUILD[ST.tier], rab = lewatRab(ST.tier,ST.luas), tot = ST.tier*ST.luas, el = document.getElementById('stHarga');
-  document.getElementById('stLabel').textContent = rab ? `${d.name}, di bawah ${LUAS_MIN} m²` : d.snk ? 'Perkiraan struktur saja, mulai' : d.mulai ? 'Perkiraan biaya bangun, mulai' : 'Perkiraan biaya bangun';
-  document.getElementById('stKet').textContent = rab ? `Tim kami hitungkan untuk rumah ${ST.luas} m² Anda. Konsultasi gratis.` : `${ST.luas} m² × ${fmt(ST.tier)}/m²${d.snk?'. Pondasi, rangka, dinding, atap. S&K berlaku':''}`;
+  const d = BUILD[ST.tier], rab = lewatRab(ST.tier,ST.luas), K = kisaran(ST.tier,ST.luas), el = document.getElementById('stHarga');
+  document.getElementById('stLabel').textContent = rab ? `${d.name}, di bawah ${LUAS_MIN} m²` : d.snk ? 'Perkiraan struktur saja, mulai' : 'Kisaran biaya bangun';
+  document.getElementById('stKet').textContent = rab ? `Tim kami hitungkan untuk rumah ${ST.luas} m² Anda. Konsultasi gratis.` : d.snk ? 'Pondasi, rangka, dinding, atap. S&K berlaku' : ST.biasa ? 'Bentuk sederhana seperti ini di angka bawah, rumah dengan arsitek di angka atas.' : 'Bentuk sederhana di angka bawah, bentuk seperti model ini di angka atas.';
   document.getElementById('stLuasO').textContent = ST.luas+' m²'; document.getElementById('stLuas').style.setProperty('--v',(ST.luas-60)/440*100+'%');
   const wa = document.getElementById('stWa'); wa.hidden = !rab; wa.textContent = `Tanya harga rumah ${ST.luas} m²`;
   cancelAnimationFrame(stRaf);
   if (rab){ el.textContent = 'Harga sesuai denah'; stAngka = 0; return; }
-  const dari = stAngka||tot, t0 = performance.now(), jalan = t=>{ const u = ST_DIAM ? 1 : Math.min(1,(t-t0)/450), e = 1-Math.pow(1-u,3); stAngka = Math.round((dari+(tot-dari)*e)/1e5)*1e5; el.textContent = fmt(u<1?stAngka:tot); if (u<1) stRaf = requestAnimationFrame(jalan); else stAngka = tot; };
+  const dari = stAngka||K[0], t0 = performance.now(), jalan = t=>{ const u = ST_DIAM ? 1 : Math.min(1,(t-t0)/450), e = 1-Math.pow(1-u,3); stAngka = dari+(K[0]-dari)*e; const r = stAngka/K[0]; el.textContent = kisaranTxt(u<1 && K[0]!==K[1] ? [K[0]*r,K[1]*r] : K); if (u<1) stRaf = requestAnimationFrame(jalan); else stAngka = K[0]; };
   jalan(t0);
 }
 const ST_DIAM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1201,13 +1239,13 @@ function stSeg(id,opts,key){
   el.innerHTML = opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${String(ST[key])===String(o[0])}" class="${o[2]?'off':''}">${o[1]}</button>`).join('');
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const v = isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;
     if (key==='tier' && v===EKO){ const no = ekoTolak(ST.luas,ST.lt); if (no) return toast(no); }
-    ST[key] = v; stUbah(); }));
+    ST[key] = v; if (key==='model') ST.biasa = false; stUbah(); }));
 }
 let stT = 0;
 function stUbah(){
   const no = ekoTolak(ST.luas,ST.lt);
   if (no && ST.tier===EKO){ ST.tier = 4300000; toast(no); }
-  stSeg('stLt',[[1,'1'],[2,'2']],'lt'); stSeg('stRoof',[['pelana','Pelana'],['limasan','Limasan'],['datar','Datar']],'roof');
+  stSeg('stLt',[[1,'1'],[2,'2']],'lt'); stSeg('stRoof',ST_MODEL,'model'); { const b = document.getElementById('stBiasa'); b.setAttribute('aria-pressed',ST.biasa); b.textContent = ST.biasa ? 'Lihat dengan arsitek' : 'Bandingkan rumah biasa'; }
   stSeg('stTier',Object.entries(BUILD).map(([p,d])=>[p,d.name,p==EKO&&no]),'tier');
   stHarga(); if (!st3) { stProg(); stJam(); return; }
   cancelAnimationFrame(stT); stT = requestAnimationFrame(stBuild);
@@ -1230,13 +1268,16 @@ function stInit(){
   [[80,80,0xffffff,.07],[80,16,0xff6a00,.2]].forEach(a=>{ const g = new T.GridHelper(a[0],a[1],a[2],a[2]); g.material.transparent = true; g.material.opacity = a[3]; g.material.depthWrite = false; g.position.y = -.01; scene.add(g); });
   const kanvas = (w,h,gambar,rx,ry)=>{ const c = document.createElement('canvas'); c.width = w; c.height = h; gambar(c.getContext('2d')); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx,ry); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
   const tex = { bata:kanvas(128,128,x=>{ x.fillStyle = '#b9ab9b'; x.fillRect(0,0,128,128); for (let j=0;j<8;j++) for (let i=-1;i<3;i++){ x.fillStyle = ['#a4512f','#b35d38','#96482a','#ac5733'][(i*3+j*5+12)%4]; x.fillRect(i*64+(j%2?32:0)+2,j*16+2,60,12); } },1.9,1.9),
-    batu:kanvas(128,128,x=>{ x.fillStyle = '#3a3a3a'; x.fillRect(0,0,128,128); for (let j=0;j<8;j++) for (let i=0;i<3;i++){ x.fillStyle = ['#6b6660','#7a746c','#5e5a55','#85807a'][(i*7+j*3)%4]; x.fillRect(i*44+(j%3)*-12+1,j*16+1,42,14); } },2.4,.3) };
+    batu:kanvas(128,128,x=>{ x.fillStyle = '#3a3a3a'; x.fillRect(0,0,128,128); for (let j=0;j<8;j++) for (let i=0;i<3;i++){ x.fillStyle = ['#6b6660','#7a746c','#5e5a55','#85807a'][(i*7+j*3)%4]; x.fillRect(i*44+(j%3)*-12+1,j*16+1,42,14); } },1,1),
+    papan:kanvas(256,256,x=>{ for (let i=0;i<8;i++){ x.fillStyle = ['#a86d3d','#9a6135','#b07645','#a06838','#94592f','#ab7140','#9e6537','#b37a49'][i]; x.fillRect(i*32,0,31,256); x.fillStyle = '#5d3a1e'; x.fillRect(i*32+30,0,2,256); } },1,1),
+    genteng:kanvas(64,64,x=>{ x.fillStyle = '#fff'; x.fillRect(0,0,64,64); x.fillStyle = '#8d8d8d'; x.fillRect(0,0,7,64); },1,1) };
   const layers = ST_TAHAP.map(()=>{ const g = new T.Group(); scene.add(g); return { g, plane:new T.Plane(new T.Vector3(0,-1,0),99), r:[0,1] }; });
   const kaca = new T.MeshStandardMaterial({ color:0x2c3f49, roughness:.1, metalness:.5, emissive:0xff9a3c, emissiveIntensity:0, clippingPlanes:[layers[4].plane] });
+  const pagar = new T.MeshStandardMaterial({ color:0x9fb6c0, roughness:.1, metalness:.4, transparent:true, opacity:.28, depthWrite:false, clippingPlanes:[layers[4].plane] });
   const scan = new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xff6a00,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false})); scan.rotation.x = -Math.PI/2; scene.add(scan);
   const bx = new T.LineLoop(new T.BufferGeometry().setFromPoints([[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(a=>new T.Vector3(a[0],0,a[1]))),new T.LineBasicMaterial({color:0xff8a3c})); scene.add(bx);
   const lampu = [new T.PointLight(0xffb060,0,13,1.6),new T.PointLight(0xffb060,0,12,1.6)]; lampu.forEach(l=>scene.add(l));
-  st3 = { r, scene, cam, amb, sun, ground, tex, layers, kaca, scan, box:bx, lampu, mats:{}, kotor:true, scanY:0, angkat:0, az:.62, el:.3, jarak:0, dim:{} };
+  st3 = { r, scene, cam, amb, sun, ground, tex, layers, kaca, pagar, scan, box:bx, lampu, mats:{}, kotor:true, scanY:0, angkat:0, az:-.55, el:.16, jarak:0, dim:{} };
   const ukur = ()=>{ const w = v.clientWidth, h = v.clientHeight; r.setSize(w,h); cam.aspect = w/h; cam.updateProjectionMatrix(); st3.kotor = true; }; ukur(); addEventListener('resize',ukur);
   let seret = null, sentuh = false;
   const dom = r.domElement;
@@ -1249,7 +1290,7 @@ function stInit(){
     if (!sentuh && !ST_DIAM){ st3.az += dt*.07; st3.kotor = true; }
     const ta = ST.buka ? 4.2 : 0; if (Math.abs(ta-st3.angkat)>.01){ st3.angkat = ST_DIAM ? ta : st3.angkat+(ta-st3.angkat)*Math.min(1,dt*5); layers[3].g.position.y = st3.angkat; stProg(); }
     if (!st3.kotor) return; st3.kotor = false;
-    const d = st3.dim, hpn = cam.aspect<1.1, jr = (Math.max(d.W,d.D)*1.0+d.max*.95+6.5+st3.angkat*1.2)*(hpn?1.5:1.5); st3.jarak = st3.jarak ? st3.jarak+(jr-st3.jarak)*.12 : jr; if (Math.abs(jr-st3.jarak)>.02) st3.kotor = true;
+    const d = st3.dim, hpn = cam.aspect<1.1, jr = (Math.max(d.W,d.D)*1.0+d.max*.95+6.5+st3.angkat*1.2)*(hpn?1.78:1.5); st3.jarak = st3.jarak ? st3.jarak+(jr-st3.jarak)*.12 : jr; if (Math.abs(jr-st3.jarak)>.02) st3.kotor = true;
     const y = d.max*.4+st3.angkat*.4; cam.position.set(Math.sin(st3.az)*Math.cos(st3.el)*st3.jarak, y+Math.sin(st3.el)*st3.jarak, Math.cos(st3.az)*Math.cos(st3.el)*st3.jarak); cam.lookAt(0,y,0); r.render(scene,cam); };
   let sudah = false;
   new IntersectionObserver(es=>{ tampak = es[es.length-1].isIntersecting; if (tampak && !main){ main = true; lama = performance.now(); requestAnimationFrame(loop); } }).observe(v);
@@ -1263,8 +1304,9 @@ function stInit(){
   $('stPlay').addEventListener('click',()=>{ const batas = ST_GAYA[ST.tier].kosong ? 4 : 5; if ($('stPlay').dataset.on) stHenti(); else stPutar(ST.p>=batas-.01?0:ST.p); });
   $('stLuas').addEventListener('input',e=>{ ST.luas = +e.target.value; stUbah(); });
   $('stJam').addEventListener('input',e=>{ ST.jam = +e.target.value; stJam(); });
+  $('stBiasa').addEventListener('click',()=>{ ST.biasa = !ST.biasa; if (ST.p<4.9){ stHenti(); ST.p = 5; } stUbah(); });
   $('stAtap').addEventListener('click',e=>{ ST.buka = !ST.buka; e.target.setAttribute('aria-pressed',ST.buka); e.target.textContent = ST.buka?'Pasang atap':'Angkat atap'; if (st3){ st3.kotor = true; if (ST.buka) st3.el = Math.max(st3.el,.62); } });
-  $('stWa').addEventListener('click',()=>window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(`Halo DAG Studio, saya ingin tahu harga bangun rumah ${ST.luas} m², ${ST.lt} lantai, ${BUILD[ST.tier].name}, atap ${ST.roof}.`),'_blank','noopener'));
+  $('stWa').addEventListener('click',()=>window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(`Halo DAG Studio, saya ingin tahu harga bangun rumah ${ST.luas} m², ${ST.lt} lantai, ${BUILD[ST.tier].name}, gaya ${ST_MODEL.find(m=>m[0]===ST.model)[1]}.`),'_blank','noopener'));
   $('stPakai').addEventListener('click',()=>{
     calc.scope = 'nol'; calc.intp = 0; calc.renovasi = false; calc.bangun = ST.tier; if (!calc.arch) calc.arch = 125000;
     const rm = document.querySelector('#roomModeBtns [data-k="luas"]'); if (rm) rm.click();
@@ -1628,7 +1670,7 @@ function briefData(){
       arsitektur: calc.arch>0 ? ARCH_DELIV[calc.arch].name : null,
       interior: calc.intp>0 ? INT_DELIV[calc.intp].name : null
     },
-    konstruksi: calc.bangun ? { tingkat: BUILD[calc.bangun].name, hargaPerM2: calc.bangun, perkiraan: bangunCost() || null } : null
+    konstruksi: calc.bangun ? { tingkat: BUILD[calc.bangun].name, hargaPerM2: calc.bangun, perkiraan: bangunCost() || null, perkiraanMaks: bangunCost() ? kisaran(calc.bangun, parseFloat(calc.area)||0)[1] : null } : null
   };
 }
 
@@ -1690,7 +1732,7 @@ function renderSummary(){
     if (t.manualDisc>0) html += `<div class="summary-line neg" style="border-color:rgba(255,255,255,.15);"><span>Diskon penyesuaian (nego)</span><span>– ${fmt(t.manualDisc)}</span></div>`;
     html += `<div class="summary-line total"><span style="color:#fff;font-family:var(--font-b);font-size:14px;align-self:center;">Total biaya desain</span><span>${fmt(t.total)}</span></div>`;
   }
-  if (calc.bangun && t.area) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.25);margin-top:6px;"><span>Perkiraan konstruksi ${BUILD[calc.bangun].name} (${t.area} m²${bangunCost()?` × ${BUILD[calc.bangun].mulai?'mulai ':'± '}${fmt(calc.bangun)}/m²`:''})<br><small style="color:#b9b5ae;">Terpisah dari biaya desain. ${BUILD[calc.bangun].snk?'Meliputi pondasi, rangka, dinding, atap. S&K berlaku. ':''}Harga akhir dikunci di RAB yang Anda setujui.</small></span><span>${bangunTxt('± ')}</span></div>`;
+  if (calc.bangun && t.area) html += `<div class="summary-line" style="border-color:rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.25);margin-top:6px;"><span>Kisaran biaya konstruksi ${BUILD[calc.bangun].name} (${t.area} m²${bangunCost()?` × ${BUILD[calc.bangun].mulai?'mulai ':'± '}${fmt(calc.bangun)}/m²`:''})<br><small style="color:#b9b5ae;">Terpisah dari biaya desain. ${BUILD[calc.bangun].snk?'Meliputi pondasi, rangka, dinding, atap. S&K berlaku. ':''}Harga akhir dikunci di RAB yang Anda setujui.</small></span><span>${bangunTxt('± ')}</span></div>`;
   box.innerHTML = html;
   document.getElementById('dpNote').textContent = t.total>0 ? `DP 50%: ${fmt(t.dp)}  ·  Pelunasan 50%: ${fmt(t.dp)}` : 'Pembayaran dua tahap: DP 50% dan pelunasan 50%.';
   renderTermsSummary(t);
@@ -1820,7 +1862,7 @@ function appendBriefPage(doc, qno){
   }
 
   head('FASILITAS & CATATAN');
-  if (d.konstruksi) kv('Rencana bangun', `${d.konstruksi.tingkat}, ${d.konstruksi.perkiraan ? 'perkiraan +/- ' + fmt(d.konstruksi.perkiraan) : 'harga sesuai denah dan lokasi'} (terpisah dari biaya desain)`);
+  if (d.konstruksi) kv('Rencana bangun', `${d.konstruksi.tingkat}, ${d.konstruksi.perkiraan ? 'kisaran ' + kisaranTxt([d.konstruksi.perkiraan, d.konstruksi.perkiraanMaks || d.konstruksi.perkiraan]) : 'harga sesuai denah dan lokasi'} (terpisah dari biaya desain)`);
   kv('Fasilitas tambahan', d.fasilitas.length ? d.fasilitas.join(', ') : '-');
   kv('Catatan', d.catatan);
 
@@ -1887,7 +1929,7 @@ function buildQuoteDoc(){
   if (calc.bangun && t.area){
     doc.setFillColor(255,245,236); doc.rect(16, y-4, 178, 20, 'F');
     doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(40,40,40);
-    doc.text(`Perkiraan biaya konstruksi (${BUILD[calc.bangun].name})`, 20, y+2);
+    doc.text(`Kisaran biaya konstruksi (${BUILD[calc.bangun].name})`, 20, y+2);
     doc.text(bangunTxt('+/- '), 190, y+2, {align:'right'});
     doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(90,90,90);
     doc.text(`${t.area} m²${bangunCost()?` x ${BUILD[calc.bangun].mulai?'mulai ':''}${fmt(calc.bangun)}`:''}. Terpisah dari biaya desain di atas.`, 20, y+7.5);
