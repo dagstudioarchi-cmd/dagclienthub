@@ -1779,7 +1779,7 @@ function computeTotals(){
   let totalRooms = 0;
   if (calc.intp>0) selectedIntRooms().forEach(r=>{ totalRooms += r.qty; });
   const intCost = calc.intp * totalRooms;
-  const hasCombo = calc.arch>0 && calc.intp>0;
+  const hasCombo = archCost>0 && intCost>0; // diskon baru berlaku bila luas terisi dan minimal satu ruangan interior dipilih
   let comboPct = 0, comboLabel = '';
   if (hasCombo){
     if (calc.arch>=200000 || calc.intp>=1250000){ comboPct=0.20; comboLabel='20%'; }
