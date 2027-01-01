@@ -1014,7 +1014,7 @@ const REVISI_DEF = {
 };
 const DISKON_MAKS = 0.5; // batas diskon interior, dan batas atas semua diskon; di batas ini jatah revisi menjadi separuh
 // batas diskon arsitektur (%) per paket, tiap 10 m² mulai 50 m²; di atas 300 m² memakai angka terakhir
-const DISKON_ARS = { 35000:[0,0,0,0,6,15,23,29,35,39,43,47,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 80000:[0,0,7,19,28,35,41,46,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 125000:[0,0,0,0,8,17,24,31,36,40,44,48,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 200000:[0,0,0,0,0,0,0,7,14,20,26,30,34,38,41,44,47,49,50,50,50,50,50,50,50,50] };
+const DISKON_ARS = { 35000:[0,0,0,11,21,29,35,40,45,49,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 80000:[0,9,22,32,39,45,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 125000:[0,0,0,13,22,30,36,42,46,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50], 200000:[0,0,0,0,0,6,15,22,28,33,37,41,45,48,50,50,50,50,50,50,50,50,50,50,50,50] };
 function batasDiskonArs(p, a){ const t = DISKON_ARS[p]; if (!t || a < 50) return 0; return t[Math.min(t.length-1, Math.floor((a-50)/10))] / 100; }
 const DISKON_TAHAP1 = 0.25; // mulai dari sini jatah berkurang 1 mayor dan 1 minor
 function jatahRevisi(d, t){ // revisi mayor minimal 1
