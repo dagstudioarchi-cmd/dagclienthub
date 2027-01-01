@@ -383,6 +383,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
 .ak{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;}
 .ak-list{margin:26px 0 28px;}.ak-list div{padding:16px 0;border-top:1px solid var(--line-2);}
 .ak-list dt{font-family:var(--font-h);font-weight:600;font-size:18px;}.ak-list dd{margin:4px 0 0;font-size:15px;line-height:1.65;color:var(--ink-2);max-width:52ch;}
+.disc-note{margin-top:14px;padding:12px 16px;border-radius:10px;background:#fff1e6;font-size:13.5px;line-height:1.65;}
 .ap-baris{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line-2);line-height:1.5;}.ap-baris b{white-space:nowrap;}.ap-baris small{display:block;font-size:12.5px;}
 .ak-note{font-size:13px;line-height:1.65;color:var(--ink-2);margin:16px 0 0;max-width:52ch;}
 .ak-hp{margin:0 auto;width:min(100%,330px);background:#161616;border-radius:40px;padding:12px;}
@@ -756,6 +757,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
           <select id="discType"><option value="percent">Persen (%)</option><option value="nominal">Nominal (Rp)</option></select>
           <input type="number" id="discVal" min="0" placeholder="0">
         </div>
+        <p class="disc-note" id="discNote" role="status" hidden></p>
       </div>
 
       <div class="card calc-step" id="ringkasan" style="background:#161616;color:#ffffff;border-color:#161616;">
@@ -1010,6 +1012,13 @@ const REVISI_DEF = {
   minor: 'Penyesuaian kecil yang tidak mengubah layout utama — mis. ganti warna/material finishing, ukuran & tata letak furnitur, detail estetika.',
   extra: 'Revisi di luar jatah paket dikenakan biaya tambahan per sesi sesuai tabel di bawah.'
 };
+const DISKON_MAKS = 0.5; // batas semua diskon (kombinasi + nego) dari harga paket; di batas ini jatah revisi menjadi separuh
+const DISKON_TAHAP1 = 0.25; // mulai dari sini jatah berkurang 1 mayor dan 1 minor
+function jatahRevisi(d, t){ // revisi mayor minimal 1
+  if (t.revisiTahap === 2) return { name:d.name, mayor:Math.max(1, Math.floor(d.mayor/2)), minor:Math.floor(d.minor/2) };
+  if (t.revisiTahap === 1) return { name:d.name, mayor:Math.max(1, d.mayor-1), minor:Math.max(0, d.minor-1) };
+  return d;
+}
 const REVISI_FEE = { minor: 200000, mayor: 500000 };
 
 const CL_TABS = [
@@ -1129,6 +1138,8 @@ function summaryText(){
   if (calc.arch) L.push('Arsitektur: '+ARCH_DELIV[calc.arch].name);
   if (calc.intp) L.push('Interior: '+INT_DELIV[calc.intp].name+' ('+t.totalRooms+' ruangan)');
   if (t.total) L.push('Total biaya desain: '+fmt(t.total));
+  if (t.manualDisc>0) L.push('Diskon penyesuaian yang diminta: '+fmt(t.manualDisc));
+  if (t.revisiPotong) L.push('Jatah revisi dengan total diskon '+pct(t)+': '+revisiTxt(t));
   if (calc.bangun) L.push('Rencana bangun: '+BUILD[calc.bangun].name+(BUILD[calc.bangun].snk?' (tanpa finishing)':'')+(t.area?(bangunCost()?', kisaran '+bangunTxt():', mohon info harganya'):''));
   L.push('', 'Mohon dijadwalkan konsultasinya.');
   return L.join('\n');
@@ -1769,6 +1780,8 @@ function briefData(){
       arsitektur: calc.arch>0 ? ARCH_DELIV[calc.arch].name : null,
       interior: calc.intp>0 ? INT_DELIV[calc.intp].name : null
     },
+    jatahRevisi: (function(t){ const j = d => { const r = jatahRevisi(d, t); return { mayor:r.mayor, minor:r.minor }; };
+      return { arsitektur: calc.arch>0 ? j(ARCH_DELIV[calc.arch]) : null, interior: calc.intp>0 ? j(INT_DELIV[calc.intp]) : null, dipotongDiskon: t.revisiPotong }; })(computeTotals()),
     konstruksi: calc.bangun ? { tingkat: BUILD[calc.bangun].name, hargaPerM2: calc.bangun, perkiraan: bangunCost() || null, perkiraanMaks: bangunCost() ? kisaran(calc.bangun, parseFloat(calc.area)||0)[1] : null } : null
   };
 }
@@ -1789,11 +1802,17 @@ function computeTotals(){
   const subtotal = archCost + intCost;
   const comboDisc = subtotal * comboPct;
   const afterCombo = subtotal - comboDisc;
-  const discVal = parseFloat(calc.discVal) || 0;
+  const discVal = Math.max(0, parseFloat(calc.discVal) || 0);
   const manualDisc = calc.discType==='percent' ? afterCombo * (discVal/100) : discVal;
-  const manualDiscClamped = Math.min(manualDisc, afterCombo);
+  const ruangNego = Math.max(0, subtotal * DISKON_MAKS - comboDisc);
+  const manualDiscClamped = Math.min(manualDisc, ruangNego);
+  const diskonMentok = manualDisc > ruangNego + 0.5;
+  const semuaDiskon = comboDisc + manualDiscClamped;
+  const revisiTahap = !subtotal ? 0 : semuaDiskon >= subtotal * DISKON_MAKS - 0.5 ? 2 : semuaDiskon >= subtotal * DISKON_TAHAP1 - 0.5 ? 1 : 0;
+  const revisiPotong = revisiTahap > 0;
+  const diskonPct = subtotal ? Math.round(semuaDiskon / subtotal * 1000) / 10 : 0;
   const total = Math.max(0, afterCombo - manualDiscClamped);
-  return { area, archCost, intCost, totalRooms, hasCombo, comboPct, comboLabel, subtotal, comboDisc, afterCombo, manualDisc: manualDiscClamped, total, dp: total*0.5 };
+  return { area, archCost, intCost, totalRooms, hasCombo, comboPct, comboLabel, subtotal, comboDisc, afterCombo, manualDisc: manualDiscClamped, diskonMentok, revisiTahap, revisiPotong, diskonPct, total, dp: total*0.5 };
 }
 
 function renderTermsSummary(t){
@@ -1801,11 +1820,11 @@ function renderTermsSummary(t){
   if (!(calc.arch || calc.intp)){ box.innerHTML = ''; return; }
   let rows = [];
   if (calc.arch>0){
-    const d = ARCH_DELIV[calc.arch];
+    const d = jatahRevisi(ARCH_DELIV[calc.arch], t);
     rows.push(`<b>${d.name}</b>: jatah ${d.mayor}× revisi mayor + ${d.minor}× revisi minor`);
   }
   if (calc.intp>0){
-    const d = INT_DELIV[calc.intp];
+    const d = jatahRevisi(INT_DELIV[calc.intp], t);
     rows.push(`<b>${d.name}</b>: jatah ${d.mayor}× revisi mayor + ${d.minor}× revisi minor`);
   }
   let feeLines = [];
@@ -1813,13 +1832,27 @@ function renderTermsSummary(t){
   box.innerHTML = `
     <div style="font-weight:600;color:#fff;margin-bottom:6px;">Ketentuan revisi paket ini</div>
     ${rows.map(r=>`<div>${r}</div>`).join('')}
+    ${t.revisiPotong?`<div style="margin-top:6px;color:#ffb27d;">Jatah revisi disesuaikan karena total diskon ${pct(t)}.</div>`:''}
     <div style="margin-top:8px;color:#cfcbc4;">Revisi di luar jatah dikenakan biaya tambahan:</div>
     ${feeLines.map(r=>`<div>• ${r}</div>`).join('')}
     <div style="margin-top:8px;color:#cfcbc4;">DP 50% di awal, pelunasan 50% sebelum file final diserahkan. <a href="#syarat" style="color:var(--accent);text-decoration:underline;">Lihat Syarat &amp; Ketentuan lengkap ↓</a></div>`;
 }
+const pct = t => String(t.diskonPct).replace('.', ',') + '%';
+function revisiTxt(t){
+  const o = [];
+  if (calc.arch>0){ const d = jatahRevisi(ARCH_DELIV[calc.arch], t); o.push(`${d.name} ${d.mayor}× mayor + ${d.minor}× minor`); }
+  if (calc.intp>0){ const d = jatahRevisi(INT_DELIV[calc.intp], t); o.push(`${d.name} ${d.mayor}× mayor + ${d.minor}× minor`); }
+  return o.join(', ');
+}
+function renderDiscNote(t){
+  const el = document.getElementById('discNote');
+  el.hidden = !t.revisiPotong;
+  el.innerHTML = t.revisiPotong ? `${t.diskonMentok?'Diskon tertinggi 50% dari harga paket, sudah termasuk diskon kombinasi. ':''}Dengan total diskon ${pct(t)}${t.comboPct && !t.diskonMentok?' termasuk diskon kombinasi':''}, jatah revisi menjadi: <b>${revisiTxt(t)}</b>.` : '';
+}
 function renderSummary(){
   cekEkonomis();
   const t = computeTotals();
+  renderDiscNote(t);
   const box = document.getElementById('summaryLines');
   let html = '';
   if (!calc.arch && !calc.intp){
@@ -2042,8 +2075,9 @@ function buildQuoteDoc(){
   }
   doc.setFontSize(9); doc.setTextColor(120,120,120);
   const revLines = [];
-  if (calc.arch>0){ const d=ARCH_DELIV[calc.arch]; revLines.push(`- Jatah revisi Arsitektur (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
-  if (calc.intp>0){ const d=INT_DELIV[calc.intp]; revLines.push(`- Jatah revisi Interior (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
+  if (calc.arch>0){ const d=jatahRevisi(ARCH_DELIV[calc.arch], t); revLines.push(`- Jatah revisi Arsitektur (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
+  if (calc.intp>0){ const d=jatahRevisi(INT_DELIV[calc.intp], t); revLines.push(`- Jatah revisi Interior (${d.name}): ${d.mayor}x mayor + ${d.minor}x minor.`); }
+  if (t.revisiPotong) revLines.push(`- Jatah revisi di atas sudah disesuaikan dengan total diskon ${pct(t)}.`);
   if (calc.arch>0 || calc.intp>0) revLines.push(`- Revisi di luar jatah: ${fmt(REVISI_FEE.minor)}/sesi (minor), ${fmt(REVISI_FEE.mayor)}/sesi (mayor).`);
   const terms = [
     '- Harga dikonfirmasi setelah survei lokasi. Belum termasuk PPN.',
@@ -2103,9 +2137,10 @@ function buildApprovalDoc(sigDataUrl){
   doc.text(`DP 50%: ${fmt(t.dp)}   ·   Pelunasan 50%: ${fmt(t.dp)}`, 16, y); y += 9;
 
   const rinci = [];
-  if (calc.arch>0){ const d = ARCH_DELIV[calc.arch]; rinci.push(`Revisi arsitektur (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`); }
-  if (calc.intp>0){ const d = INT_DELIV[calc.intp]; rinci.push(`Revisi interior (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`);
+  if (calc.arch>0){ const d = jatahRevisi(ARCH_DELIV[calc.arch], t); rinci.push(`Revisi arsitektur (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`); }
+  if (calc.intp>0){ const d = jatahRevisi(INT_DELIV[calc.intp], t); rinci.push(`Revisi interior (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`);
     rinci.push('Ruangan interior: ' + selectedIntRooms().map(r=>r.qty>1 ? `${r.name} (${r.qty})` : r.name).join(', ') + '.'); }
+  if (t.revisiPotong) rinci.push(`Jatah revisi di atas sudah disesuaikan dengan total diskon ${pct(t)}.`);
   rinci.push('Nilai di atas adalah biaya jasa desain. Biaya pembangunan disepakati tersendiri lewat RAB dan kontrak pembangunan.');
   doc.setFontSize(9.5);
   rinci.forEach(r=>{ const w = doc.splitTextToSize(r, 178); doc.text(w, 16, y); y += w.length*4.8; });
@@ -2209,7 +2244,8 @@ function refreshApprovalSummary(){
     <div>Proyek: <b>${clProject||'—'}</b></div>
     ${barisHarga(t).map(r=>`<div class="ap-baris"><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span><b>${r[2]}</b></div>`).join('')}
     <div>Total biaya desain: <b style="color:var(--accent-dark);">${fmt(t.total)}</b></div>
-    <div>DP 50%: ${fmt(t.dp)} &nbsp;·&nbsp; Pelunasan 50%: ${fmt(t.dp)}</div>`;
+    <div>DP 50%: ${fmt(t.dp)} &nbsp;·&nbsp; Pelunasan 50%: ${fmt(t.dp)}</div>
+    <div>Jatah revisi: ${revisiTxt(t)}</div>`;
 }
 
 document.getElementById('btnApprove').addEventListener('click', async ()=>{
