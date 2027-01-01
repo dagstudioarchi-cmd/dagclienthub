@@ -383,6 +383,7 @@ nav.links a,.navcta .btn{white-space:nowrap;}
 .ak{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;}
 .ak-list{margin:26px 0 28px;}.ak-list div{padding:16px 0;border-top:1px solid var(--line-2);}
 .ak-list dt{font-family:var(--font-h);font-weight:600;font-size:18px;}.ak-list dd{margin:4px 0 0;font-size:15px;line-height:1.65;color:var(--ink-2);max-width:52ch;}
+.ap-baris{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line-2);line-height:1.5;}.ap-baris b{white-space:nowrap;}.ap-baris small{display:block;font-size:12.5px;}
 .ak-note{font-size:13px;line-height:1.65;color:var(--ink-2);margin:16px 0 0;max-width:52ch;}
 .ak-hp{margin:0 auto;width:min(100%,330px);background:#161616;border-radius:40px;padding:12px;}
 .ak-layar{background:#fff;color:#161616;border-radius:29px;overflow:hidden;display:flex;flex-direction:column;height:520px;}
@@ -456,6 +457,55 @@ nav.links a,.navcta .btn{white-space:nowrap;}
   </div>
 </section>
 
+<div id="portofolio">
+<section class="award" id="dj-house">
+  <div class="wrap">
+    <div class="award-top">
+      <h2 class="h2">Pencapaian kami bersama DJ House</h2>
+      <div>
+        <p>Rumah di Tasikmalaya ini dirancang Rakta Studio. Kami menangani engineering dan pembangunannya. Pada 2023, ArchDaily memasukkannya ke daftar nominasi Building of the Year.</p>
+        <a class="btn btn-onphoto" href="https://www.archdaily.com/982815/dj-house-rakta-studio" target="_blank" rel="noopener">Lihat di ArchDaily</a>
+      </div>
+    </div>
+    <div class="award-pics">
+      <img src="assets/dj-house-nominee-sudut.jpg" width="1080" height="771" loading="lazy" alt="DJ House dari sudut jalan, berlabel Building of the Year Nominee 2023">
+      <img src="assets/dj-house-nominee-kolam.jpg" width="1080" height="771" loading="lazy" alt="Kolam dan courtyard DJ House, berlabel Building of the Year Nominee 2023">
+      <img src="assets/dj-house-nominee-depan.jpg" width="1080" height="771" loading="lazy" alt="Tampak depan DJ House, berlabel Building of the Year Nominee 2023">
+    </div>
+    <p class="award-src">Luas bangunan 560 m². Foto: KIE, via ArchDaily.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="h2">Karya yang kami rancang dan bangun</h2>
+    <p class="kicker">Ketuk proyek untuk melihat semua fotonya.</p>
+    <div class="tabbar" id="portoTabs"></div>
+    <div class="porto-grid" id="portoGrid"></div>
+    <div style="text-align:center;margin-top:26px;"><button class="btn btn-ghost" id="portoMore" type="button"></button></div>
+  </div>
+</section>
+</div>
+
+<section class="section section-alt" id="jadi-nyata">
+  <div class="wrap">
+    <h2 class="h2">Dari gambar menjadi nyata</h2>
+    <p class="kicker">Geser garisnya. Sebelah kiri desain kami, sebelah kanan foto asli setelah terpasang.</p>
+    <div class="ba-grid">
+      <figure><div class="ba" style="--p:50%"><img src="assets/dt-house-dapur-hasil.jpg" width="1280" height="1067" loading="lazy" alt="Foto asli dapur DT House setelah kitchen set terpasang"><img class="ba-d" src="assets/dt-house-dapur-desain.jpg" width="1280" height="1067" loading="lazy" alt="Desain dapur DT House"><i></i><b>Desain</b><b>Hasil</b><input type="range" min="0" max="100" value="50" aria-label="Bandingkan desain dan hasil dapur DT House"></div>
+        <figcaption><b>DT House, dapur</b>Kitchen set dirancang dan dipasang DAG, Desember 2026</figcaption></figure>
+      <figure><div class="ba" style="--p:50%"><img src="assets/dt-house-lorong-hasil.jpg" width="1280" height="1067" loading="lazy" alt="Foto asli lemari tinggi dan island DT House"><img class="ba-d" src="assets/dt-house-lorong-desain.jpg" width="1280" height="1067" loading="lazy" alt="Desain lemari tinggi dan island DT House"><i></i><b>Desain</b><b>Hasil</b><input type="range" min="0" max="100" value="50" aria-label="Bandingkan desain dan hasil lemari tinggi DT House"></div>
+        <figcaption><b>DT House, lemari tinggi dan island</b>Kabinet sampai plafon, kulkas dan dispenser menyatu dengan dinding</figcaption></figure>
+    </div>
+    <h3 class="ba-h">Uchie Parfume Cikatomas: dari lahan sampai selesai</h3>
+    <div class="ba-steps">
+      <figure><img src="assets/uchie-parfume-lahan.jpg" width="694" height="463" loading="lazy" alt="Lahan Uchie Parfume saat pekerjaan dimulai"><figcaption><b>Awal pekerjaan</b>Lahan dibersihkan dan dipagari</figcaption></figure>
+      <figure><img src="assets/uchie-parfume-dinding.jpg" width="614" height="409" loading="lazy" alt="Dinding Uchie Parfume sedang dikerjakan"><figcaption><b>September 2026</b>Struktur dan dinding berdiri</figcaption></figure>
+      <figure><img src="assets/uchie-parfume-sampul.jpg" width="1280" height="853" loading="lazy" alt="Bagian dalam Uchie Parfume setelah selesai"><figcaption><b>Desember 2026</b>Selesai dan diperiksa bersama pemilik</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="studio" id="studio3d" aria-label="Studio 3D">
   <div class="wrap st-head">
     <h2 class="h2">Shaping Spaces, Building Futures</h2>
@@ -486,53 +536,6 @@ nav.links a,.navcta .btn{white-space:nowrap;}
   </div>
 </section>
 
-<section class="award" id="dj-house">
-  <div class="wrap">
-    <div class="award-top">
-      <h2 class="h2">Pencapaian kami bersama DJ House</h2>
-      <div>
-        <p>Rumah di Tasikmalaya ini dirancang Rakta Studio. Kami menangani engineering dan pembangunannya. Pada 2023, ArchDaily memasukkannya ke daftar nominasi Building of the Year.</p>
-        <a class="btn btn-onphoto" href="https://www.archdaily.com/982815/dj-house-rakta-studio" target="_blank" rel="noopener">Lihat di ArchDaily</a>
-      </div>
-    </div>
-    <div class="award-pics">
-      <img src="assets/dj-house-nominee-sudut.jpg" width="1080" height="771" loading="lazy" alt="DJ House dari sudut jalan, berlabel Building of the Year Nominee 2023">
-      <img src="assets/dj-house-nominee-kolam.jpg" width="1080" height="771" loading="lazy" alt="Kolam dan courtyard DJ House, berlabel Building of the Year Nominee 2023">
-      <img src="assets/dj-house-nominee-depan.jpg" width="1080" height="771" loading="lazy" alt="Tampak depan DJ House, berlabel Building of the Year Nominee 2023">
-    </div>
-    <p class="award-src">Luas bangunan 560 m². Foto: KIE, via ArchDaily.</p>
-  </div>
-</section>
-
-<section class="section" id="portofolio">
-  <div class="wrap">
-    <h2 class="h2">Karya yang kami rancang dan bangun</h2>
-    <p class="kicker">Ketuk proyek untuk melihat semua fotonya.</p>
-    <div class="tabbar" id="portoTabs"></div>
-    <div class="porto-grid" id="portoGrid"></div>
-    <div style="text-align:center;margin-top:26px;"><button class="btn btn-ghost" id="portoMore" type="button"></button></div>
-  </div>
-</section>
-
-<section class="section section-alt" id="jadi-nyata">
-  <div class="wrap">
-    <h2 class="h2">Dari gambar menjadi nyata</h2>
-    <p class="kicker">Geser garisnya. Sebelah kiri desain kami, sebelah kanan foto asli setelah terpasang.</p>
-    <div class="ba-grid">
-      <figure><div class="ba" style="--p:50%"><img src="assets/dt-house-dapur-hasil.jpg" width="1280" height="1067" loading="lazy" alt="Foto asli dapur DT House setelah kitchen set terpasang"><img class="ba-d" src="assets/dt-house-dapur-desain.jpg" width="1280" height="1067" loading="lazy" alt="Desain dapur DT House"><i></i><b>Desain</b><b>Hasil</b><input type="range" min="0" max="100" value="50" aria-label="Bandingkan desain dan hasil dapur DT House"></div>
-        <figcaption><b>DT House, dapur</b>Kitchen set dirancang dan dipasang DAG, Desember 2026</figcaption></figure>
-      <figure><div class="ba" style="--p:50%"><img src="assets/dt-house-lorong-hasil.jpg" width="1280" height="1067" loading="lazy" alt="Foto asli lemari tinggi dan island DT House"><img class="ba-d" src="assets/dt-house-lorong-desain.jpg" width="1280" height="1067" loading="lazy" alt="Desain lemari tinggi dan island DT House"><i></i><b>Desain</b><b>Hasil</b><input type="range" min="0" max="100" value="50" aria-label="Bandingkan desain dan hasil lemari tinggi DT House"></div>
-        <figcaption><b>DT House, lemari tinggi dan island</b>Kabinet sampai plafon, kulkas dan dispenser menyatu dengan dinding</figcaption></figure>
-    </div>
-    <h3 class="ba-h">Uchie Parfume Cikatomas: dari lahan sampai selesai</h3>
-    <div class="ba-steps">
-      <figure><img src="assets/uchie-parfume-lahan.jpg" width="694" height="463" loading="lazy" alt="Lahan Uchie Parfume saat pekerjaan dimulai"><figcaption><b>Awal pekerjaan</b>Lahan dibersihkan dan dipagari</figcaption></figure>
-      <figure><img src="assets/uchie-parfume-dinding.jpg" width="614" height="409" loading="lazy" alt="Dinding Uchie Parfume sedang dikerjakan"><figcaption><b>September 2026</b>Struktur dan dinding berdiri</figcaption></figure>
-      <figure><img src="assets/uchie-parfume-sampul.jpg" width="1280" height="853" loading="lazy" alt="Bagian dalam Uchie Parfume setelah selesai"><figcaption><b>Desember 2026</b>Selesai dan diperiksa bersama pemilik</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="area-klien">
   <div class="wrap ak">
     <div>
@@ -542,9 +545,10 @@ nav.links a,.navcta .btn{white-space:nowrap;}
         <div><dt>Progres</dt><dd>Setiap tahap pekerjaan, dibandingkan dengan rencananya lewat Kurva S.</dd></div>
         <div><dt>Laporan lapangan</dt><dd>Catatan harian: pekerjaan, jumlah pekerja, cuaca, dan kendala.</dd></div>
         <div><dt>Persetujuan</dt><dd>Setiap tahap yang selesai Anda periksa dan tanda tangani di layar. Nama dan waktunya tercatat.</dd></div>
+        <div><dt>Kode akses</dt><dd>Diberikan kepada pemilik proyek setelah kontrak pembangunan ditandatangani. Kode itu hanya membuka proyek Anda sendiri.</dd></div>
       </dl>
       <a class="btn btn-primary" href="https://dag-buildmanager.netlify.app/dag-owner" target="_blank" rel="noopener">Masuk area klien</a>
-      <p class="ak-note">Masuk dengan kode proyek. Kode diberikan setelah kontrak pembangunan ditandatangani, dan hanya membuka proyek Anda sendiri.</p>
+      <p class="ak-note">Belum punya kode? Ketuk Progres, Laporan, atau Persetujuan pada contoh layar untuk melihat isinya.</p>
     </div>
     <figure class="ak-hp">
       <div class="ak-layar">
@@ -1980,6 +1984,15 @@ function embedBriefInPdf(doc, qno){
     });
   } catch(e){}
 }
+function barisHarga(t){
+  const rows = [];
+  if (calc.arch>0) rows.push([`Architecture Design — ${ARCH_DELIV[calc.arch].name}`, `${t.area} m² × ${fmt(calc.arch)}`, fmt(t.archCost)]);
+  if (calc.intp>0) rows.push([`Interior Design — ${INT_DELIV[calc.intp].name}`, `${t.totalRooms} ruangan × ${fmt(calc.intp)}`, fmt(t.intCost)]);
+  if (t.comboPct>0) rows.push([`Diskon kombinasi ${t.comboLabel}`, '', '– '+fmt(t.comboDisc)]);
+  if (t.manualDisc>0) rows.push([`Diskon penyesuaian (nego)`, '', '– '+fmt(t.manualDisc)]);
+  return rows;
+}
+
 function buildQuoteDoc(){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:'mm', format:'a4' });
@@ -2000,11 +2013,7 @@ function buildQuoteDoc(){
   doc.text(`No. WA: ${clPhone}`, 120, 63);
   doc.text(`Proyek: ${clProject}`, 120, 68);
 
-  const rows = [];
-  if (calc.arch>0) rows.push([`Architecture Design — ${ARCH_DELIV[calc.arch].name}`, `${t.area} m² × ${fmt(calc.arch)}`, fmt(t.archCost)]);
-  if (calc.intp>0) rows.push([`Interior Design — ${INT_DELIV[calc.intp].name}`, `${t.totalRooms} ruangan × ${fmt(calc.intp)}`, fmt(t.intCost)]);
-  if (t.comboPct>0) rows.push([`Diskon kombinasi ${t.comboLabel}`, '', '– '+fmt(t.comboDisc)]);
-  if (t.manualDisc>0) rows.push([`Diskon penyesuaian (nego)`, '', '– '+fmt(t.manualDisc)]);
+  const rows = barisHarga(t);
 
   doc.autoTable({
     startY: 76, head: [['Item', 'Perhitungan', 'Subtotal']], body: rows,
@@ -2066,7 +2075,7 @@ function buildApprovalDoc(sigDataUrl){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit:'mm', format:'a4' });
   const t = computeTotals();
-  const qno = calc._quoteNo || quoteNumber();
+  const qno = calc._quoteNo || (calc._quoteNo = quoteNumber());
   const today = new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric', hour:'2-digit', minute:'2-digit'});
   drawLetterhead(doc, 'SURAT PERSETUJUAN PENAWARAN');
 
@@ -2079,18 +2088,34 @@ function buildApprovalDoc(sigDataUrl){
   doc.text(`Proyek: ${clProject}`, 16, 63);
   doc.text(`Disetujui pada: ${today}`, 16, 68);
 
-  doc.setFontSize(10.5);
-  const stmt = `Dengan ini, ${signer}, menyatakan telah membaca dan MENYETUJUI rincian penawaran harga desain di atas beserta seluruh syarat dan ketentuan DAG Studio, dan bersedia melanjutkan ke tahap kontrak kerja.`;
-  const lines = doc.splitTextToSize(stmt, 178);
-  doc.text(lines, 16, 80);
-
-  let y = 80 + lines.length*6 + 10;
-  doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(255,106,0);
-  doc.text('Total Disetujui: ' + fmt(t.total), 16, y);
-  y += 6;
+  doc.autoTable({
+    startY: 76, head: [['Yang disetujui', 'Perhitungan', 'Subtotal']], body: barisHarga(t),
+    theme:'plain', styles:{fontSize:10, cellPadding:3, textColor:[40,40,40]},
+    headStyles:{fillColor:[20,20,20], textColor:255, fontStyle:'bold'},
+    columnStyles:{2:{halign:'right'}}, margin:{left:16, right:16},
+  });
+  let y = doc.lastAutoTable.finalY + 6;
+  doc.setDrawColor(230,230,230); doc.line(16,y,194,y); y += 9;
+  doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(255,106,0);
+  doc.text('TOTAL DISETUJUI', 16, y);
+  doc.text(fmt(t.total), 194, y, {align:'right'}); y += 8;
   doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(60,60,60);
-  doc.text(`DP 50%: ${fmt(t.dp)}   ·   Pelunasan 50%: ${fmt(t.dp)}`, 16, y);
-  y += 16;
+  doc.text(`DP 50%: ${fmt(t.dp)}   ·   Pelunasan 50%: ${fmt(t.dp)}`, 16, y); y += 9;
+
+  const rinci = [];
+  if (calc.arch>0){ const d = ARCH_DELIV[calc.arch]; rinci.push(`Revisi arsitektur (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`); }
+  if (calc.intp>0){ const d = INT_DELIV[calc.intp]; rinci.push(`Revisi interior (${d.name}): ${d.mayor}x mayor dan ${d.minor}x minor.`);
+    rinci.push('Ruangan interior: ' + selectedIntRooms().map(r=>r.qty>1 ? `${r.name} (${r.qty})` : r.name).join(', ') + '.'); }
+  rinci.push('Nilai di atas adalah biaya jasa desain. Biaya pembangunan disepakati tersendiri lewat RAB dan kontrak pembangunan.');
+  doc.setFontSize(9.5);
+  rinci.forEach(r=>{ const w = doc.splitTextToSize(r, 178); doc.text(w, 16, y); y += w.length*4.8; });
+  y += 5;
+
+  doc.setFontSize(10.5); doc.setTextColor(40,40,40);
+  const stmt = `Dengan ini, ${signer} menyatakan telah membaca dan MENYETUJUI rincian harga desain di atas beserta seluruh syarat dan ketentuan DAG Studio, dan bersedia melanjutkan ke tahap kontrak kerja.`;
+  const lines = doc.splitTextToSize(stmt, 178);
+  doc.text(lines, 16, y); y += lines.length*5.2 + 8;
+  if (y > 225){ doc.addPage(); y = 24; }
 
   doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(20,20,20);
   doc.text('Tanda Tangan Klien:', 16, y);
@@ -2182,6 +2207,7 @@ function refreshApprovalSummary(){
   const clProject = document.getElementById('clProject') ? document.getElementById('clProject').value : '';
   box.innerHTML = `
     <div>Proyek: <b>${clProject||'—'}</b></div>
+    ${barisHarga(t).map(r=>`<div class="ap-baris"><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span><b>${r[2]}</b></div>`).join('')}
     <div>Total biaya desain: <b style="color:var(--accent-dark);">${fmt(t.total)}</b></div>
     <div>DP 50%: ${fmt(t.dp)} &nbsp;·&nbsp; Pelunasan 50%: ${fmt(t.dp)}</div>`;
 }
@@ -2189,6 +2215,8 @@ function refreshApprovalSummary(){
 document.getElementById('btnApprove').addEventListener('click', async ()=>{
   const t = computeTotals();
   if (!(calc.arch||calc.intp)){ toast('Lengkapi Kalkulator terlebih dahulu.'); return; }
+  if (calc.arch && !t.area){ toast('Isi luas bangunan di Kalkulator terlebih dahulu.'); return; }
+  if (calc.intp && !t.totalRooms){ toast('Pilih ruangan interior di Kalkulator terlebih dahulu.'); return; }
   if (!document.getElementById('sigName').value.trim()){ toast('Isi nama lengkap penyetuju.'); return; }
   if (!sigHasContent){ toast('Mohon bubuhkan tanda tangan.'); return; }
   if (!document.getElementById('agreeCheck').checked){ toast('Centang persetujuan syarat & ketentuan.'); return; }
